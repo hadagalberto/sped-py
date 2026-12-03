@@ -1,8 +1,11 @@
 """Hand-written files in the real format, one per obligation (plan item P2-9).
 
-Nothing in ``tests/fixtures/real`` comes from :mod:`sped.factories`: each file
-was typed line by line from the official layout tables, with every x990,
-9900, 9990 and 9999 count worked out by hand. The data is synthetic (CNPJ
+Nothing in ``tests/fixtures/real`` comes from :mod:`sped.factories`: the
+lines were written from the official layout tables, and every x990, 9900,
+9990 and 9999 count was worked out by hand (``test_hand_counts`` recounts
+them with plain text processing). The ECF file is the exception in how it
+was typed: its repetitive block openings and 9900 lines were assembled by a
+short script, not by the library. The data is synthetic (CNPJ
 11.222.333/0001-81 and CPFs 111.444.777-35 and 123.456.789-09 are the
 check-digit examples, not real taxpayers). A wrong layout therefore makes
 these tests fail instead of producing a matching wrong fixture.
@@ -62,14 +65,11 @@ def test_write_read_is_byte_identical(path: Path, tmp_path: Path) -> None:
     kept = tmp_path / "kept.txt"
     write(records, kept, recompute=False)
     assert kept.read_bytes() == path.read_bytes()
-    # Recomputing the closings and totals gives the same counts that were
-    # worked out by hand. The guides fix no order for the 9900 lines, so
-    # the writer may list them in another order.
+    # Recomputing the closings and totals gives the counts worked out by
+    # hand, with the 9900 lines in file order.
     recomputed = tmp_path / "recomputed.txt"
     write(records, recomputed, layout=layout)
-    assert sorted(recomputed.read_bytes().split(b"\r\n")) == sorted(
-        path.read_bytes().split(b"\r\n")
-    )
+    assert recomputed.read_bytes() == path.read_bytes()
 
 
 def _last_line(path: Path, code: str) -> list[str]:
@@ -79,10 +79,23 @@ def _last_line(path: Path, code: str) -> list[str]:
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: p.name)
 def test_hand_counts(path: Path) -> None:
+    """Recount every total with plain text processing, without the library."""
     lines = path.read_text(encoding="latin-1").splitlines()
+    codes = [line.split("|")[1] for line in lines]
     assert int(_last_line(path, "9999")[2]) == len(lines)
-    block9 = [line for line in lines if line[1:2] == "9"]
-    assert int(_last_line(path, "9990")[2]) == len(block9)
+    assert int(_last_line(path, "9990")[2]) == sum(code[0] == "9" for code in codes)
+    # x990: lines of the block, opening and closing included.
+    for line in lines:
+        code, count = line.split("|")[1:3]
+        if code.endswith("990") and code != "9990":
+            assert int(count) == sum(c[0] == code[0] for c in codes), code
+    # 9900: one line per register code, with its number of lines.
+    listed = {
+        fields[2]: int(fields[3])
+        for fields in (line.split("|") for line in lines)
+        if fields[1] == "9900"
+    }
+    assert listed == {code: codes.count(code) for code in dict.fromkeys(codes)}
 
 
 def test_old_020_layout_fails_on_c001(tmp_path: Path) -> None:
@@ -174,6 +187,15 @@ def test_nonzero_balance_with_wrong_indicator_is_reported(tmp_path: Path) -> Non
 
 def _ecf_0010(name: str) -> FieldDef:
     return load_layout("0012", "ecf").register("0010").field(name)
+
+
+@pytest.mark.parametrize("cod_ver", available_versions("ecf"))
+def test_per_position_fields_in_every_ecf_version(cod_ver: str) -> None:
+    register = load_layout(cod_ver, "ecf").register("0010")
+    assert register.field("FORMA_TRIB_PER").per_position
+    assert register.field("MES_BAL_RED").per_position
+    assert validate_field(register.field("FORMA_TRIB_PER"), "PPPP", code="0010") is None
+    assert validate_field(register.field("MES_BAL_RED"), "000000000000", code="0010") is None
 
 
 def test_forma_trib_per_is_one_code_per_quarter() -> None:

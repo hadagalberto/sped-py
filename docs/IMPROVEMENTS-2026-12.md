@@ -55,6 +55,16 @@ factories escondiam. Todos foram corrigidos com teste:
   código fora da lista publicada não é acusado nesses leiautes.
 - Diferenças entre versões da ECD e da ECF ainda não conferidas campo a campo
   ("NÃO CONFERIDO" em `tests/layout_changes.yaml`).
+- ECF 012, 0010.FORMA_TRIB: o próprio manual do Leiaute 12 (p. 70-71)
+  imprime tamanho 1 e lista o valor `10` (TEF). A validação segue o tamanho
+  publicado, então um arquivo com `10` é acusado; o carregador descarta `10`
+  do domínio por não caber no campo. É o único campo em que isso acontece.
+- EFD ICMS/IPI B440.IND_OPER carrega tamanho 0 e 2 casas decimais: linha da
+  tabela deslocada na extração, não corrigida.
+- A correção do gerador (nota "Campo NN (NOME)" só no campo de mesmo nome)
+  não foi executada contra os PDFs, porque o cache `tmp/pdf` não existe nesta
+  máquina. Os JSON 013–019 foram corrigidos conferindo cada nota no texto do
+  Guia Prático da versão; regenerar pode produzir diferenças.
 - Arquivo assinado real e passagem dos arquivos de teste pelo PVA.
 - Tabela 5.1.1 de ajustes por UF e a maior parte das validações cruzadas
   entre blocos do PVA.
