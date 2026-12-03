@@ -49,6 +49,16 @@ with read("efd.txt") as entrada:
     write(entrada, "corrigido.txt")
 ```
 
+Os registros são preguiçosos: cada campo só é convertido quando é lido. Para
+apenas percorrer o arquivo, `validate_fields=False` pula a validação campo a
+campo (registros desconhecidos e contagem de campos continuam sendo
+relatados). Números medidos em [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+```python
+with read("efd.txt", validate_fields=False) as arquivo:
+    total = sum(1 for registro in arquivo if registro.code == "C100")
+```
+
 A conversão tipada usa `Decimal` (nunca `float`) para campos `N` com decimais:
 
 ```python

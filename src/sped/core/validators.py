@@ -1,0 +1,241 @@
+"""Field validation and the per-register plans used by the reader.
+
+:func:`validate_field` is the reference implementation of the official size
+and type rules: it returns the pt-BR message for an invalid field. Running it
+on every field of every line made reading slow, so each register is compiled
+once into a :class:`RegisterPlan`:
+
+- one regular expression for the whole line, built from each field's rule.
+  Every field pattern only accepts values that :func:`validate_field` also
+  accepts, so a line that matches is valid without further checks;
+- a line that does not match goes through :func:`validate_field` field by
+  field, so the messages and their order are exactly the reference ones;
+- the conversion function of each field (:meth:`FieldDef.coercer`), applied
+  only when a value is read.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable
+from datetime import date
+from functools import lru_cache
+from typing import Final
+
+from sped.core.types import (
+    Coercer,
+    FieldDef,
+    Layout,
+    Record,
+    RegisterDef,
+    is_ascii_digits,
+    normalize_field_name,
+)
+
+IssueHandler = Callable[[int, str, str], None]
+
+
+def validate_field(  # noqa: PLR0911
+    definition: FieldDef,
+    raw: str,
+    *,
+    line_no: int = 0,
+    code: str = "",
+) -> str | None:
+    """Return a pt-BR error message for an invalid field, or ``None``.
+
+    Checks the official size/type rules: required, exact/max length, numeric
+    grammar, date grammar and published value domains. Digits are ``0``-``9``
+    only: ``str.isdigit`` also accepts characters such as ``²``, which no
+    SPED numeric field may hold.
+    """
+    label = f"{code}.{definition.num:02d} ({definition.name})"
+    if raw == "":
+        return f"{label}: campo obrigatório vazio" if definition.required else None
+    if definition.exact and len(raw) != definition.size:
+        return f"{label}: tamanho {len(raw)} diferente de {definition.size}"
+    if not definition.exact and definition.size and len(raw) > definition.size:
+        return f"{label}: tamanho {len(raw)} excede {definition.size}"
+    if definition.ftype == "N":
+        body = raw[1:] if raw.startswith("-") else raw
+        # The official separator is the comma. A dot is never valid in a
+        # SPED numeric field, and an integer field cannot carry a comma.
+        if "." in body or body.count(",") > 1 or (definition.dec == 0 and "," in body):
+            return f"{label}: número inválido {raw!r}"
+        if definition.dec > 0 and "," in body:
+            integral, _, fractional = body.partition(",")
+            valid = (
+                is_ascii_digits(integral)
+                and is_ascii_digits(fractional)
+                and len(fractional) <= definition.dec
+            )
+        else:
+            valid = is_ascii_digits(body)
+        if not valid:
+            return f"{label}: valor numérico inválido {raw!r}"
+    if definition.is_date:
+        if len(raw) != 8 or not is_ascii_digits(raw):
+            return f"{label}: data deve estar no formato DDMMAAAA"
+        if not valid_date(raw):
+            return f"{label}: data inválida {raw!r}"
+    if definition.valid_values and raw not in definition.valid_values:
+        return f"{label}: valor {raw!r} fora do domínio publicado"
+    return None
+
+
+@lru_cache(maxsize=4096)
+def valid_date(raw: str) -> bool:
+    """True when the eight digits ``DDMMAAAA`` name a calendar day."""
+    try:
+        date(int(raw[4:8]), int(raw[2:4]), int(raw[0:2]))
+    except ValueError:
+        return False
+    return True
+
+
+def _field_pattern(definition: FieldDef) -> str:
+    """A regular expression that accepts only values valid for ``definition``.
+
+    It may reject valid values (they then go through :func:`validate_field`),
+    but it must never accept an invalid one. Calendar dates are the only rule
+    left out: the plan checks them with :func:`valid_date`.
+    """
+    if definition.valid_values:
+        accepted = sorted(
+            (
+                value
+                for value in definition.valid_values
+                if value and validate_field(definition, value) is None
+            ),
+            key=len,
+            reverse=True,
+        )
+        body = "(?:" + "|".join(map(re.escape, accepted)) + ")" if accepted else "(?!)"
+    elif definition.is_date:
+        body = "[0-9]{8}"
+    elif definition.ftype == "N" and definition.dec == 0:
+        body = "[0-9]+"
+    elif definition.ftype == "N":
+        body = f"[0-9]+(?:,[0-9]{{1,{definition.dec}}})?"
+    else:
+        body = "[^|]+"
+    if definition.exact:
+        body = f"(?=[^|]{{{definition.size}}}(?:\\||\\Z)){body}"
+    elif definition.size:
+        body = f"(?=[^|]{{1,{definition.size}}}(?:\\||\\Z)){body}"
+    return body if definition.required else f"(?:{body})?"
+
+
+class RegisterPlan:
+    """Everything the reader needs to parse the lines of one register.
+
+    ``defs`` and ``coercers`` are aligned with :attr:`Record.raw_values`:
+    position 0 is ``REG`` when the official table lists it as field 01.
+    """
+
+    __slots__ = (
+        "_dates",
+        "_line",
+        "_value_defs",
+        "coercers",
+        "defs",
+        "has_reg",
+        "index",
+        "register",
+    )
+
+    def __init__(self, register: RegisterDef) -> None:
+        self.register = register
+        self.defs: tuple[FieldDef, ...] = register.fields
+        self.has_reg = bool(self.defs) and self.defs[0].name == "REG"
+        self._value_defs = self.defs[1:] if self.has_reg else self.defs
+        self.coercers: tuple[Coercer, ...] = tuple(field.coercer() for field in self.defs)
+        index: dict[str, int] = {}
+        for position, field in enumerate(self.defs):
+            index.setdefault(field.name, position)
+        #: First position of each field name (``Record.get`` looks it up).
+        self.index = index
+        self._line: Callable[[str], re.Match[str] | None] = re.compile(
+            r"\|".join(_field_pattern(field) for field in self._value_defs)
+        ).fullmatch
+        self._dates: tuple[int, ...] = tuple(
+            position
+            for position, field in enumerate(self._value_defs)
+            if field.is_date and not field.valid_values
+        )
+
+    def position(self, name: str) -> int | None:
+        """Position of a field by mnemonic (printed or normalised)."""
+        position = self.index.get(name)
+        if position is None:
+            wanted = normalize_field_name(name)
+            if wanted != name:
+                position = self.index.get(wanted)
+        return position
+
+    def parse(
+        self,
+        line_no: int,
+        code: str,
+        values: tuple[str, ...],
+        raw: str,
+        report: IssueHandler,
+        *,
+        validate: bool = True,
+    ) -> Record:
+        """Build the record of one split line, reporting each problem found."""
+        value_defs = self._value_defs
+        expected = len(value_defs)
+        complete = len(values) == expected
+        if not complete:
+            report(line_no, code, f"{code}: esperados {expected} campos, encontrados {len(values)}")
+            values = values[:expected]
+        errors: dict[int, str] | None = None
+        if validate and not (complete and self._valid_line(values)):
+            offset = 1 if self.has_reg else 0
+            for position, (definition, value) in enumerate(zip(value_defs, values, strict=False)):
+                message = validate_field(definition, value, line_no=line_no, code=code)
+                if message is not None:
+                    report(line_no, code, message)
+                    if errors is None:
+                        errors = {}
+                    errors[position + offset] = message
+        raws = (code, *values) if self.has_reg else values
+        return Record._parsed(line_no, code, raw, self, raws, errors)
+
+    def _valid_line(self, values: tuple[str, ...]) -> bool:
+        if self._line("|".join(values)) is None:
+            return False
+        for position in self._dates:
+            value = values[position]
+            if value and not valid_date(value):
+                return False
+        return True
+
+
+#: Plans by layout (``id`` with a strong reference, so ids are never reused).
+_PLANS: dict[int, tuple[Layout, dict[str, RegisterPlan]]] = {}
+_MAX_LAYOUTS: Final = 64
+
+
+def plans_for(layout: Layout) -> dict[str, RegisterPlan]:
+    """Return the (lazily filled) register plans of ``layout``."""
+    entry = _PLANS.get(id(layout))
+    if entry is None or entry[0] is not layout:
+        if len(_PLANS) >= _MAX_LAYOUTS:
+            _PLANS.clear()
+        entry = (layout, {})
+        _PLANS[id(layout)] = entry
+    return entry[1]
+
+
+def plan_of(layout: Layout, code: str) -> RegisterPlan | None:
+    """The plan for ``code`` in ``layout``, or ``None`` if it is not in the layout."""
+    plans = plans_for(layout)
+    plan = plans.get(code)
+    if plan is None:
+        register = layout.registers.get(code)
+        if register is None:
+            return None
+        plan = plans[code] = RegisterPlan(register)
+    return plan

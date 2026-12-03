@@ -225,6 +225,7 @@ class TableChecks:
 
     def __init__(self) -> None:
         self.ncms = ncm_codes()
+        self._identifiers: dict[str, tuple[tuple[int, str, bool], ...]] = {}
 
     def feed(self, record: Record, ctx: ValidationContext) -> None:
         code = record.code
@@ -282,23 +283,50 @@ class TableChecks:
 
     def _check_documents(self, record: Record, ctx: ValidationContext) -> None:
         """CNPJ/CPF: dígitos verificadores (Receita Federal, módulo 11)."""
-        for field in record.fields:
-            name = field.definition.name.upper()
-            raw = field.raw
+        targets = self._identifiers.get(record.code)
+        if targets is None:
+            targets = self._identifiers[record.code] = _identifier_fields(record, ctx)
+        if not targets:
+            return
+        raws = record.raw_values
+        for position, name, is_cnpj in targets:
+            if position >= len(raws):
+                continue
+            raw = raws[position]
             if not raw:
                 continue
-            is_cnpj = field.definition.size == 14 and "CNPJ" in name
-            is_cpf = field.definition.size == 11 and "CPF" in name and "CNPJ" not in name
-            invalid = (is_cnpj and not valid_cnpj(raw)) or (is_cpf and not valid_cpf(raw))
-            if invalid:
+            if not (valid_cnpj(raw) if is_cnpj else valid_cpf(raw)):
                 ctx.emit_id(
                     "SPED-TAB-CNPJ-001",
                     line=record.line_no,
                     code=record.code,
                     register=record.code,
-                    field=field.definition.name,
+                    field=name,
                     value=raw,
                 )
+
+
+def _identifier_fields(record: Record, ctx: ValidationContext) -> tuple[tuple[int, str, bool], ...]:
+    """Positions of the CNPJ (14) and CPF (11) fields of a register.
+
+    Positions are those of :attr:`Record.raw_values`, which follow the field
+    list of the layout (``REG`` included), so they are worked out once per
+    register instead of once per line.
+    """
+    register = ctx.layout.registers.get(record.code)
+    definitions = (
+        register.fields
+        if register is not None
+        else tuple(field.definition for field in record.fields)
+    )
+    targets = []
+    for position, definition in enumerate(definitions):
+        name = definition.name.upper()
+        if definition.size == 14 and "CNPJ" in name:
+            targets.append((position, definition.name, True))
+        elif definition.size == 11 and "CPF" in name and "CNPJ" not in name:
+            targets.append((position, definition.name, False))
+    return tuple(targets)
 
 
 #: Relações de filiação inequívocas dos registros de documento (Guia

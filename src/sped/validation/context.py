@@ -47,6 +47,8 @@ class ValidationIssue:
 def number(record: Record, field_name: str) -> Decimal:
     """Return a numeric field as ``Decimal``, or zero when absent/empty."""
     value = record.get(field_name, _MISSING)
+    if value.__class__ is Decimal:  # the usual case, checked first
+        return value
     if value is _MISSING or value is None or value == "":
         return Decimal(0)
     if isinstance(value, bool):

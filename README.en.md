@@ -54,6 +54,16 @@ from sped.layouts import detect_layout
 print(detect_layout("efd.txt").obrigacao)
 ```
 
+Records are lazy: a field is converted when it is read. To only stream the
+file, `validate_fields=False` skips the per-field checks (unknown registers and
+wrong field counts are still reported). Measured numbers are in
+[docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+
+```python
+with read("efd.txt", validate_fields=False) as f:
+    total = sum(1 for record in f if record.code == "C100")
+```
+
 ## PVA-like validation
 
 ```python

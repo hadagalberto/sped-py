@@ -18,6 +18,13 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   / `Decimal`. Veja `FieldDef.is_code`.
 - Nomes de campos normalizados para `[A-Z0-9_]` (`TP_CT-e` → `TP_CT_E`,
   `CHV_DOCe` → `CHV_DOCE`); `Record.get` aceita também a grafia impressa.
+- Leitor 7–8× mais rápido e `validate` 3–4× mais rápido (P2-7): registros
+  preguiçosos (cada campo é convertido só quando é lido) e um validador
+  compilado por registro; `read(..., validate_fields=False)` para apenas
+  percorrer o arquivo (14×+). `Field` e `Record` deixam de ser dataclasses,
+  mas mantêm construtores, igualdade, `hash`, `repr`, `pickle` e
+  imutabilidade; use `Record(line_no, code, fields, raw)` em vez de
+  `dataclasses.replace`. Números em [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ### Fixed
 
@@ -41,6 +48,8 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   agora são removidos; CR final não é mais removido em excesso.
 - Apuração de ICMS: `C190` e `D190` usam o pai do seu próprio bloco — um `D100`
   cancelado não herda mais o `C100` anterior.
+- Campos numéricos só aceitam os dígitos `0`–`9`: `str.isdigit()` aceitava
+  `²`, e o leitor quebrava ao convertê-lo.
 - `obrig` repetido nas tabelas oficiais (`"O O"`, `"OC OC"`) não desativa mais
   a obrigatoriedade do campo.
 - Referências cruzadas 0150/0200/0190 derivadas de todos os registros do

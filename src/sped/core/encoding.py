@@ -60,6 +60,8 @@ def detect_encoding(sample: bytes) -> str:
 
 def is_signature_line(line: str) -> bool:
     """True if ``line`` belongs to the appended signature block."""
+    if line[:1] == "|" and line[1:2] not in {"S", "s", "-"}:
+        return False  # a record line: every marker starts with "S" or "-"
     stripped = line.strip().lstrip("﻿").upper()
     # Some signers frame the marker as ``|SBMDSIG|...|`` instead of writing it
     # bare. Both forms belong to the appended signature block and must be

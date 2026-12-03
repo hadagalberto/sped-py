@@ -73,6 +73,10 @@ jobs:
           python -m pip install -e .[test] pytest pytest-cov hypothesis
       - name: Run tests
         run: python -m pytest -m "not slow"
+      # Coverage instruments every line and distorts timing ratios, so the
+      # speed-up test of tests/test_performance.py skips itself under it.
+      - name: Performance ratios (without coverage)
+        run: python -m pytest tests/test_performance.py -m "not slow" --no-cov
 
   slow:
     name: Slow tests

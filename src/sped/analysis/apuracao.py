@@ -18,13 +18,13 @@ Fontes (verificadas em 2026-11-20):
 from __future__ import annotations
 
 from collections.abc import Iterable
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 from typing import Final
 
 from sped.core.reader import SpedReader
-from sped.core.types import Layout, Record
+from sped.core.types import Field, Layout, Record
 from sped.core.writer import OutputRecord, write
 from sped.layouts import detect_layout
 from sped.validation.context import number
@@ -234,12 +234,12 @@ def _replace_field(record: Record, layout: Layout, field_name: str, raw: str) ->
     """Devolve ``record`` com um campo alterado (valor cru e convertido)."""
     definition = layout.register(record.code).field(field_name)
     fields = tuple(
-        replace(field, raw=raw, value=definition.coerce(raw))
+        Field(field.definition, raw, definition.coerce(raw), field.error)
         if field.definition.name == field_name
         else field
         for field in record.fields
     )
-    return replace(record, fields=fields)
+    return Record(record.line_no, record.code, fields, record.raw)
 
 
 def recompute_apuracao(
