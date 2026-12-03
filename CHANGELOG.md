@@ -56,6 +56,18 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   `²`, e o leitor quebrava ao convertê-lo.
 - `obrig` repetido nas tabelas oficiais (`"O O"`, `"OC OC"`) não desativa mais
   a obrigatoriedade do campo.
+- Obrigatoriedade da EFD-Contribuições (`S`/`N`, Guia 1.35) agora é lida; antes
+  nenhum campo era obrigatório. `OC` nunca é obrigatório, mesmo quando a nota
+  cita "Sim" (ECF 0020.CEBAS).
+- Saldo zero no I155/K155 aceita `D` ou `C`, como dizem os manuais da ECD
+  (Leiaute 9) e da ECF (Leiaute 12); antes só `D` passava.
+- ECF 0010.FORMA_TRIB_PER e MES_BAL_RED são validados posição a posição
+  (`PPPP`, `EEEBBB000000`); antes todo valor real era rejeitado.
+- EFD ICMS/IPI 013–019: 95 domínios copiados da nota de outro campo foram
+  removidos (ex.: 019 `1105.CHV_NFE` só aceitava `0`/`1`, `K010` rejeitava
+  `2`); o gerador agora exige que a nota cite o nome do campo. Aspas
+  tipográficas, "63 e 67", datas `DDMMAAAA` e listas de alíquotas partidas
+  na vírgula não fazem mais parte dos domínios.
 - Referências cruzadas 0150/0200/0190 derivadas de todos os registros do
   leiaute, não apenas de uma lista fixa de três registros.
 - CLI: avisos não causam mais exit 1; erros de uso retornam 2 (não 3);
@@ -78,6 +90,10 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   `SPED-TAB-MUN-001` (tabela de municípios do IBGE, nova em
   `src/sped/tables/municipios.json`).
 - `docs/SPEC-CHECKLIST.md` com verificação de cada requisito da SPEC.
+- Arquivos escritos à mão em `tests/fixtures/real/` para EFD ICMS/IPI 019,
+  020 e 021, EFD-Contribuições 006, ECD 009 e ECF 012 (este só estrutural),
+  com contagens feitas à mão; `tests/test_real_fixtures.py` exige zero
+  ocorrências e `write(read(f))` byte a byte (P2-9).
 - Extra `[tools]` com `pdfplumber` para os scripts geradores de leiautes.
 - `tests/test_hardening.py` com 15 regressões de entradas maliciosas/edge cases.
 
