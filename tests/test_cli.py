@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from pathlib import Path
 
@@ -194,3 +195,47 @@ def test_merge_and_split_cli(
 def test_cli_error_exit_codes(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["info", "arquivo-inexistente.txt"]) == 3
     assert "erro" in capsys.readouterr().err
+
+
+REAL = Path(__file__).parent / "fixtures" / "real"
+
+
+def test_validate_sarif(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """SARIF 2.1.0 (OASIS): ``version`` and ``runs[0].tool.driver`` / ``results``."""
+    data = (REAL / "efd_icmsipi_019_perfil_a.txt").read_bytes()
+    broken = tmp_path / "broken.txt"
+    broken.write_bytes(data.replace(b"|15012025|20012025|", b"|15012025|31022025|"))
+    assert main(["validate", str(broken), "--format", "sarif"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["version"] == "2.1.0"
+    assert report["$schema"].endswith("sarif-2.1.0.json")
+    run = report["runs"][0]
+    assert run["tool"]["driver"]["name"] == "sped-py"
+    results = run["results"]
+    assert results
+    first = results[0]
+    assert first["level"] in {"error", "warning"}
+    assert "DT_E_S" in first["message"]["text"]
+    location = first["locations"][0]["physicalLocation"]
+    assert location["artifactLocation"]["uri"].endswith("broken.txt")
+    assert location["region"]["startLine"] == 13
+    rules = run["tool"]["driver"]["rules"]
+    assert rules[first["ruleIndex"]]["id"] == first["ruleId"]
+
+
+def test_validate_sarif_clean_file(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["validate", str(REAL / "ecd_009_diario_geral.txt"), "--format", "sarif"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["runs"][0]["results"] == []
+
+
+def test_info_shows_gap_filled(capsys: pytest.CaptureFixture[str]) -> None:
+    # The oracle is the metadata written by the generator into 019.json.
+    layout_file = Path(__file__).parent.parent / "src" / "sped" / "layouts" / "efd_icmsipi"
+    expected = json.loads((layout_file / "019.json").read_text("utf-8"))["metadata"]
+    path = REAL / "efd_icmsipi_019_perfil_a.txt"
+    assert main(["info", str(path), "--json"]) == 0
+    info = json.loads(capsys.readouterr().out)
+    assert info["campos_preenchidos_de_outra_versao"] == expected["gap_filled_fields"] > 0
+    assert main(["info", str(path)]) == 0
+    assert f"outra versão: {expected['gap_filled_fields']}" in capsys.readouterr().out

@@ -34,6 +34,7 @@ from sped.exports import MissingOptionalDependencyError, SpedExport
 from sped.layouts import available_versions, detect_layout, version_info
 from sped.validation import validate
 from sped.validation.rules import Severity
+from sped.validation.sarif import to_sarif
 
 EXIT_OK: Final = 0
 EXIT_ISSUES: Final = 1
@@ -90,7 +91,10 @@ def _cmd_info(args: argparse.Namespace) -> int:
 
 def _cmd_validate(args: argparse.Namespace) -> int:
     issues = validate(args.arquivo)
-    if args.json:
+    output = "json" if args.json else args.format
+    if output == "sarif":
+        _json(to_sarif(issues, args.arquivo, version=__version__))
+    elif output == "json":
         _json([issue.as_dict() for issue in issues])
     elif issues:
         for issue in issues:
@@ -267,7 +271,13 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915
 
     validate_cmd = sub.add_parser("validate", help="valida estrutura, campos e totais")
     validate_cmd.add_argument("arquivo")
-    validate_cmd.add_argument("--json", action="store_true")
+    validate_cmd.add_argument("--json", action="store_true", help="o mesmo que --format json")
+    validate_cmd.add_argument(
+        "--format",
+        choices=("text", "json", "sarif"),
+        default="text",
+        help="sarif: relatório SARIF 2.1.0 para code scanning em CI",
+    )
     validate_cmd.set_defaults(func=_cmd_validate)
 
     export = sub.add_parser("export", help="exporta registros para csv/parquet/excel/dataframes")
