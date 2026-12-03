@@ -194,6 +194,15 @@ _RULES: Final[tuple[Rule, ...]] = (
         GUIDA_ICMS,
     ),
     _rule(
+        "SPED-PERIODO-001",
+        "Período mensal",
+        "0000: período {start} a {end} inválido: {detail}.",
+        f"{GUIA_ICMS_317}, registro 0000 campos 04 e 05 (p. 29); Guia Prático "
+        "EFD-Contribuições v1.35, registro 0000 campos 06 e 07 (p. 68) — "
+        "http://sped.rfb.gov.br/estatico/AD/06A0F5C4E4CC8CA16035EB891A3AE31EA79708/"
+        "Guia_Pratico_EFD_Contribuicoes_Versao_1_35%20-%2018_06_2021.pdf",
+    ),
+    _rule(
         "SPED-TAB-IE-001",
         "Inscrição Estadual",
         "{register} linha {line}: IE {value} inválida para a UF {uf}: dígito verificador "

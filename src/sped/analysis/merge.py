@@ -1,7 +1,10 @@
 """Mescla arquivos SPED do mesmo leiaute em um único arquivo por período.
 
 Os arquivos de entrada devem pertencer à mesma obrigação e ao mesmo ``COD_VER``.
-O ``0000`` do resultado cobre o menor ``DT_INI`` e o maior ``DT_FIN``; registros
+O ``0000`` do resultado cobre o menor ``DT_INI`` e o maior ``DT_FIN``. A EFD
+ICMS/IPI e a EFD-Contribuições são mensais: para elas só se mesclam arquivos
+do mesmo mês (por exemplo, partes de um mesmo período), senão
+:class:`~sped.analysis.periods.PeriodError` é levantado; registros
 de abertura/encerramento de bloco e os registros de controle (9001, 9900, 9990,
 9999) são gerados uma única vez pelo escritor. Por padrão os campos de apuração
 são recalculados a partir dos detalhes mesclados (ver ``analysis.apuracao``).
@@ -22,7 +25,7 @@ from sped.analysis._records import (
     set_field,
 )
 from sped.analysis.apuracao import recompute_apuracao
-from sped.analysis.periods import parse_date
+from sped.analysis.periods import MONTHLY_OBLIGATIONS, PeriodError, parse_date
 from sped.core.reader import SpedReader
 from sped.core.types import Layout
 from sped.core.writer import OutputRecord, write
@@ -78,6 +81,14 @@ def merge_files(
     ends = [get_field(header, chosen, "DT_FIN") for header in headers]
     if not all(starts) or not all(ends):
         raise ValueError("todo arquivo deve informar DT_INI e DT_FIN no registro 0000")
+    if chosen.obrigacao in MONTHLY_OBLIGATIONS:
+        months = sorted({(day.year, day.month) for day in map(parse_date, starts + ends)})
+        if len(months) > 1:
+            first, last = months[0], months[-1]
+            raise PeriodError(
+                f"{chosen.obrigacao} é mensal: os arquivos vão de {first[1]:02d}/{first[0]} "
+                f"a {last[1]:02d}/{last[0]}; mescle apenas arquivos do mesmo mês"
+            )
     first_header = headers[0]
     start = min(starts, key=parse_date)
     end = max(ends, key=parse_date)

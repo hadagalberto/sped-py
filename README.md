@@ -155,9 +155,11 @@ corrigido = recompute_apuracao("efd.txt")  # grava efd-apurado.txt
 resultado = diff_files("original.txt", "retificadora.txt")
 print(resultado.added, resultado.removed, resultado.changed)
 
-# Mesclar arquivos do mesmo leiaute e dividir por período.
-merge_files(["jan.txt", "fev.txt"], "acumulado.txt")
-for parte in split_file("acumulado.txt", "partes/", by="month"):
+# Mesclar partes do mesmo período e dividir por mês. EFD ICMS/IPI e
+# EFD-Contribuições são mensais: mesclar meses diferentes levanta
+# PeriodError (exit 2 no CLI); a ECD aceita períodos maiores.
+merge_files(["jan-parte1.txt", "jan-parte2.txt"], "jan.txt")
+for parte in split_file("ano.txt", "partes/", by="month"):
     print(parte)
 ```
 
@@ -165,7 +167,9 @@ As fórmulas de apuração não são reimplementadas: são as mesmas funções p
 usadas pelo validador (`sped.validation.totals`), que citam os manuais oficiais
 na seção "Leiautes e fonte oficial". `merge_files` e `split_file` geram arquivos
 com totais estruturais e apuração recalculados — o resultado passa em
-`sped validate`.
+`sped validate`. Para obrigações mensais, `split_file` só divide por mês e
+`merge_files` só junta arquivos do mesmo mês; um `0000` com `DT_INI` e
+`DT_FIN` em meses diferentes é apontado por `SPED-PERIODO-001`.
 
 ## Exportação
 
@@ -199,8 +203,8 @@ sped fix-totals efd.txt -o corrigido.txt
 sped summarize efd.txt --dimension CFOP --json
 sped apuracao efd.txt --json
 sped recompute-apuracao efd.txt -o corrigido.txt
-sped merge jan.txt fev.txt -o acumulado.txt
-sped split acumulado.txt -o partes/ --by month
+sped merge jan-parte1.txt jan-parte2.txt -o jan.txt   # mesmo mês
+sped split ano.txt -o partes/ --by month
 ```
 
 Todos os comandos aceitam `--json`. Códigos de saída: `0` sucesso (avisos de

@@ -26,7 +26,13 @@ from sped.analysis._records import (
     set_field,
 )
 from sped.analysis.apuracao import recompute_apuracao
-from sped.analysis.periods import Period, format_date, split_periods
+from sped.analysis.periods import (
+    MONTHLY_OBLIGATIONS,
+    Period,
+    PeriodError,
+    format_date,
+    split_periods,
+)
 from sped.core.reader import SpedReader
 from sped.core.types import Layout, Record
 from sped.core.writer import OutputRecord, write
@@ -138,6 +144,10 @@ def split_file(
     source = Path(path)
     chosen = layout or detect_layout(source)
     header = _header(chosen, source)
+    if chosen.obrigacao in MONTHLY_OBLIGATIONS and by in {"quarter", "year"}:
+        raise PeriodError(
+            f"{chosen.obrigacao} é mensal: divida por mês (by='month'), não por {by!r}"
+        )
     periods = split_periods(
         get_field(header, chosen, "DT_INI"), get_field(header, chosen, "DT_FIN"), by
     )

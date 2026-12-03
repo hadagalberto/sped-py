@@ -14,7 +14,14 @@ from sped.analysis.apuracao import (
 )
 from sped.analysis.diff import DiffEntry, FileDiff, diff_files
 from sped.analysis.merge import merge_files
-from sped.analysis.periods import Period, format_date, parse_date, split_periods
+from sped.analysis.periods import (
+    MONTHLY_OBLIGATIONS,
+    Period,
+    PeriodError,
+    format_date,
+    parse_date,
+    split_periods,
+)
 from sped.analysis.split import split_file
 from sped.analysis.summaries import (
     DEFAULT_DIMENSIONS,
@@ -28,12 +35,14 @@ from sped.analysis.summaries import (
 
 __all__ = [
     "DEFAULT_DIMENSIONS",
+    "MONTHLY_OBLIGATIONS",
     "TOTAL_FIELDS",
     "ApuracaoField",
     "ApuracaoResult",
     "DiffEntry",
     "FileDiff",
     "Period",
+    "PeriodError",
     "Summary",
     "SummaryRow",
     "compute_apuracao",

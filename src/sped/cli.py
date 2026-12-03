@@ -19,6 +19,7 @@ from typing import Final
 from sped import __version__
 from sped.analysis import (
     DEFAULT_DIMENSIONS,
+    PeriodError,
     compute_apuracao,
     diff_files,
     merge_files,
@@ -227,7 +228,10 @@ def _cmd_merge(args: argparse.Namespace) -> int:
             "leiautes incompatíveis: "
             + ", ".join(f"{item.obrigacao}/{item.cod_ver}" for item in detected)
         )
-    target = merge_files(args.arquivos, args.saida)
+    try:
+        target = merge_files(args.arquivos, args.saida)
+    except PeriodError as exc:
+        raise UsageError(str(exc)) from exc
     if args.json:
         _json({"arquivo": str(target), "entradas": [str(p) for p in args.arquivos]})
     else:
@@ -236,7 +240,10 @@ def _cmd_merge(args: argparse.Namespace) -> int:
 
 
 def _cmd_split(args: argparse.Namespace) -> int:
-    paths = split_file(args.arquivo, args.saida, by=args.by)
+    try:
+        paths = split_file(args.arquivo, args.saida, by=args.by)
+    except PeriodError as exc:
+        raise UsageError(str(exc)) from exc
     if args.json:
         _json({"arquivos": [str(path) for path in paths]})
     else:

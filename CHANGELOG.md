@@ -32,6 +32,10 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   `9999` em nível de bytes; a assinatura fica em `SpedReader.signature` e
   pode ser regravada com `write(..., signature=...)`.
 - CNPJ alfanumérico (IN RFB 2.229/2024) aceito pela validação de dígitos.
+- `merge_files`/`sped merge` não mesclam mais meses diferentes da EFD ICMS/IPI
+  e da EFD-Contribuições (geravam um `0000` de dois meses com um único `E100`);
+  `PeriodError`, exit 2 no CLI. `split_file` só divide essas obrigações por mês.
+  Nova regra `SPED-PERIODO-001`.
 - Detecção de UTF-8 quando um caractere multibyte cruza o limite da amostra de
   8192 bytes; blocos de assinatura com o marcador enquadrado (`|SBMDSIG|…|`)
   agora são removidos; CR final não é mais removido em excesso.

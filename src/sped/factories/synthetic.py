@@ -128,7 +128,8 @@ class SyntheticOptions:
     cod_mun: str = "3550308"
     uf: str = "SP"
     dt_ini: str = "01012024"
-    dt_fin: str = "31122024"
+    # EFD ICMS/IPI e EFD-Contribuições são mensais (SPED-PERIODO-001).
+    dt_fin: str = "31012024"
     participant: str = "CLIENTE001"
     item: str = "PRODUTO001"
     perfil: str = "A"
@@ -181,6 +182,8 @@ def _period(layout: Layout, options: SyntheticOptions) -> tuple[str, str]:
     year = layout.valid_from[:4]
     if not year.isdigit():
         year = "2024"
+    if options.obrigacao == "efd_contribuicoes":
+        return f"0101{year}", f"3101{year}"
     return f"0101{year}", f"3112{year}"
 
 
@@ -300,6 +303,10 @@ def _overrides(layout: Layout, options: SyntheticOptions) -> dict[str, str]:
         "M600.VL_CONT_CUM_REC": "10000",
         "M600.VL_TOT_CONT_REC": "10000",
     }
+    if options.obrigacao == "efd_contribuicoes":
+        # Escrituração normal, sem situação especial: o período vai do
+        # primeiro ao último dia do mês (SPED-PERIODO-001).
+        values["0000.IND_SIT_ESP"] = ""
     return values
 
 
@@ -406,6 +413,7 @@ BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "01012025"),),
     "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "31122023"),),
     "duplicate_c100": (Mutation("duplicate", "C100"),),
+    "two_month_period": (Mutation("set", "0000", "DT_FIN", "29022024"),),
 }
 
 #: Todas as variantes, inclusive as específicas por obrigação.

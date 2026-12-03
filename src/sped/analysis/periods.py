@@ -14,6 +14,15 @@ from typing import Final
 DATE_FORMAT: Final = "%d%m%Y"
 GRANULARITIES: Final[tuple[str, ...]] = ("month", "quarter", "year")
 
+#: Obrigações de período mensal: DT_INI e DT_FIN do 0000 pertencem ao mesmo
+#: mês/ano (Guia Prático EFD ICMS/IPI 3.1.7, registro 0000 campo 05, p. 29;
+#: Guia Prático EFD-Contribuições 1.35, registro 0000 campos 06 e 07, p. 68).
+MONTHLY_OBLIGATIONS: Final[frozenset[str]] = frozenset({"efd_icmsipi", "efd_contribuicoes"})
+
+
+class PeriodError(ValueError):
+    """The requested period is not allowed for the obligation (invalid usage)."""
+
 
 def parse_date(raw: str) -> date:
     """Converte ``DDMMAAAA`` em :class:`datetime.date`."""

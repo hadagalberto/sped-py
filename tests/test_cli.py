@@ -172,19 +172,23 @@ def test_recompute_apuracao_cli(
 def test_merge_and_split_cli(
     efd_file: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    other = write_synthetic(
-        tmp_path / "feb.txt",
-        SyntheticOptions(dt_ini="01022024", dt_fin="29022024", participant="CLIENTE002"),
-    )
+    # P2-6: merging Jan + Feb EFD ICMS/IPI is now refused (see
+    # tests/test_merge_periods.py); two parts of the same month are merged.
+    other = write_synthetic(tmp_path / "jan-2.txt", SyntheticOptions(participant="CLIENTE002"))
     merged = tmp_path / "merged.txt"
     assert main(["merge", str(efd_file), str(other), "-o", str(merged), "--json"]) == 0
     assert '"entradas"' in capsys.readouterr().out
     assert main(["validate", str(merged)]) == 0
     capsys.readouterr()
+    # P2-6: quarterly parts of a monthly obligation are refused; a
+    # year-long file is split by month.
+    year = write_synthetic(tmp_path / "year.txt", SyntheticOptions(dt_fin="31122024"))
     parts_dir = tmp_path / "parts"
-    assert main(["split", str(efd_file), "-o", str(parts_dir), "--by", "quarter", "--json"]) == 0
+    assert main(["split", str(year), "-o", str(parts_dir), "--by", "quarter"]) == 2
+    capsys.readouterr()
+    assert main(["split", str(year), "-o", str(parts_dir), "--by", "month", "--json"]) == 0
     assert len(capsys.readouterr().out.strip().splitlines()) >= 1
-    assert len(list(parts_dir.glob("*.txt"))) == 4
+    assert len(list(parts_dir.glob("*.txt"))) == 12
 
 
 def test_cli_error_exit_codes(capsys: pytest.CaptureFixture[str]) -> None:

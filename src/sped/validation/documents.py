@@ -17,7 +17,7 @@ inteiro de 64 bits por C100 para a detecção de duplicados.
 from __future__ import annotations
 
 import hashlib
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Final
 
@@ -41,6 +41,8 @@ _NO_ANALYTIC: Final[frozenset[str]] = frozenset({"02", "03", "04", "05"})
 
 #: COD_MUN aceito para participante no exterior (Guia 3.1.7, 0150 campo 08).
 _EXTERIOR: Final = "9999999"
+
+_ONE_DAY: Final = timedelta(days=1)
 
 _KEY_WEIGHTS: Final[tuple[int, ...]] = tuple(2 + i % 8 for i in range(43))
 
@@ -89,6 +91,44 @@ def _as_date(record: Record, name: str) -> date | None:
 def _stable_hash(parts: tuple[str, ...]) -> int:
     digest = hashlib.blake2b("\x1f".join(parts).encode("utf-8"), digest_size=8).digest()
     return int.from_bytes(digest, "big")
+
+
+def check_periodo(ctx: ValidationContext) -> None:
+    """EFD ICMS/IPI and EFD-Contribuições cover a single calendar month.
+
+    Both guides validate that DT_INI and DT_FIN of 0000 are in the same
+    month/year. The EFD-Contribuições guide also requires the first and last
+    day of the month unless IND_SIT_ESP (situação especial: abertura,
+    encerramento, fusão, cisão, incorporação) is filled. The EFD ICMS/IPI
+    guide allows other days for events it does not encode in a field, so
+    only the month is checked there.
+    """
+    if ctx.layout.obrigacao not in {"efd_icmsipi", "efd_contribuicoes"}:
+        return
+    opening = ctx.first("0000")
+    if opening is None:
+        return
+    start, end = _as_date(opening, "DT_INI"), _as_date(opening, "DT_FIN")
+    if start is None or end is None:
+        return
+    detail = ""
+    if end < start:
+        detail = "DT_FIN anterior a DT_INI"
+    elif (start.year, start.month) != (end.year, end.month):
+        detail = "DT_INI e DT_FIN devem estar no mesmo mês/ano (escrituração mensal)"
+    elif ctx.layout.obrigacao == "efd_contribuicoes" and not opening.raw_get("IND_SIT_ESP"):
+        last_day = (date(end.year + end.month // 12, end.month % 12 + 1, 1) - _ONE_DAY).day
+        if start.day != 1 or end.day != last_day:
+            detail = "sem situação especial, o período vai do primeiro ao último dia do mês"
+    if detail:
+        ctx.emit_id(
+            "SPED-PERIODO-001",
+            line=opening.line_no,
+            code="0000",
+            start=start.strftime("%d%m%Y"),
+            end=end.strftime("%d%m%Y"),
+            detail=detail,
+        )
 
 
 class RegistrationChecks:

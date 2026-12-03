@@ -94,8 +94,10 @@ fixed = recompute_apuracao("efd.txt")  # writes efd-apurado.txt
 
 result = diff_files("original.txt", "amended.txt")
 print(result.added, result.removed, result.changed)
-merge_files(["jan.txt", "feb.txt"], "accumulated.txt")
-parts = split_file("accumulated.txt", "parts/", by="month")
+# EFD ICMS/IPI and EFD-Contribuições are monthly: merge parts of one month
+# (different months raise PeriodError, CLI exit 2); ECD accepts longer periods.
+merge_files(["jan-part1.txt", "jan-part2.txt"], "jan.txt")
+parts = split_file("year.txt", "parts/", by="month")
 ```
 
 Apuração formulas are not reimplemented: analysis calls the same pure functions
@@ -134,8 +136,8 @@ sped fix-totals efd.txt -o fixed.txt
 sped summarize efd.txt --dimension CFOP --json
 sped apuracao efd.txt --json
 sped recompute-apuracao efd.txt -o fixed.txt
-sped merge jan.txt feb.txt -o accumulated.txt
-sped split accumulated.txt -o parts/ --by month
+sped merge jan-part1.txt jan-part2.txt -o jan.txt   # same month
+sped split year.txt -o parts/ --by month
 ```
 
 Every command accepts `--json`. Exit codes: `0` success (validation warnings do
