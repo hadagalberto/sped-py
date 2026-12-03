@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import TypeAlias
 
-from sped.core.encoding import iter_lines, split_line
+from sped.core.encoding import iter_lines, read_signature, split_line
 from sped.core.types import Field, FieldDef, Layout, Record, RegisterDef
 from sped.layouts import detect_layout
 
@@ -168,6 +168,22 @@ class SpedReader:
         self.on_issue = on_issue
         self.layout = layout or detect_layout(self.path)
         self.line_no = 0
+        self._signature: bytes | None = None
+        self._signature_read = False
+
+    @property
+    def signature(self) -> bytes | None:
+        """Raw bytes appended after the ``9999`` line (digital signature).
+
+        ``None`` for unsigned files. The bytes are returned exactly as stored;
+        they are never parsed as records. Any change to the records
+        invalidates the signature, so :func:`sped.write` drops it unless it is
+        passed back explicitly.
+        """
+        if not self._signature_read:
+            self._signature = read_signature(self.path)
+            self._signature_read = True
+        return self._signature
 
     def __enter__(self) -> SpedReader:
         return self

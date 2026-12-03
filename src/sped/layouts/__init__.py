@@ -14,7 +14,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any, Final
 
-from sped.core.encoding import is_signature_line
+from sped.core.encoding import content_sample, is_signature_line
 from sped.core.types import FieldDef, Layout, RegisterDef
 
 _REGISTRY_NAME: Final = "registry.json"
@@ -150,8 +150,8 @@ def _records_from_sample(sample: str) -> list[tuple[str, ...]]:
 
 
 def _sample(path: str | Path) -> str:
-    with Path(path).open("rb") as handle:
-        raw = handle.read(131072)
+    # Cut after the 9999 line: a signed file's binary tail is not record data.
+    raw = content_sample(path, 131072)
     for encoding in ("utf-8-sig", "utf-8", "latin-1"):
         try:
             return raw.decode(encoding)

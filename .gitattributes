@@ -12,3 +12,6 @@
 *.jpg binary
 *.xlsx binary
 *.zip binary
+
+# Hand-written SPED fixtures keep their exact bytes (CRLF, latin-1).
+tests/fixtures/real/*.txt -text

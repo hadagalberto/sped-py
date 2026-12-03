@@ -187,6 +187,7 @@ def write(
     line_ending: str = "\r\n",
     recompute: bool = True,
     layout: Layout | None = None,
+    signature: bytes | None = None,
 ) -> int:
     """Write SPED records to ``destination`` and return the line count.
 
@@ -197,6 +198,11 @@ def write(
     When ``layout`` is supplied, no structural register outside the official
     table is emitted (needed for layouts such as ECF where some blocks have
     no ``x990`` closing).
+
+    ``signature`` (for instance ``read(path).signature``) is appended verbatim
+    after the ``9999`` line. It is omitted by default because any change to
+    the records invalidates the digital signature; pass it back only when the
+    records are written unchanged.
     """
     with ExitStack() as stack:
         sink: BinaryIO
@@ -209,6 +215,8 @@ def write(
             code, values = as_output(record)
             state.feed(code, values)
         state.finish()
+        if signature:
+            sink.write(signature)
         return state.total_lines
 
 

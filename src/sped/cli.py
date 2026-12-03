@@ -26,7 +26,7 @@ from sped.analysis import (
     split_file,
     summarize_file,
 )
-from sped.core.encoding import detect_encoding, iter_lines, split_line
+from sped.core.encoding import detect_encoding, iter_lines, read_signature, split_line
 from sped.core.reader import read
 from sped.core.writer import write
 from sped.exports import MissingOptionalDependencyError, SpedExport
@@ -55,6 +55,7 @@ def _cmd_info(args: argparse.Namespace) -> int:
     registers = list(layout.registers.values())
     field_count = sum(len(register.fields) for register in registers)
     blocks = sorted({register.code[0] for register in registers})
+    signed = read_signature(args.arquivo) is not None
     if args.json:
         _json(
             {
@@ -67,6 +68,8 @@ def _cmd_info(args: argparse.Namespace) -> int:
                 "registros": len(registers),
                 "campos": field_count,
                 "blocos": blocks,
+                "assinado": signed,
+                "campos_preenchidos_de_outra_versao": layout.gap_filled_fields,
             }
         )
         return EXIT_OK
@@ -79,6 +82,8 @@ def _cmd_info(args: argparse.Namespace) -> int:
     print(f"Campos:      {field_count}")
     print(f"Blocos:      {', '.join(blocks)}")
     print(f"Versões:     {', '.join(available_versions(layout.obrigacao))}")
+    print(f"Assinado:    {'sim' if signed else 'não'}")
+    print(f"Campos preenchidos de outra versão: {layout.gap_filled_fields}")
     return EXIT_OK
 
 

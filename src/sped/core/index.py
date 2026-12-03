@@ -27,7 +27,13 @@ from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
-from sped.core.encoding import detect_encoding, is_signature_line, split_line
+from sped.core.encoding import (
+    content_sample,
+    detect_encoding,
+    is_signature_line,
+    iter_byte_lines,
+    split_line,
+)
 from sped.core.reader import parse_record
 from sped.core.types import Layout, Record
 from sped.layouts import detect_layout
@@ -67,18 +73,15 @@ def build_index(
     target = Path(destination) if destination is not None else default_index_path(source)
     chosen_layout = layout or detect_layout(source)
     stat = source.stat()
-    with source.open("rb") as handle:
-        chosen_encoding = encoding or detect_encoding(handle.read(8192))
+    chosen_encoding = encoding or detect_encoding(content_sample(source))
 
     positions: dict[str, list[tuple[int, int]]] = defaultdict(list)
     line_no = 0
     with source.open("rb") as handle:
-        while True:
-            offset = handle.tell()
-            raw = handle.readline()
-            if not raw:
-                break
-            text = raw.decode(chosen_encoding).rstrip("\r\n")
+        # iter_byte_lines stops after the 9999 line, so the signature block
+        # appended to signed files is never indexed.
+        for offset, raw in iter_byte_lines(handle):
+            text = raw.decode(chosen_encoding)
             if is_signature_line(text):
                 break
             line_no += 1
