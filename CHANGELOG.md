@@ -3,10 +3,35 @@
 Todas as mudanças notáveis são documentadas aqui. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
-## [Unreleased] — auditoria e endurecimento (milestone 5)
+## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
+
+Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12.md).
+
+### Changed
+
+- **Incompatível:** campos numéricos que são identificadores ou códigos
+  (`CNPJ`, `CPF`, `CEP`, `CST_*`, `CFOP`, `COD_*`, `NUM_DOC*`, `CHV_*`, `IE`,
+  `NCM`, `TIPO_ITEM`, `SER`, `MES_REF`, `IND_*` com dois ou mais dígitos e
+  demais campos inteiros de tamanho fixo) agora são `str` em `Record.get`,
+  preservando zeros à esquerda (`"00360305000104"`, `"000"`, `"01310100"`).
+  Antes eram `int` e perdiam os zeros. Quantidades e valores continuam `int`
+  / `Decimal`. Veja `FieldDef.is_code`.
+- Nomes de campos normalizados para `[A-Z0-9_]` (`TP_CT-e` → `TP_CT_E`,
+  `CHV_DOCe` → `CHV_DOCE`); `Record.get` aceita também a grafia impressa.
 
 ### Fixed
 
+- Leiautes da EFD ICMS/IPI: campos de 2027 (`IND_BENEFICIO`, `MES_REF`) não
+  vazam mais para versões antigas; K280/E116/E111 de 019 e outros registros
+  conferidos no Guia Prático/Nota Técnica de cada versão; níveis
+  hierárquicos corrigidos (C100 é nível 2).
+- ECD, ECF e EFD-Contribuições: o gerador não descarta mais linhas com
+  número, tamanho ou tipo (`NS`, `D`) impressos de forma irregular; a
+  numeração de campos é contígua.
+- Arquivos assinados: leitura, detecção e índice param ao fim da linha
+  `9999` em nível de bytes; a assinatura fica em `SpedReader.signature` e
+  pode ser regravada com `write(..., signature=...)`.
+- CNPJ alfanumérico (IN RFB 2.229/2024) aceito pela validação de dígitos.
 - Detecção de UTF-8 quando um caractere multibyte cruza o limite da amostra de
   8192 bytes; blocos de assinatura com o marcador enquadrado (`|SBMDSIG|…|`)
   agora são removidos; CR final não é mais removido em excesso.

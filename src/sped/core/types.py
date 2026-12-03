@@ -37,6 +37,12 @@ def normalize_field_name(name: str) -> str:
     return _NON_IDENTIFIER.sub("_", ascii_name.upper()).strip("_")
 
 
+#: Numeric fields whose value is an identifier or code (see FieldDef.is_code).
+_CODE_PREFIXES: Final[tuple[str, ...]] = ("CNPJ", "CPF", "CST", "COD_", "NUM_DOC", "CHV_")
+_CODE_NAMES: Final[frozenset[str]] = frozenset(
+    {"CEP", "CFOP", "IE", "NCM", "TIPO_ITEM", "SER", "MES_REF"}
+)
+
 #: Obrigatoriedade codes found in the official tables.
 OBRIG_CODES: Final[frozenset[str]] = frozenset({"O", "OC", "O*", "N", "NA", "NI"})
 
@@ -57,6 +63,25 @@ class FieldDef:
     valid_values: tuple[str, ...] = ()
 
     @property
+    def is_code(self) -> bool:
+        """True for numeric fields that hold identifiers or codes, not quantities.
+
+        CNPJ/CPF, CEP, CST, CFOP, ``COD_*``, ``NUM_DOC*``, ``CHV_*``, IE, NCM,
+        TIPO_ITEM, SER, MES_REF, ``IND_*`` of two or more digits and every
+        other fixed-size (``NNN*``) integer field of two or more digits carry
+        meaningful leading zeros (CNPJ ``00360305000104``, CST ``000``, CEP
+        ``01310100``), so :meth:`coerce` keeps them as ``str``.
+        """
+        if self.ftype != "N" or self.dec != 0 or self.is_date:
+            return False
+        name = self.name
+        if name.startswith(_CODE_PREFIXES) or name in _CODE_NAMES:
+            return True
+        if name.startswith("IND_") and self.size >= 2:
+            return True
+        return self.exact and self.size >= 2
+
+    @property
     def is_date(self) -> bool:
         """True for the N(008) date fields named ``DT_*`` in the official layout."""
         return (
@@ -67,13 +92,15 @@ class FieldDef:
         """Convert a raw field value to its Python type.
 
         Numeric fields with decimals are returned as :class:`~decimal.Decimal`
-        (never ``float``), integer numerics as ``int``, dates as
+        (never ``float``), identifier/code numerics (:attr:`is_code`) as
+        ``str`` with their leading zeros, other integer numerics as ``int``,
+        dates as
         :class:`~datetime.date`, and alphanumeric fields as ``str``.  Empty
         optional values become ``None``.
         """
         if raw == "":
             return None
-        if self.ftype == "C":
+        if self.ftype == "C" or self.is_code:
             return raw
         if self.is_date:
             if len(raw) != 8 or not raw.isdigit():

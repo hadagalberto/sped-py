@@ -9,7 +9,9 @@ bookkeeping files (EFD ICMS/IPI, EFD-Contribuições, ECD and ECF).
   EFD-Contribuições (005–006), ECD (008–009) and ECF (006–012).
 - Lazy record hierarchy with published levels and an optional on-disk index
   for random access by register.
-- `Decimal` for monetary values, `DDMMAAAA` dates converted to `date`.
+- `Decimal` for monetary values, `DDMMAAAA` dates converted to `date`;
+  identifier/code fields (CNPJ, CEP, CST, CFOP, `COD_*`…) stay `str` with their
+  leading zeros, and the alphanumeric CNPJ is accepted.
 - Full CLI `sped`: `info`, `validate`, `export`, `diff`, `fix-totals`,
   `summarize`, `apuracao`, `recompute-apuracao`, `merge` and `split` — all with
   `--json` and stable exit codes.

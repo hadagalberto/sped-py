@@ -8,6 +8,7 @@ gerado por ``scripts/update_tables.py`` a partir de fontes oficiais.
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from importlib import resources
 from typing import Any, Final
@@ -102,7 +103,7 @@ def _check_digits(
     """Validate two módulo-11 check digits (Receita Federal, CNPJ/CPF)."""
     for factors, position in zip(weights, positions, strict=True):
         total = sum(
-            int(digit) * weight
+            (ord(digit) - 48) * weight
             for digit, weight in zip(value[: len(factors)], factors, strict=True)
         )
         if cnpj:
@@ -116,9 +117,19 @@ def _check_digits(
     return True
 
 
+_CNPJ_RE: Final = re.compile(r"[0-9A-Z]{12}[0-9]{2}")
+
+
 def valid_cnpj(value: str) -> bool:
-    """True for a 14-digit CNPJ whose two check digits are correct."""
-    if len(value) != 14 or not value.isdigit() or len(set(value)) == 1:
+    """True for a CNPJ whose two check digits are correct.
+
+    Accepts the numeric CNPJ and the alphanumeric CNPJ (Receita Federal, IN
+    RFB 2.229/2024, in force for new registrations from July 2026): the
+    first 12 positions are ``[0-9A-Z]``, the two check digits stay numeric,
+    and each character counts as ``ord(c) - 48`` with the usual weights, so
+    a digit keeps its value and ``A`` = 17 ... ``Z`` = 42.
+    """
+    if not _CNPJ_RE.fullmatch(value) or len(set(value)) == 1:
         return False
     return _check_digits(value, _CNPJ_WEIGHTS, (12, 13), cnpj=True)
 

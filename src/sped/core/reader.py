@@ -75,7 +75,14 @@ def parse_record(
         if error is not None:
             _issue(line_no, code, error, strict=strict, on_issue=on_issue)
         value = field_def.coerce(raw_value)
-        if field_def.ftype == "N" and raw_value and isinstance(value, str):
+        # Identifier/code fields stay ``str`` on purpose (FieldDef.is_code);
+        # validate_field already checked that they are digit strings.
+        if (
+            field_def.ftype == "N"
+            and raw_value
+            and isinstance(value, str)
+            and not field_def.is_code
+        ):
             message = f"{code}.{field_def.num:02d} ({field_def.name}): conversão numérica falhou"
             if error is None:
                 _issue(line_no, code, message, strict=strict, on_issue=on_issue)

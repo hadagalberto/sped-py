@@ -57,6 +57,11 @@ with read("efd.txt") as arquivo:
     print(registro.get("VL_ITEM"))  # Decimal('100.00')
 ```
 
+Campos `N` que são identificadores ou códigos (CNPJ, CPF, CEP, CST, CFOP,
+`COD_*`, `NUM_DOC`, `CHV_*`, IE, NCM…) ficam como `str`, com os zeros à
+esquerda: `"00360305000104"`, `"000"`, `"01310100"`. O CNPJ alfanumérico
+(IN RFB 2.229/2024) é aceito na validação de dígitos verificadores.
+
 A obrigação e a versão são detectadas automaticamente (para a ECD a versão vem
 de `I010.COD_VER_LC` ou, na ausência desse registro, do ano de `0000.DT_INI`):
 
