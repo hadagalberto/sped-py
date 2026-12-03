@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from sped.exports._common import collect
-from sped.exports.csv_export import export_csv
+from sped.exports.csv_export import export_csv, neutralize
 from sped.exports.frames import (
     MissingOptionalDependencyError,
     SpedExport,
@@ -19,6 +19,7 @@ __all__ = [
     "collect",
     "export_csv",
     "get_dataframe",
+    "neutralize",
     "to_dataframes",
     "to_excel",
     "to_parquet",

@@ -199,6 +199,13 @@ CSV e Excel mantêm os nomes de campos publicados. Em pandas/Polars/Parquet,
 mnemônicos repetidos no leiaute oficial (ex.: `ALIQ_PIS` no C170) recebem sufixo
 `_2`, `_3`… para que as colunas sejam únicas; as posições dos campos não mudam.
 
+Arquivos SPED vêm de terceiros, e um `NOME` ou `TXT_COMPL` que começa com `=`
+viraria fórmula numa planilha. No Excel toda célula é gravada como texto, com
+o valor exato do arquivo. O CSV guarda os valores crus; com
+`exportador.csv("saida/", safe=True)` (ou `sped export --to csv --csv-safe`)
+valores que começam com `=`, `+`, `-`, `@`, tab ou CR recebem um `'` na frente
+— inclusive negativos como `-1,00`.
+
 ## CLI
 
 ```bash

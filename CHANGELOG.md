@@ -48,6 +48,10 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   agora são removidos; CR final não é mais removido em excesso.
 - Apuração de ICMS: `C190` e `D190` usam o pai do seu próprio bloco — um `D100`
   cancelado não herda mais o `C100` anterior.
+- **Segurança:** exportação para Excel grava toda célula como texto; antes um
+  `0150.NOME` como `=HYPERLINK(...)` virava fórmula ativa (P2-8). CSV ganhou
+  `safe=True` / `sped export --csv-safe`, que prefixa `'` em valores iniciados
+  por `=`, `+`, `-`, `@`, tab ou CR.
 - Campos numéricos só aceitam os dígitos `0`–`9`: `str.isdigit()` aceitava
   `²`, e o leitor quebrava ao convertê-lo.
 - `obrig` repetido nas tabelas oficiais (`"O O"`, `"OC OC"`) não desativa mais

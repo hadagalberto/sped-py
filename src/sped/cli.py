@@ -109,7 +109,7 @@ def _cmd_export(args: argparse.Namespace) -> int:
         return EXIT_USAGE
     exporter = SpedExport(args.arquivo)
     if args.to == "csv":
-        counts = exporter.csv(args.saida)
+        counts = exporter.csv(args.saida, safe=args.csv_safe)
         report: object = {"formato": "csv", "arquivos": counts}
     elif args.to == "parquet":
         paths = exporter.parquet(args.saida)
@@ -276,6 +276,12 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915
         "--to", choices=("csv", "parquet", "pandas", "polars", "excel"), default="csv"
     )
     export.add_argument("saida", nargs="?")
+    export.add_argument(
+        "--csv-safe",
+        action="store_true",
+        help="prefixa ' em valores que começam com = + - @ (fórmulas em planilhas); "
+        "no Excel as células já são sempre texto",
+    )
     export.add_argument("--json", action="store_true")
     export.set_defaults(func=_cmd_export)
 

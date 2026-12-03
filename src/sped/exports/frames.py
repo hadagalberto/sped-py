@@ -124,8 +124,16 @@ def _frames_for_parquet(source: Source, layout: Layout | None, library: str) -> 
 
 
 def to_excel(source: Source, destination: str | Path, layout: Layout | None = None) -> Path:
-    """Grava uma planilha por registro em ``destination`` (extra ``[excel]``)."""
+    """Grava uma planilha por registro em ``destination`` (extra ``[excel]``).
+
+    Toda célula é texto (``data_type == "s"``) com o valor exato do arquivo.
+    O openpyxl grava como fórmula qualquer texto que começa com ``=``, e
+    arquivos SPED vêm de terceiros (``NOME``, ``TXT_COMPL``, ``DESCR_ITEM``),
+    então o tipo é fixado célula a célula.
+    """
     openpyxl = _openpyxl()
+    from openpyxl.cell.cell import Cell  # type: ignore[import-untyped]  # noqa: PLC0415
+
     chosen, grouped = collect(source, layout)
     target = Path(destination)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -135,9 +143,18 @@ def to_excel(source: Source, destination: str | Path, layout: Layout | None = No
         sheet = workbook.create_sheet(title=code[:31])
         sheet.append(columns(chosen, code))
         for row in rows:
-            sheet.append(row)
+            sheet.append([_text_cell(Cell, sheet, value) for value in row])
     workbook.save(target)
     return target
+
+
+def _text_cell(cell_type: Any, sheet: Any, value: str) -> Any:
+    """A cell that holds ``value`` as text, never as a formula."""
+    if not value:
+        return None
+    cell = cell_type(sheet, value=value)
+    cell.data_type = "s"
+    return cell
 
 
 class SpedExport:
@@ -147,11 +164,11 @@ class SpedExport:
         self.source = source
         self.layout = layout
 
-    def csv(self, destination: str | Path) -> dict[str, int]:
-        """Exporta CSVs."""
+    def csv(self, destination: str | Path, *, safe: bool = False) -> dict[str, int]:
+        """Exporta CSVs (``safe=True`` neutraliza fórmulas; ver :func:`export_csv`)."""
         from sped.exports.csv_export import export_csv  # noqa: PLC0415
 
-        return export_csv(self.source, destination, layout=self.layout)
+        return export_csv(self.source, destination, layout=self.layout, safe=safe)
 
     def frames(self, *, library: str = "pandas") -> dict[str, Any]:
         """Exporta DataFrames."""

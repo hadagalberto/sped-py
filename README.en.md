@@ -133,6 +133,13 @@ CSV and Excel keep the published field names. Typed tabular formats append
 `_2`, `_3`… to duplicated mnemonics from the official layout (e.g. `ALIQ_PIS`
 in C170) so columns are unique; field positions never change.
 
+SPED files come from third parties, and a `NOME` or `TXT_COMPL` starting with
+`=` would become a spreadsheet formula. Excel export writes every cell as text
+with the exact file value. CSV keeps raw values; with
+`exporter.csv("out/", safe=True)` (or `sped export --to csv --csv-safe`) values
+starting with `=`, `+`, `-`, `@`, tab or CR get a leading `'` — negative
+numbers such as `-1,00` included.
+
 ## CLI
 
 ```bash

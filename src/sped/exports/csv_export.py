@@ -11,14 +11,34 @@ from typing import Any
 from sped.core.types import Layout
 from sped.exports._common import Source, columns, resolve_source
 
+#: Leading characters that make a spreadsheet read a cell as a formula
+#: (OWASP, "CSV Injection").
+FORMULA_PREFIXES: tuple[str, ...] = ("=", "+", "-", "@", "\t", "\r")
+
+
+def neutralize(value: str) -> str:
+    """Prefix ``'`` to a value a spreadsheet would run as a formula."""
+    return "'" + value if value.startswith(FORMULA_PREFIXES) else value
+
 
 def export_csv(
-    source: Source, destination: str | Path, *, layout: Layout | None = None
+    source: Source,
+    destination: str | Path,
+    *,
+    layout: Layout | None = None,
+    safe: bool = False,
 ) -> dict[str, int]:
     """Grava ``<REG>.csv`` para cada registro encontrado e devolve as contagens.
 
     O cabeçalho usa os nomes de campo publicados no leiaute oficial; os valores
     são exatamente os do arquivo de entrada (sem conversão de tipos).
+
+    Arquivos SPED vêm de terceiros: um ``NOME`` ou ``TXT_COMPL`` que começa
+    com ``=`` vira fórmula quando o CSV é aberto numa planilha. Com
+    ``safe=True`` (``sped export --csv-safe``) esses valores recebem um
+    ``'`` na frente (:func:`neutralize`); valores negativos como ``-1,00``
+    também, por começarem com ``-``. Sem ``safe`` o CSV guarda os valores
+    exatamente como estão no arquivo.
     """
     chosen, records = resolve_source(source, layout)
     target = Path(destination)
@@ -35,6 +55,7 @@ def export_csv(
                 writer = csv.writer(handle)
                 writer.writerow(columns(chosen, code))
                 writers[code] = writer
-            writers[code].writerow(record.raw_values)
+            values = record.raw_values
+            writers[code].writerow(map(neutralize, values) if safe else values)
             counts[code] += 1
     return dict(counts)
