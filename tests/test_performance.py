@@ -218,10 +218,10 @@ def test_lazy_reader_and_validate_speedup(tmp_path: Path) -> None:
         with read(path, layout=layout, strict=False) as reader:
             assert sum(1 for _ in reader) == lines
 
-    eager_per_line = _best_of(2, eager) / sample
-    stream_per_line = _best_of(2, stream) / lines
-    checked_per_line = _best_of(2, checked) / lines
-    validate_per_line = _best_of(2, lambda: validate(path)) / lines
+    eager_per_line = _best_of(3, eager) / sample
+    stream_per_line = _best_of(3, stream) / lines
+    checked_per_line = _best_of(3, checked) / lines
+    validate_per_line = _best_of(3, lambda: validate(path)) / lines
 
     assert eager_per_line / stream_per_line >= 5, (eager_per_line, stream_per_line)
     # validate() = reading + rules. The old validate() read eagerly and ran
