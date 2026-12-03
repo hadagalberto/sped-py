@@ -526,14 +526,20 @@ def _check_saldo(  # noqa: PLR0917
     fin_field: str,
     ind_fin: str,
 ) -> None:
-    """saldo final = saldo inicial (com sinal) + débitos - créditos."""
+    """saldo final = saldo inicial (com sinal) + débitos - créditos.
+
+    A zero balance may carry either indicator: "quando o saldo for zero, deve
+    ser preenchido 'D' ou 'C'" (Manual da ECD, leiaute 9, I155, p. 135;
+    Manual da ECF, leiaute 12, K155, p. 146).
+    """
     expected_abs, expected_signal = compute_saldo_final(
         record, ini_field, ind_ini, fin_field, ind_fin
     )
     stated = f"{money(number(record, fin_field))}/{record.raw_get(ind_fin) or '-'}"
     computed = f"{money(expected_abs)}/{expected_signal}"
+    indicator = record.raw_get(ind_fin)
     if number(record, fin_field) != expected_abs or (
-        record.raw_get(ind_fin) and record.raw_get(ind_fin) != expected_signal
+        indicator and expected_abs and indicator != expected_signal
     ):
         ctx.emit_id(
             rule_id,
