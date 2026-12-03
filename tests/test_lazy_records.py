@@ -61,6 +61,9 @@ def _candidates(field: FieldDef) -> list[str]:
     ]
     values.extend(field.valid_values[:4])
     values.extend(value + "0" for value in field.valid_values[:2])
+    # Fields with one code per position (ECF 0010.FORMA_TRIB_PER).
+    values.extend(value * size for value in field.valid_values[:2])
+    values.append("".join(field.valid_values)[:size])
     return list(dict.fromkeys(values))
 
 

@@ -78,9 +78,16 @@ def validate_field(  # noqa: PLR0911
             return f"{label}: data deve estar no formato DDMMAAAA"
         if not valid_date(raw):
             return f"{label}: data inválida {raw!r}"
-    if definition.valid_values and raw not in definition.valid_values:
+    if definition.valid_values and not _in_domain(definition, raw):
         return f"{label}: valor {raw!r} fora do domínio publicado"
     return None
+
+
+def _in_domain(definition: FieldDef, raw: str) -> bool:
+    """True when ``raw`` is in the published domain (per character, if so)."""
+    if definition.per_position:
+        return len(raw) == definition.size and all(char in definition.valid_values for char in raw)
+    return raw in definition.valid_values
 
 
 @lru_cache(maxsize=4096)
@@ -100,7 +107,10 @@ def _field_pattern(definition: FieldDef) -> str:
     but it must never accept an invalid one. Calendar dates are the only rule
     left out: the plan checks them with :func:`valid_date`.
     """
-    if definition.valid_values:
+    if definition.per_position:
+        chars = "".join(sorted(definition.valid_values))
+        body = f"[{re.escape(chars)}]{{{definition.size}}}"
+    elif definition.valid_values:
         accepted = sorted(
             (
                 value

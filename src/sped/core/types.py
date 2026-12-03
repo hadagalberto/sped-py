@@ -46,6 +46,9 @@ _CODE_NAMES: Final[frozenset[str]] = frozenset(
     {"CEP", "CFOP", "IE", "NCM", "TIPO_ITEM", "SER", "MES_REF"}
 )
 
+#: "formato XXXX onde X ...": a field made of one domain code per position.
+_PER_POSITION: Final = re.compile(r"formato\s+X{2,}\s+onde\s+X\b")
+
 #: Obrigatoriedade codes found in the official tables.
 OBRIG_CODES: Final[frozenset[str]] = frozenset({"O", "OC", "O*", "N", "NA", "NI"})
 
@@ -83,6 +86,23 @@ class FieldDef:
         if name.startswith("IND_") and self.size >= 2:
             return True
         return self.exact and self.size >= 2
+
+    @property
+    def per_position(self) -> bool:
+        """True when the published domain applies to each character.
+
+        A few ECF fields hold one code per period: 0010.FORMA_TRIB_PER is
+        "no formato XXXX onde X é igual a" ``0``/``R``/``P``/``A``/``E``/``S``,
+        one per quarter, and 0010.MES_BAL_RED is ``XXXXXXXXXXXX``, one per
+        month (Manual de Orientação do Leiaute 12 da ECF, pp. 72-73). The
+        value is then ``size`` characters, each taken from the domain.
+        """
+        return (
+            self.size > 1
+            and bool(self.valid_values)
+            and all(len(value) == 1 for value in self.valid_values)
+            and _PER_POSITION.search(self.description) is not None
+        )
 
     @property
     def is_date(self) -> bool:

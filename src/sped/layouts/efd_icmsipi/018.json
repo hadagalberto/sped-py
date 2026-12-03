@@ -3750,14 +3750,7 @@
      "obrig": "O",
      "tam": "012",
      "type": "N",
-     "valid_values": [
-      "“00”",
-      "“01”",
-      "“02”",
-      "“03”",
-      "“04”",
-      "“05”"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -5982,12 +5975,7 @@
      "obrig": "O",
      "tam": "-",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "02",
@@ -10775,11 +10763,7 @@
      "obrig": " O",
      "tam": "008*",
      "type": "N",
-     "valid_values": [
-      "02",
-      "2D",
-      "60"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -21883,13 +21867,7 @@
      "obrig": "OC",
      "tam": "003",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "3",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -22020,10 +21998,7 @@
      "obrig": "O",
      "tam": "008*",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -22905,10 +22880,7 @@
      "obrig": "O",
      "tam": "001*",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     }
    ],
    "level": 2,

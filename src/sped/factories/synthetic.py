@@ -153,6 +153,8 @@ def _values(  # noqa: PLR0912
             result.append(overrides[f"{code}.{definition.name}"])
         elif definition.name in overrides:
             result.append(overrides[definition.name])
+        elif definition.per_position:
+            result.append(definition.valid_values[0] * definition.size)
         elif definition.valid_values:
             result.append(definition.valid_values[0])
         elif definition.is_date or definition.name.startswith("DT_"):

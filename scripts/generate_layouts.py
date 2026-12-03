@@ -365,7 +365,11 @@ def parse_pdf(path: Path) -> dict[str, ParsedRegister]:
                         for token in re.split(r"[,;]", match.group(3))
                         if token.strip() and len(token.strip()) <= 8
                     ]
-                    if num in reg.fields:
+                    # The note names the field ("Campo 05 (CHV_NFE)"). A page can
+                    # end one register and start the next, so a note whose name
+                    # differs belongs to another register: never attach it.
+                    named = field_name(match.group(2)).upper()
+                    if num in reg.fields and reg.fields[num]["name"].upper() == named:
                         reg.fields[num]["valid_values"] = tokens
     return registers
 

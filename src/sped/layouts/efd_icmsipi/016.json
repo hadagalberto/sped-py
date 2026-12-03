@@ -1406,10 +1406,7 @@
      "obrig": "O",
      "tam": "060",
      "type": "C",
-     "valid_values": [
-      "S",
-      "A"
-     ]
+     "valid_values": []
     }
    ],
    "level": 2,
@@ -1490,10 +1487,7 @@
      "obrig": "O",
      "tam": "001*",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -1961,12 +1955,7 @@
      "obrig": "O",
      "tam": "-",
      "type": "N",
-     "valid_values": [
-      "01",
-      "1B",
-      "04",
-      "55"
-     ]
+     "valid_values": []
     },
     {
      "dec": "02",
@@ -3314,13 +3303,7 @@
      "obrig": "OC",
      "tam": "006",
      "type": "C",
-     "valid_values": [
-      "00",
-      "01",
-      "06",
-      "07",
-      "08"
-     ]
+     "valid_values": []
     },
     {
      "dec": "02",
@@ -3350,16 +3333,7 @@
      "obrig": "O",
      "tam": "003*",
      "type": "N",
-     "valid_values": [
-      "“01”",
-      "“02”",
-      "“03’",
-      "“04”",
-      "“05”",
-      "“06”",
-      "“07”",
-      "“08”"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -4209,12 +4183,7 @@
      "obrig": "OC",
      "tam": "004",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -5976,12 +5945,7 @@
      "obrig": "O",
      "tam": "-",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "02",
@@ -6722,10 +6686,7 @@
      "obrig": "O O",
      "tam": "006",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -6809,13 +6770,7 @@
      "obrig": "O O",
      "tam": "002*",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "3",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -7016,10 +6971,7 @@
      "obrig": "O O",
      "tam": "021",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -7325,10 +7277,7 @@
      "obrig": " O",
      "tam": "-",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "02",
@@ -7492,10 +7441,7 @@
      "obrig": "O O",
      "tam": "002",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -7505,13 +7451,7 @@
      "obrig": "O O",
      "tam": "008*",
      "type": "N",
-     "valid_values": [
-      "00",
-      "01",
-      "02",
-      "03",
-      "99"
-     ]
+     "valid_values": []
     },
     {
      "dec": "02",
@@ -10864,11 +10804,7 @@
      "obrig": " O",
      "tam": "008*",
      "type": "N",
-     "valid_values": [
-      "02",
-      "2D",
-      "60"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -13141,11 +13077,7 @@
      "obrig": " O",
      "tam": "009",
      "type": "N",
-     "valid_values": [
-      "06",
-      "28",
-      "29"
-     ]
+     "valid_values": []
     }
    ],
    "level": 3,
@@ -15551,12 +15483,7 @@
      "obrig": " OC",
      "tam": "014",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -16709,13 +16636,7 @@
      "obrig": " O",
      "tam": "008*",
      "type": "N",
-     "valid_values": [
-      "2E",
-      "13",
-      "14",
-      "15",
-      "16"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -18034,14 +17955,7 @@
      "obrig": "O O",
      "tam": "003*",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "3",
-      "4",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -19298,12 +19212,7 @@
      "obrig": "OC",
      "tam": "004",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -19897,12 +19806,7 @@
      "obrig": "OC",
      "tam": "004",
      "type": "C",
-     "valid_values": [
-      "0",
-      "1",
-      "2",
-      "9"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -20096,12 +20000,7 @@
      "obrig": "O",
      "tam": "002",
      "type": "C",
-     "valid_values": [
-      "001",
-      "002",
-      "006",
-      "999"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -20768,10 +20667,7 @@
      "obrig": "O",
      "tam": "004*",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -21166,10 +21062,7 @@
      "obrig": "O",
      "tam": "008*",
      "type": "N",
-     "valid_values": [
-      "0",
-      "1"
-     ]
+     "valid_values": []
     },
     {
      "dec": "-",

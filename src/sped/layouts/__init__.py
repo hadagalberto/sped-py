@@ -7,6 +7,7 @@ Every JSON file records the official source URL and date; see
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 from functools import lru_cache
@@ -63,6 +64,62 @@ def version_info(cod_ver: str, obrigacao: str = "efd_icmsipi") -> dict[str, str]
     raise KeyError(f"COD_VER {cod_ver!r} não disponível para {obrigacao!r}")
 
 
+def _is_required(obrig: str) -> bool:
+    """Read the official "Obrigatório" column of a field.
+
+    EFD ICMS/IPI prints ``O``/``OC``/``O*``; EFD-Contribuições prints ``S``/
+    ``N`` (Guia Prático 1.35, e.g. registro 0000, p. 66); ECD and ECF print
+    ``Sim``/``Não``, sometimes followed by the validation rules. Extracted
+    cells may repeat the token (``"O O"``, ``"OC OC"``) or split it
+    (``"S im"``). ``OC`` is conditional, never required, even when its note
+    quotes a "Sim" (ECF 0020.CEBAS: "OC Deve ser preenchido caso o campo
+    POSSUI_CEBAS for igual a 'S - Sim'").
+    """
+    tokens = obrig.split()
+    first = tokens[0] if tokens else ""
+    if first.startswith("OC"):
+        return False
+    if re.match(r"^O(?:\*|$)", first):
+        return True
+    compact = "".join(tokens).lower()
+    if (first == "S" and len(tokens) == 1) or compact.startswith("sim"):
+        return True
+    return "Sim" in obrig and "Não" not in obrig
+
+
+#: Quotes and separators that the PDF extraction left inside value lists
+#: (``“01”``, ``03`` with a closing single quote, ``63 e 67``, ``5”. “6``).
+_VALUE_QUOTES: Final = "\u201c\u201d\u2018\u2019\"' "
+_VALUE_SPLIT: Final = re.compile(r"\s+e\s+|[.;,]\s+")
+
+
+def _domain(values: Any, *, size: int, exact: bool, dec: int, is_date: bool) -> tuple[str, ...]:
+    """Clean a published value list into the codes a field can hold.
+
+    The extracted lists keep the guide's typography: curly quotes around
+    codes and "e" or ". " between the last two. Those are removed. A code
+    that cannot fit the field (``02`` in a field of exactly one character,
+    ``10`` in one of size 1) is never a valid value, and a date never has a
+    domain (ECF X485 prints ``DDMMAAAA`` there): such entries are dropped,
+    so the domain check cannot reject every value of the field. A decimal
+    field keeps no domain either: the extraction split its list on the
+    decimal comma (EFD ICMS/IPI 014, 1975.ALIQ_IMP_BASE "3,50; 6,00" became
+    ``3``, ``50``, ``6``, ``00``).
+    """
+    if is_date or dec:
+        return ()
+    codes: list[str] = []
+    for value in values:
+        for token in _VALUE_SPLIT.split(str(value)):
+            code = token.strip(_VALUE_QUOTES)
+            if not code.replace(".", "").isalnum():
+                continue
+            if size and (len(code) != size if exact else len(code) > size):
+                continue
+            codes.append(code)
+    return tuple(dict.fromkeys(codes))
+
+
 def _parse_field(raw: dict[str, Any]) -> FieldDef:
     tam = str(raw["tam"])
     exact = tam.endswith("*")
@@ -71,15 +128,8 @@ def _parse_field(raw: dict[str, Any]) -> FieldDef:
     dec_raw = str(raw.get("dec", "-"))
     dec = int(dec_raw) if dec_raw.isdigit() else 0
     obrig = str(raw.get("obrig", ""))
-    valid = raw.get("valid_values", ())
-    # EFD ICMS/IPI uses O/OC/O*; ECD, ECF and EFD-Contribuições use
-    # "Sim"/"Não" in the official "Obrigatório" column. Some extracted tables
-    # repeat the token ("O O", "OC OC"), so normalise before matching —
-    # otherwise officially required fields silently become optional.
-    tokens = obrig.split()
-    first = tokens[0] if tokens else ""
-    required = bool(re.match(r"^O(?:\*|$)", first)) or ("Sim" in obrig and "Não" not in obrig)
-    return FieldDef(
+    required = _is_required(obrig)
+    definition = FieldDef(
         num=int(raw["num"]),
         name=str(raw["name"]),
         ftype=str(raw["type"]),
@@ -88,9 +138,12 @@ def _parse_field(raw: dict[str, Any]) -> FieldDef:
         dec=dec,
         description=str(raw.get("description", "")),
         required=required,
-        conditional=first.startswith("OC") or "condicion" in obrig.lower(),
-        valid_values=tuple(str(value) for value in valid),
+        conditional=obrig.lstrip().startswith("OC") or "condicion" in obrig.lower(),
     )
+    valid = _domain(
+        raw.get("valid_values", ()), size=size, exact=exact, dec=dec, is_date=definition.is_date
+    )
+    return dataclasses.replace(definition, valid_values=valid) if valid else definition
 
 
 def _parse_document(document: dict[str, Any]) -> Layout:
