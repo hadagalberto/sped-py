@@ -258,12 +258,14 @@ def test_dot_decimal_separator_is_rejected() -> None:
 # --- M2: a pipe cannot appear inside a value -------------------------------
 
 
-def test_writer_rejects_pipe_inside_value() -> None:
+def test_writer_rejects_pipe_inside_value(tmp_path: Path) -> None:
     """``|`` is the field delimiter and can never be part of a value."""
     with pytest.raises(ValueError, match=r"\|"):
         format_line("C170", ("AB|CD",))
+    # Written under tmp_path: the writer opens the target before it rejects
+    # the value, and a relative path left an empty unused.txt in the repo.
     with pytest.raises(ValueError, match=r"\|"):
-        write([("C170", ("AB|CD",))], "unused.txt")
+        write([("C170", ("AB|CD",))], tmp_path / "unused.txt")
 
 
 # --- M3: 9900 lines follow first appearance, not alphabetical order --------
