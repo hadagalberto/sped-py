@@ -161,9 +161,15 @@ for record in IndexedReader("arquivo.txt").by_type("C170"):
 Regeneration needs `pip install -e '.[tools]'` (`pdfplumber`). When an old
 version's extraction loses table rows, the generator fills each gap only with
 the same-numbered field from the official v3.2.4 complete table and records the
-count in `metadata.gap_filled_fields` / `layout.gap_filled_fields`; no field
-position is invented, but those fields are explicitly flagged as coming from
-the latest published complete table rather than that version's own manual.
+count in `metadata.gap_filled_fields` / `layout.gap_filled_fields` (also shown
+by `sped info`). That gap-filling once leaked 2027 fields such as
+`IND_BENEFICIO` into older versions, so every EFD ICMS/IPI register that differs
+between versions is replaced by a list checked by hand against that version's
+Guia Prático or Nota Técnica (document and page in `scripts/layout_overrides/`).
+`tests/test_layout_golden.py` and `tests/test_layout_invariants.py` keep the
+layouts pinned to the official tables; ECD and ECF cross-version differences are
+listed in `tests/layout_changes.yaml` but are not yet checked against the
+manuals field by field.
 
 Versioned JSON layouts live in `src/sped/layouts/<obrigacao>/` and record the
 official source URL, publication date and validity period. The official

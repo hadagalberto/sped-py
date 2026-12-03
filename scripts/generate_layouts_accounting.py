@@ -57,8 +57,11 @@ from generate_layouts import (
     W,
     _row_to_field,
     norm,
+    official_size,
+    official_type,
     validate_layout,
 )
+from layout_fixes import apply_fixes
 
 ROOT: Final = Path(__file__).resolve().parent.parent
 CACHE: Final = ROOT / "tmp" / "pdf"
@@ -209,14 +212,15 @@ def _ecf_docx(path: Path) -> dict[str, ParsedRegister]:
         if "campo" not in head[1].lower() or "tipo" not in head[3].lower():
             continue
         for row in rows[1:]:
-            if len(row) < 7 or not norm(row[0]).isdigit():
+            number = norm(row[0]).replace(" ", "") if row else ""
+            if len(row) < 7 or not number.isdigit():
                 continue
-            num = int(norm(row[0]))
+            num = int(number)
             name = "".join(norm(row[1]).split())
-            ftype = norm(row[3])
+            ftype = official_type(norm(row[3]))
             if ftype not in {"C", "N"} or not name:
                 continue
-            tam = norm(row[4]) or "-"
+            tam = official_size(norm(row[4]))
             dec = norm(row[5]) or "-"
             valid_raw = norm(row[6])
             valid = [
@@ -416,6 +420,7 @@ def _document(source: Source, registers: dict[str, ParsedRegister]) -> dict[str,
     }
     # A ECF 12 (manual oficial, item 8004) não publica S990 para o bloco S;
     # o gerador não inventa registros ausentes da fonte oficial.
+    apply_fixes(document)
     validate_layout(document, enforce_block_closings=source.obrigacao != "ecf")
     return document
 

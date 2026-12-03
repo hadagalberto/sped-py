@@ -2,7 +2,8 @@
  "metadata": {
   "cod_ver": "015",
   "complete_table_source": "https://www.confaz.fazenda.gov.br/legislacao/arquivo-manuais/guia_pratico_efd___versao_3-2-4.docx",
-  "gap_filled_fields": 1656,
+  "corrected_registers": 27,
+  "gap_filled_fields": 1674,
   "obrigacao": "efd_icmsipi",
   "source_date": "2020-08-01",
   "source_page": "http://sped.rfb.gov.br/item/show/7233",
@@ -222,7 +223,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "CLASSIFICAÇÃO DO ESTABELECIMENTO INDUSTRIAL OU EQUIPARADO A INDUSTRIAL"
   },
@@ -628,10 +629,31 @@
      "tam": "010",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Dados complementares do endereço",
+     "name": "COMPL",
+     "num": 12,
+     "obrig": "OC",
+     "tam": "060",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Bairro em que o imóvel está situado",
+     "name": "BAIRRO",
+     "num": 13,
+     "obrig": "OC",
+     "tam": "060",
+     "type": "C",
+     "valid_values": []
     }
    ],
    "level": 2,
    "occurrence": "vários por arquivo",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 31 (COMPL e BAIRRO impressos sem os números 12 e 13)",
    "title": "TABELA DE CADASTRO DO PARTICIPANTE"
   },
   "0175": {
@@ -851,7 +873,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "TABELA DE IDENTIFICAÇÃO DO ITEM (PRODUTO E SERVIÇOS)"
   },
@@ -1017,20 +1039,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Representação alfanumérica do código de barra da unidade comercial do produto, se houver",
-     "name": "COD_BARRA",
-     "num": 4,
-     "obrig": "OC",
-     "tam": "-",
-     "type": "C",
-     "valid_values": []
     }
    ],
    "level": 3,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 38",
    "title": "FATORES DE CONVERSÃO DE UNIDADES"
   },
   "0300": {
@@ -1106,7 +1119,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CADASTRO DE BENS OU COMPONENTES DO ATIVO IMOBILIZADO"
   },
@@ -1313,7 +1326,7 @@
     {
      "dec": "-",
      "description": "Nível da conta analítica/grupo de contas.",
-     "name": "NÍVEL",
+     "name": "NIVEL",
      "num": 5,
      "obrig": "O",
      "tam": "005",
@@ -1415,7 +1428,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 1,
    "occurrence": "vários (por arquivo)",
    "title": "ENCERRAMENTO DO BLOCO 0"
   },
@@ -1442,7 +1455,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ABERTURA DO BLOCO 1"
   },
@@ -1900,7 +1913,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "OPERAÇÕES DE EXPORTAÇÃO INDIRETA – MERCADORIAS DE TERCEIROS."
   },
@@ -1977,7 +1990,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CONTROLE DE CRÉDITOS FISCAIS - ICMS."
   },
@@ -2026,7 +2039,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 5,
      "obrig": "OC",
      "tam": "044*",
@@ -2178,7 +2191,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:1",
    "title": "INFORMAÇÕES CONSOLIDADAS DE SALDOS DE RESTITUIÇÃO, RESSARCIMENTO E COMPLEMENTAÇÃO DO ICMS POR MOTIVO"
   },
@@ -2295,7 +2308,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "MOVIMENTAÇÃO DIÁRIA DE COMBUSTÍVEIS"
   },
@@ -2400,20 +2413,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Capacidade de armazenagem, em litros",
-     "name": "CAP_TANQUE",
-     "num": 11,
-     "obrig": "O",
-     "tam": "006",
-     "type": "N",
-     "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 276",
    "title": "MOVIMENTAÇÃO DIÁRIA DE COMBUSTÍVEIS POR TANQUE"
   },
   "1320": {
@@ -2529,7 +2533,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "VOLUME DE VENDAS"
   },
@@ -2586,7 +2590,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "BOMBAS"
   },
@@ -2765,7 +2769,7 @@
     },
     {
      "dec": "02",
-     "description": "Outras entradas ( litros / kg)",
+     "description": "Outras entradas (litros / kg)",
      "name": "OUTR_ENTR",
      "num": 7,
      "obrig": "OC",
@@ -2806,7 +2810,7 @@
     {
      "dec": "02",
      "description": "Saídas (litros / kg)",
-     "name": "SAÍDAS",
+     "name": "SAIDAS",
      "num": 11,
      "obrig": "OC",
      "tam": "-",
@@ -2885,7 +2889,7 @@
     },
     {
      "dec": "-",
-     "description": "Tipo de resíduo produzido: 01 - Bagaço de cana 02 - DDG 03 – WDG 04 – (DDG + WDG)",
+     "description": "Tipo de resíduo produzido: 01 - Bagaço de cana 02 - DDG 03 - WDG",
      "name": "TP_RESIDUO",
      "num": 19,
      "obrig": "O",
@@ -2902,40 +2906,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "02",
-     "description": "Quantidade de resíduo produzido de DDG (toneladas )",
-     "name": "QTD_RESIDUO_DDG",
-     "num": 21,
-     "obrig": "O",
-     "tam": "-",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "02",
-     "description": "Quantidade de resíduo produzido de WDG (toneladas)",
-     "name": "QTD_RESIDUO_WDG",
-     "num": 22,
-     "obrig": "O",
-     "tam": "-",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "02",
-     "description": "Quantidade de resíduo produzido de bagaço de cana (toneladas)",
-     "name": "QTD_RESIDUO_CANA",
-     "num": 23,
-     "obrig": "O",
-     "tam": "-",
-     "type": "N",
-     "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 280 (20 campos, mesma lista do leiaute 016)",
    "title": "Produção diária da usina."
   },
   "1400": {
@@ -3653,7 +3628,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "V",
    "title": "DOCUMENTOS FISCAIS CANCELADOS/INUTILIZADOS"
   },
@@ -3834,7 +3809,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "PERÍODO DA SUB-APURAÇÃO DO ICMS"
   },
@@ -3971,7 +3946,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "SUB-APURAÇÃO DO ICMS"
   },
@@ -4016,20 +3991,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025: 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos); 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025; 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025; 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025; 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;",
-     "name": "IND_BENEFICIO",
-     "num": 5,
-     "obrig": "O",
-     "tam": "001",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 5,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 293",
    "title": "AJUSTE/BENEFÍCIO/INCENTIVO DA SUB-APURAÇÃO DO ICMS"
   },
   "1922": {
@@ -4095,7 +4061,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 6,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES ADICIONAIS DOS AJUSTES DA SUB-APURAÇÃO DO ICMS"
   },
@@ -4194,7 +4160,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC",
      "tam": "044*",
@@ -4307,6 +4273,16 @@
     },
     {
      "dec": "-",
+     "description": "Número do processo ou auto de infração ao qual a obrigação está vinculada, se houver.",
+     "name": "NUM_PROC",
+     "num": 6,
+     "obrig": "OC",
+     "tam": "015",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
      "description": "Indicador da origem do processo: 0- SEFAZ; 1- Justiça Federal; 2- Justiça Estadual; 9- Outros",
      "name": "IND_PROC",
      "num": 7,
@@ -4338,7 +4314,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -4348,6 +4324,7 @@
    ],
    "level": 5,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 295",
    "title": "OBRIGAÇÕES DO ICMS A RECOLHER – OPERAÇÕES REFERENTES À SUB-APURAÇÃO"
   },
   "1960": {
@@ -4483,7 +4460,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 2,
    "occurrence": "1:N",
    "title": "GIAF 1 - GUIA DE INFORMAÇÃO E APURAÇÃO DE INCENTIVOS FISCAIS E FINANCEIROS: INDÚSTRIA (CRÉDITO PRESUMIDO)"
   },
@@ -4814,7 +4791,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:4",
    "title": "GIAF 4 GUIA DE INFORMAÇÃO E APURAÇÃO DE INCENTIVOS FISCAIS E FINANCEIROS: CENTRAL DE DISTRIBUIÇÃO (ENTRADAS/SAÍDAS)"
   },
@@ -4959,7 +4936,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 0,
    "occurrence": "um por Arquivo",
    "title": "ENCERRAMENTO DO ARQUIVO DIGITAL."
   },
@@ -5224,7 +5201,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "NOTA FISCAL (CÓDIGO 01), NOTA FISCAL DE SERVIÇOS (CÓDIGO 03), NOTA FISCAL DE SERVIÇOS AVULSA (CÓDIGO 3B), NOTA FISCAL DE PRODUTOR (CÓDIGO 04), CONHECIMENTO DE TRANSPORTE RODOVIÁRIO DE CARGAS (CÓDIGO 08), NF-e (CÓDIGO 55), NFC-e (CÓDIGO 65) e NF3-e (CÓDIGO 66)."
   },
@@ -5622,7 +5599,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "SERVIÇOS PRESTADOS POR INSTITUIÇÕES FINANCEIRAS"
   },
@@ -6132,7 +6109,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "um (por arquivo)",
    "title": "UNIPROFISSIONAL - EMPREGADOS E SÓCIOS"
   },
@@ -6186,7 +6163,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 1,
    "occurrence": "vários (por arquivo)",
    "title": "ABERTURA DO BLOCO C"
   },
@@ -6483,7 +6460,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "NOTA FISCAL (CÓDIGO 01), NOTA FISCAL AVULSA (CÓDIGO 1B), NOTA FISCAL DE PRODUTOR (CÓDIGO 04), NF-e (CÓDIGO 55) e NFC-e (CÓDIGO 65)."
   },
@@ -6641,7 +6618,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "PROCESSO REFERENCIADO"
   },
@@ -6827,7 +6804,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC OC",
      "tam": "044*",
@@ -7129,7 +7106,7 @@
     {
      "dec": "02",
      "description": "Valor pago de COFINS na importação",
-     "name": "COFINSIMP",
+     "name": "COFINS_IMP",
      "num": 5,
      "obrig": "OC ",
      "tam": "-",
@@ -7147,7 +7124,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "COMPLEMENTO DE DOCUMENTO - OPERAÇÕES DE IMPORTAÇÃO (CÓDIGOS 01 e 55)"
   },
@@ -8536,20 +8513,11 @@
      "tam": "008*",
      "type": "C",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Quantidade de selo de controle do IPI aplicada",
-     "name": "QT_SELO_IPI",
-     "num": 3,
-     "obrig": " O",
-     "tam": "012",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:1",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 89",
    "title": "OPERAÇÕES COM PRODUTOS SUJEITOS A SELO DE CONTROLE IPI (VÁLIDO ATÉ 31/12/2018)"
   },
   "C178": {
@@ -8650,10 +8618,21 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor da parcela do imposto retido em remessa promovida por substituído intermediário",
+     "name": "ICMS_RET",
+     "num": 6,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:1",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 90",
    "title": "INFORMAÇÕES COMPLEMENTARES ST (CÓDIGO 01)"
   },
   "C180": {
@@ -8767,20 +8746,11 @@
      "tam": "-",
      "type": "C",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Código do produto indicado no campo cProd da NF-e",
-     "name": "COD_PROD",
-     "num": 12,
-     "obrig": "OC ",
-     "tam": "60",
-     "type": "C",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:1",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 91",
    "title": "INFORMAÇÕES COMPLEMENTARES DAS OPERAÇÕES DE ENTRADA DE MERCADORIAS SUJEITAS À SUBSTITUIÇÃO TRIBUTÁRIA (CÓDIGO 01, 1B, 04 e 55)."
   },
   "C181": {
@@ -9518,7 +9488,7 @@
      "description": "Texto fixo contendo \"C195\"",
      "name": "REG",
      "num": 1,
-     "obrig": "O O",
+     "obrig": "O",
      "tam": "004",
      "type": "C",
      "valid_values": []
@@ -9528,7 +9498,7 @@
      "description": "Código da observação do lançamento fiscal (campo 02 do Registro 0460)",
      "name": "COD_OBS",
      "num": 2,
-     "obrig": "O O",
+     "obrig": "O",
      "tam": "006",
      "type": "C",
      "valid_values": []
@@ -9538,14 +9508,15 @@
      "description": "Descrição complementar do código de observação.",
      "name": "TXT_COMPL",
      "num": 3,
-     "obrig": "OC OC",
+     "obrig": "OC",
      "tam": "-",
      "type": "C",
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:1",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 105",
    "title": "OBSERVAÇÕES DO LANÇAMENTO FISCAL (CÓDIGO 01, 1B, 04, 55 E 65)"
   },
   "C197": {
@@ -9629,20 +9600,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025: 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos); 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025; 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025; 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025; 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;",
-     "name": "IND_BENEFICIO",
-     "num": 9,
-     "obrig": "OC OC",
-     "tam": "001",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 106",
    "title": "OUTRAS OBRIGAÇÕES TRIBUTÁRIAS, AJUSTES E INFORMAÇÕES DE VALORES PROVENIENTES DE DOCUMENTO FISCAL."
   },
   "C300": {
@@ -9758,7 +9720,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "RESUMO DIÁRIO DAS NOTAS FISCAIS DE VENDA A CONSUMIDOR (CÓDIGO 02)"
   },
@@ -9882,7 +9844,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "REGISTRO ANALÍTICO DO RESUMO DIÁRIO DAS NOTAS FISCAIS DE VENDA A CONSUMIDOR (CÓDIGO 02)."
   },
@@ -9989,7 +9951,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "ITENS DO RESUMO DIÁRIO DOS DOCUMENTOS (CÓDIGO 02)."
   },
@@ -10136,7 +10098,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES COMPLEMENTARES DAS OPERAÇÕES DE SAÍDA DE MERCADORIAS SUJEITAS À SUBSTITUIÇÃO TRIBUTÁRIA (CÓDIGO 02)"
   },
@@ -10507,7 +10469,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 4,
    "occurrence": "vários (por arquivo)",
    "title": "INFORMAÇÕES COMPLEMENTARES DAS OPERAÇÕES DE SAÍDA DE MERCADORIAS SUJEITAS À SUBSTITUIÇÃO TRIBUTÁRIA (CÓDIGO 02)"
   },
@@ -10661,7 +10623,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "EQUIPAMENTO ECF (CÓDIGO 02, 2D e 60)"
   },
@@ -10742,7 +10704,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "REDUÇÃO Z (CÓDIGO 02, 2D e 60)"
   },
@@ -11224,7 +11186,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
    "title": "COMPLEMENTO DO CUPOM FISCAL ELETRÔNICO EMITIDO POR ECF – CF-e-ECF (CÓDIGO 60)"
   },
@@ -12011,7 +11973,7 @@
     {
      "dec": "-",
      "description": "Código de tipo de Ligação 1 - Monofásico 2 - Bifásico 3 - Trifásico",
-     "name": "TPLIGACAO",
+     "name": "TP_LIGACAO",
      "num": 26,
      "obrig": "OC OC",
      "tam": "001*",
@@ -12031,17 +11993,17 @@
     {
      "dec": "-",
      "description": "Chave da Nota Fiscal de Energia Elétrica Eletrônica",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 28,
      "obrig": "OC OC",
      "tam": "044*",
-     "type": "C",
+     "type": "N",
      "valid_values": []
     },
     {
      "dec": "-",
      "description": "Finalidade da emissão do documento eletrônico: 1 – Normal 2 – Substituição 3 – Normal com ajuste",
-     "name": "FIN_DOCe",
+     "name": "FIN_DOCE",
      "num": 29,
      "obrig": "OC OC",
      "tam": "001*",
@@ -12051,11 +12013,11 @@
     {
      "dec": "-",
      "description": "Chave da nota referenciada.",
-     "name": "CHV_DOCe_REF",
+     "name": "CHV_DOCE_REF",
      "num": 30,
      "obrig": "OC OC",
      "tam": "044*",
-     "type": "C",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -12087,80 +12049,11 @@
      "tam": "-",
      "type": "C",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Código do modelo do documento fiscal referenciado, conforme a Tabela 4.1.1",
-     "name": "COD_MOD_DOC_REF",
-     "num": 34,
-     "obrig": "OC OC",
-     "tam": "002*",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Código de autenticação digital do registro (Convênio 115/2003).",
-     "name": "HASH_DOC_REF",
-     "num": 35,
-     "obrig": "OC OC",
-     "tam": "32",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Série do documento fiscal referenciado.",
-     "name": "SER_DOC_REF",
-     "num": 36,
-     "obrig": "OC OC",
-     "tam": "004",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Número do documento fiscal referenciado.",
-     "name": "NUM_DOC_REF",
-     "num": 37,
-     "obrig": "OC OC",
-     "tam": "009",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Mês e ano da emissão do documento fiscal referenciado.",
-     "name": "MES_DOC_REF",
-     "num": 38,
-     "obrig": "OC OC",
-     "tam": "006*",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "2",
-     "description": "Energia injetada",
-     "name": "ENER_INJET",
-     "num": 39,
-     "obrig": "OC OC",
-     "tam": "-",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "2",
-     "description": "Outras deduções",
-     "name": "OUTRAS_DED",
-     "num": 40,
-     "obrig": "OC OC",
-     "tam": "-",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 2,
    "occurrence": "vários (por arquivo)",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 133",
    "title": "NOTA FISCAL/CONTA DE ENERGIA ELÉTRICA (CÓDIGO 06), NOTA FISCAL DE ENERGIA ELÉTRICA ELETRÔNICA – NF3e (CÓDIGO 66), NOTA FISCAL/CONTA DE FORNECIMENTO D'ÁGUA CANALIZADA (CÓDIGO 29) E NOTA FISCAL CONSUMO FORNECIMENTO DE GÁS (CÓDIGO 28) E NOTA FISCAL ELETRÔNICA DO GÁS (CÓDIGO 76)."
   },
   "C510": {
@@ -12652,20 +12545,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025: 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos); 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025; 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025; 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025; 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;",
-     "name": "IND_BENEFICIO",
-     "num": 9,
-     "obrig": "OC OC",
-     "tam": "001",
-     "type": "N",
-     "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 142",
    "title": "OUTRAS OBRIGAÇÕES TRIBUTÁRIAS, AJUSTES E INFORMAÇÕES DE VALORES PROVENIENTES DE DOCUMENTO FISCAL"
   },
   "C600": {
@@ -12891,7 +12775,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CONSOLIDAÇÃO DIÁRIA DE NOTAS FISCAIS/CONTAS DE ENERGIA ELÉTRICA (CÓDIGO 06), NOTA FISCAL/CONTA DE FORNECIMENTO D'ÁGUA CANALIZADA (CÓDIGO 29) E NOTA FISCAL/CONTA DE FORNECIMENTO DE GÁS (CÓDIGO 28) (EMPRESAS NÃO OBRIGADAS AO CONVÊNIO ICMS 115/03)."
   },
@@ -13309,7 +13193,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CONSOLIDAÇÃO DOS DOCUMENTOS NF/CONTA ENERGIA ELÉTRICA (CÓD 06), EMITIDAS EM VIA ÚNICA (EMPRESAS OBRIGADAS À ENTREGA DO ARQUIVO PREVISTO NO CONVÊNIO ICMS 115/03), NOTA FISCAL/CONTA DE FORNECIMENTO DE GÁS CANALIZADO (CÓDIGO 28) e NOTA FISCAL DE ENERGIA ELÉTRICA ELETRÔNICA – NF3e (CÓDIGO 66)"
   },
@@ -13426,7 +13310,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "REGISTRO ANALÍTICO DOS DOCUMENTOS (CÓDIGOS 06, 28 e 66)."
   },
@@ -13473,7 +13357,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N (um ou vários por registro C700)",
    "title": "REGISTRO DE INFORMAÇÕES DE ST POR UF (CÓDIGOS 06 e 66)"
   },
@@ -13884,7 +13768,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES COMPLEMENTARES DAS OPERAÇÕES DE SAÍDA DE MERCADORIAS SUJEITAS À SUBSTITUIÇÃO TRIBUTÁRIA (CF-E-SAT) (CÓDIGO 59)"
   },
@@ -14105,7 +13989,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "ITENS DO RESUMO DIÁRIO DOS DOCUMENTOS (CF-E-SAT) (CÓDIGO 59)"
   },
@@ -14252,7 +14136,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES COMPLEMENTARES DAS OPERAÇÕES DE SAÍDA DE MERCADORIAS SUJEITAS À SUBSTITUIÇÃO TRIBUTÁRIA (CF-E-SAT) (CÓDIGO 59)"
   },
@@ -14366,7 +14250,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ENCERRAMENTO DO BLOCO C"
   },
@@ -14522,7 +14406,7 @@
     {
      "dec": "-",
      "description": "Tipo de Conhecimento de Transporte Eletrônico conforme definido no Manual de Integração do CT-e ou do Bilhete de Passagem Eletrônico conforme definido no Manual de Integração do BP-e",
-     "name": "TP_CT-e",
+     "name": "TP_CT_E",
      "num": 13,
      "obrig": "OC OC",
      "tam": "001*",
@@ -14650,7 +14534,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "NOTA FISCAL DE SERVIÇO DE TRANSPORTE (CÓDIGO 07) E CONHECIMENTOS DE TRANSPORTE RODOVIÁRIO DE CARGAS (CÓDIGO 08), CONHECIMENTOS DE TRANSPORTE DE CARGAS AVULSO (CÓDIGO 8B), AQUAVIÁRIO DE CARGAS (CÓDIGO 09), AÉREO (CÓDIGO 10), FERROVIÁRIO DE CARGAS (CÓDIGO 11), MULTIMODAL DE CARGAS (CÓDIGO 26), NOTA FISCAL DE TRANSPORTE FERROVIÁRIO DE CARGA (CÓDIGO 27), CONHECIMENTO DE TRANSPORTE ELETRÔNICO – CT-e (CÓDIGO 57), Conhecimento de Transporte Eletrônico para Outros Serviços - CT-e OS (CÓDIGO 67) E BILHETE DE PASSAGEM ELETRÔNICO – BP-e (CÓDIGO 63)"
   },
@@ -14811,7 +14695,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:1",
    "title": "COMPLEMENTO DA NOTA FISCAL DE SERVIÇOS DE TRANSPORTE (CÓDIGO 07)"
   },
@@ -15658,7 +15542,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "COMPLEMENTO DO CONHECIMENTO MULTIMODAL DE CARGAS (CÓDIGO 26)"
   },
@@ -16054,20 +15938,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025: 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos); 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025; 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025; 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025; 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;",
-     "name": "IND_BENEFICIO",
-     "num": 9,
-     "obrig": "OC OC",
-     "tam": "001",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 180",
    "title": "Outras obrigações tributárias, ajustes e informações de valores provenientes do documento fiscal."
   },
   "D300": {
@@ -16273,7 +16148,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "REGISTRO ANALÍTICO DOS BILHETES CONSOLIDADOS DE PASSAGEM RODOVIÁRIO (CÓDIGO 13), DE PASSAGEM AQUAVIÁRIO (CÓDIGO 14), DE PASSAGEM E NOTA DE BAGAGEM (CÓDIGO 15) E DE PASSAGEM FERROVIÁRIO (CÓDIGO 16)"
   },
@@ -16497,7 +16372,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "REDUÇÃO Z (CÓDIGOS 2E, 13, 14, 15 e 16)."
   },
@@ -16658,7 +16533,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "vários (por arquivo)",
    "title": "COMPLEMENTO DOS DOCUMENTOS INFORMADOS (CÓDIGOS 13, 14, 15 e 16 e 2E)"
   },
@@ -17430,7 +17305,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "vários (por arquivo)",
    "title": "NOTA FISCAL DE SERVIÇO DE COMUNICAÇÃO (CÓDIGO 21) E NOTA FISCAL DE SERVIÇO DE TELECOMUNICAÇÃO (CÓDIGO 22)."
   },
@@ -17637,7 +17512,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "ITENS DO DOCUMENTO – NOTA FISCAL DE SERVIÇO DE COMUNICAÇÃO (CÓDIGO 21) E SERVIÇO DE TELECOMUNICAÇÃO (CÓDIGO 22)."
   },
@@ -18018,7 +17893,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CONSOLIDAÇÃO DA PRESTAÇÃO DE SERVIÇOS - NOTAS DE SERVIÇO DE COMUNICAÇÃO (CÓDIGO 21) E DE SERVIÇO DE TELECOMUNICAÇÃO (CÓDIGO 22)."
   },
@@ -18316,7 +18191,7 @@
      "description": "Código da observação do lançamento fiscal (campo 02 do Registro 0460)",
      "name": "COD_OBS",
      "num": 11,
-     "obrig": " OC",
+     "obrig": "OC",
      "tam": "006",
      "type": "C",
      "valid_values": []
@@ -18324,6 +18199,7 @@
    ],
    "level": 3,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, pp. 200-201",
    "title": "REGISTRO ANALÍTICO DOS DOCUMENTOS (CÓDIGOS 21 e 22)."
   },
   "D695": {
@@ -18610,7 +18486,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ENCERRAMENTO DO BLOCO D."
   },
@@ -18674,7 +18550,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por Arquivo",
    "title": "PERÍODO DA APURAÇÃO DO ICMS"
   },
@@ -18876,20 +18752,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025: 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos); 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025; 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025; 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025; 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;",
-     "name": "IND_BENEFICIO",
-     "num": 5,
-     "obrig": "O",
-     "tam": "001",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 210",
    "title": "AJUSTE/BENEFÍCIO/INCENTIVO DA APURAÇÃO DO ICMS"
   },
   "E112": {
@@ -18911,6 +18778,16 @@
      "num": 2,
      "obrig": "OC",
      "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Número do processo ao qual o ajuste está vinculado, se houver",
+     "name": "NUM_PROC",
+     "num": 3,
+     "obrig": "OC",
+     "tam": "015",
      "type": "C",
      "valid_values": []
     },
@@ -18945,8 +18822,9 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 210",
    "title": "INFORMAÇÕES ADICIONAIS DOS AJUSTES DA APURAÇÃO DO ICMS"
   },
   "E113": {
@@ -19044,7 +18922,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC",
      "tam": "044*",
@@ -19157,6 +19035,16 @@
     },
     {
      "dec": "-",
+     "description": "Número do processo ou auto de infração ao qual a obrigação está vinculada, se houver.",
+     "name": "NUM_PROC",
+     "num": 6,
+     "obrig": "OC",
+     "tam": "015",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
      "description": "Indicador da origem do processo: 0- SEFAZ; 1- Justiça Federal; 2- Justiça Estadual; 9- Outros",
      "name": "IND_PROC",
      "num": 7,
@@ -19188,7 +19076,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -19198,6 +19086,7 @@
    ],
    "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 212",
    "title": "OBRIGAÇÕES DO ICMS RECOLHIDO OU A RECOLHER – OPERAÇÕES PRÓPRIAS"
   },
   "E200": {
@@ -19243,7 +19132,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "PERÍODO DA APURAÇÃO DO ICMS - SUBSTITUIÇÃO TRIBUTÁRIA"
   },
@@ -19322,7 +19211,7 @@
     {
      "dec": "02",
      "description": "Valor Total do ICMS retido por Substituição Tributária",
-     "name": "VL_RETENÇAO_ST",
+     "name": "VL_RETENCAO_ST",
      "num": 8,
      "obrig": "O",
      "tam": "-",
@@ -19362,7 +19251,7 @@
     {
      "dec": "02",
      "description": "Valor total dos ajustes \"Deduções ST\"",
-     "name": "VL_DEDUÇÕES_ST",
+     "name": "VL_DEDUCOES_ST",
      "num": 12,
      "obrig": "O",
      "tam": "-",
@@ -19400,7 +19289,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "APURAÇÃO DO ICMS – SUBSTITUIÇÃO TRIBUTÁRIA"
   },
@@ -19445,20 +19334,11 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Indicador de ajuste que compõe o cálculo da repercussão econômica dos benefícios onerosos de ICMS para fins de compensação pelo fundo previsto nos arts. 384 a 405 da Lei Complementar n° 214/2025: 0 – Não compõe o cálculo (ajuste sem repercussão econômica ou não relacionado a benefícios fiscais onerosos); 1 – Compõe o cálculo da repercussão econômica prevista na alínea “a” do inciso V do art. 385 da Lei Complementar n° 214/2025; 2 – Compõe o cálculo da repercussão econômica prevista na alínea “b” do inciso V do art. 385 da Lei Complementar n° 214/2025; 3 – Compõe o cálculo da repercussão econômica prevista na alínea “c” do inciso V do art. 385 da Lei Complementar n° 214/2025; 9 - Compõe o cálculo de repercussão econômica não prevista nas alíneas “a”, “b” ou “c” do inciso V do art. 385 da Lei Complementar n° 214/2025;",
-     "name": "IND_BENEFICIO",
-     "num": 5,
-     "obrig": "O",
-     "tam": "001",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 217",
    "title": "AJUSTE/BENEFÍCIO/INCENTIVO DA APURAÇÃO DO ICMS SUBSTITUIÇÃO TRIBUTÁRIA"
   },
   "E230": {
@@ -19524,7 +19404,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES ADICIONAIS DOS AJUSTES DA APURAÇÃO DO ICMS SUBSTITUIÇÃO TRIBUTÁRIA"
   },
@@ -19623,7 +19503,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC",
      "tam": "044*",
@@ -19730,7 +19610,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -19877,7 +19757,7 @@
     {
      "dec": "02",
      "description": "Valor total dos ajustes \"Deduções ICMS Diferencial de Alíquota da UF de Origem/Destino\"",
-     "name": "VL_DEDUÇÕES_DIFAL",
+     "name": "VL_DEDUCOES_DIFAL",
      "num": 9,
      "obrig": "O",
      "tam": "-",
@@ -19977,7 +19857,7 @@
     {
      "dec": "02",
      "description": "Valor total das deduções \"FCP\"",
-     "name": "VL_DEDUÇÕES_FCP",
+     "name": "VL_DEDUCOES_FCP",
      "num": 19,
      "obrig": "O",
      "tam": "-",
@@ -20198,7 +20078,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 7,
      "obrig": "OC",
      "tam": "044*",
@@ -20335,7 +20215,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -20457,7 +20337,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "um ou vários (por arquivo)",
    "title": "CONSOLIDAÇÃO DOS VALORES DO IPI"
   },
@@ -20621,7 +20501,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:1",
    "title": "AJUSTES DA APURAÇÃO DO IPI"
   },
@@ -20892,7 +20772,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por Arquivo",
    "title": "ICMS – ATIVO PERMANENTE – CIAP"
   },
@@ -20900,92 +20780,92 @@
    "fields": [
     {
      "dec": "-",
-     "description": "Texto fixo contendo \"G130\"",
+     "description": "Texto fixo contendo \"G125\"",
      "name": "REG",
      "num": 1,
-     "obrig": "O",
-     "tam": "004",
+     "obrig": "",
+     "tam": "004*",
      "type": "C",
      "valid_values": []
     },
     {
      "dec": "-",
-     "description": "Indicador do emitente do documento fiscal:",
-     "name": "IND_EMIT",
+     "description": "Código individualizado do bem ou componente adotado no controle patrimonial do estabelecimento informante",
+     "name": "COD_IND_BEM",
      "num": 2,
-     "obrig": "O",
-     "tam": "001*",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Código do participante :",
-     "name": "COD_PART",
-     "num": 3,
-     "obrig": "O",
+     "obrig": "",
      "tam": "060",
      "type": "C",
      "valid_values": []
     },
     {
      "dec": "-",
-     "description": "Código do modelo de documento fiscal, conforme tabela 4.1.1",
-     "name": "COD_MOD",
-     "num": 4,
-     "obrig": "O",
-     "tam": "002*",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Série do documento fiscal",
-     "name": "SERIE",
-     "num": 5,
-     "obrig": "OC",
-     "tam": "003",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Número de documento fiscal",
-     "name": "NUM_DOC",
-     "num": 6,
-     "obrig": "O",
-     "tam": "009",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Chave do documento fiscal eletrônico",
-     "name": "CHV_NFE_CTE",
-     "num": 7,
-     "obrig": "OC",
-     "tam": "044*",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Data da emissão do documento fiscal",
-     "name": "DT_DOC",
-     "num": 8,
-     "obrig": "O",
+     "description": "Data da movimentação ou do saldo inicial",
+     "name": "DT_MOV",
+     "num": 3,
+     "obrig": "",
      "tam": "008*",
      "type": "N",
      "valid_values": []
     },
     {
      "dec": "-",
-     "description": "Número do documento de arrecadação estadual, se houver",
-     "name": "NUM_DA",
-     "num": 9,
+     "description": "Tipo de movimentação do bem ou componente: SI = Saldo inicial de bens imobilizados IM = Imobilização de bem individual IA = Imobilização em Andamento - Componente CI = Conclusão de Imobilização em Andamento - Bem Resultante; MC = Imobilização oriunda do Ativo Circulante BA = Baixa do bem - Fim do período de apropriação AT = Alienação ou Transferência PE = Perecimento, Extravio ou Deterioração OT = Outras Saídas do Imobilizado",
+     "name": "TIPO_MOV",
+     "num": 4,
+     "obrig": "",
+     "tam": "002*",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS da Operação Própria na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_OP",
+     "num": 5,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS da Oper. por Sub. Tributária na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_ST",
+     "num": 6,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS sobre Frete do Conhecimento de Transporte na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_FRT",
+     "num": 7,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS - Diferencial de Alíquota, conforme Doc. de Arrecadação, na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_DIF",
+     "num": 8,
      "obrig": "OC",
      "tam": "-",
-     "type": "C",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Número da parcela do ICMS",
+     "name": "NUM_PARC",
+     "num": 9,
+     "obrig": "",
+     "tam": "003",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -20993,7 +20873,7 @@
      "description": "Valor da parcela de ICMS passível de apropriação (antes da aplicação da participação percentual do valor das saídas tributadas/exportação sobre as saídas totais)",
      "name": "VL_PARC_PASS",
      "num": 10,
-     "obrig": "OC",
+     "obrig": "",
      "tam": "-",
      "type": "N",
      "valid_values": []
@@ -21001,6 +20881,7 @@
    ],
    "level": 3,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 238",
    "title": "MOVIMENTAÇÃO DE BEM OU COMPONENTE DO ATIVO IMOBILIZADO"
   },
   "G126": {
@@ -21290,7 +21171,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
    "title": "IDENTIFICAÇÃO DO ITEM DO DOCUMENTO FISCAL"
   },
@@ -21317,7 +21198,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ENCERRAMENTO DO BLOCO G"
   },
@@ -21391,7 +21272,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por Arquivo",
    "title": "TOTAIS DO INVENTÁRIO"
   },
@@ -21508,7 +21389,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "INVENTÁRIO."
   },
@@ -21770,7 +21651,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 3,
    "occurrence": "um por Arquivo",
    "title": "ESTOQUE ESCRITURADO"
   },
@@ -21874,7 +21755,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "DESMONTAGEM DE MERCADORIAS – ITENS DE DESTINO"
   },
@@ -21941,7 +21822,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "OUTRAS MOVIMENTAÇÕES INTERNAS ENTRE MERCADORIAS"
   },
@@ -22027,7 +21908,7 @@
     {
      "dec": "-",
      "description": "Data de saída do estoque para alocação ao produto",
-     "name": "DT_SAÍDA",
+     "name": "DT_SAIDA",
      "num": 2,
      "obrig": "O",
      "tam": "8",
@@ -22065,7 +21946,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "INSUMOS CONSUMIDOS"
   },
@@ -22112,9 +21993,67 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "INDUSTRIALIZAÇÃO EFETUADA POR TERCEIROS – ITENS PRODUZIDOS"
+  },
+  "K255": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K255\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Data do reconhecimento do consumo do insumo referente ao produto informado no campo 04 do Registro K250",
+     "name": "DT_CONS",
+     "num": 2,
+     "obrig": "O",
+     "tam": "8",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do insumo (campo 02 do Registro 0200)",
+     "name": "COD_ITEM",
+     "num": 3,
+     "obrig": "O",
+     "tam": "60",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "6",
+     "description": "Quantidade de consumo do insumo.",
+     "name": "QTD",
+     "num": 4,
+     "obrig": "O",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do insumo que foi substituído, caso ocorra a substituição (campo 02 do Registro 0210)",
+     "name": "COD_INS_SUBST",
+     "num": 5,
+     "obrig": "OC",
+     "tam": "60",
+     "type": "C",
+     "valid_values": []
+    }
+   ],
+   "level": 4,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 257",
+   "title": "INDUSTRIALIZAÇÃO EM TERCEIROS – INSUMOS CONSUMIDOS"
   },
   "K260": {
    "fields": [
@@ -22151,7 +22090,7 @@
     {
      "dec": "-",
      "description": "Data de saída do estoque",
-     "name": "DT_SAÍDA",
+     "name": "DT_SAIDA",
      "num": 4,
      "obrig": "O",
      "tam": "008*",
@@ -22161,7 +22100,7 @@
     {
      "dec": "6",
      "description": "Quantidade de saída do estoque",
-     "name": "QTD_SAÍDA",
+     "name": "QTD_SAIDA",
      "num": 5,
      "obrig": "O",
      "tam": "-",
@@ -22323,7 +22262,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "CORREÇÃO DE APONTAMENTO DOS REGISTROS K210, K220, K230, K250, K260, K291, K292, K301 E K302"
   },
@@ -22457,9 +22396,237 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "CORREÇÃO DE APONTAMENTO – ESTOQUE ESCRITURADO"
+  },
+  "K290": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K290\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Data de início da ordem de produção",
+     "name": "DT_INI_OP",
+     "num": 2,
+     "obrig": "OC",
+     "tam": "8",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Data de conclusão da ordem de produção",
+     "name": "DT_FIN_OP",
+     "num": 3,
+     "obrig": "OC",
+     "tam": "8",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código de identificação da ordem de produção",
+     "name": "COD_DOC_OP",
+     "num": 4,
+     "obrig": "OC",
+     "tam": "30",
+     "type": "C",
+     "valid_values": []
+    }
+   ],
+   "level": 3,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 263",
+   "title": "PRODUÇÃO CONJUNTA – ORDEM DE PRODUÇÃO"
+  },
+  "K291": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K291\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do item produzido (campo 02 do Registro 0200)",
+     "name": "COD_ITEM",
+     "num": 2,
+     "obrig": "O",
+     "tam": "60",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "6",
+     "description": "Quantidade de produção acabada",
+     "name": "QTD",
+     "num": 3,
+     "obrig": "O",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    }
+   ],
+   "level": 4,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 264",
+   "title": "PRODUÇÃO CONJUNTA – ITENS PRODUZIDOS"
+  },
+  "K292": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K292\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do insumo/componente consumido (campo 02 do Registro 0200)",
+     "name": "COD_ITEM",
+     "num": 2,
+     "obrig": "O",
+     "tam": "60",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "6",
+     "description": "Quantidade consumida",
+     "name": "QTD",
+     "num": 3,
+     "obrig": "O",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    }
+   ],
+   "level": 4,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 265",
+   "title": "PRODUÇÃO CONJUNTA – INSUMOS CONSUMIDOS"
+  },
+  "K300": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K300\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Data do reconhecimento da produção ocorrida no terceiro",
+     "name": "DT_PROD",
+     "num": 2,
+     "obrig": "O",
+     "tam": "8",
+     "type": "N",
+     "valid_values": []
+    }
+   ],
+   "level": 3,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 265",
+   "title": "PRODUÇÃO CONJUNTA – INDUSTRIALIZAÇÃO EFETUADA POR TERCEIROS"
+  },
+  "K301": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K301\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do item produzido (campo 02 do Registro 0200)",
+     "name": "COD_ITEM",
+     "num": 2,
+     "obrig": "O",
+     "tam": "60",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "6",
+     "description": "Quantidade produzida",
+     "name": "QTD",
+     "num": 3,
+     "obrig": "O",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    }
+   ],
+   "level": 4,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 266",
+   "title": "PRODUÇÃO CONJUNTA – INDUSTRIALIZAÇÃO EFETUADA POR TERCEIROS – ITENS PRODUZIDOS"
+  },
+  "K302": {
+   "fields": [
+    {
+     "dec": "-",
+     "description": "Texto fixo contendo \"K302\"",
+     "name": "REG",
+     "num": 1,
+     "obrig": "O",
+     "tam": "4",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do insumo (campo 02 do Registro 0200)",
+     "name": "COD_ITEM",
+     "num": 2,
+     "obrig": "O",
+     "tam": "60",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "6",
+     "description": "Quantidade consumida",
+     "name": "QTD",
+     "num": 3,
+     "obrig": "O",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    }
+   ],
+   "level": 4,
+   "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.6, p. 266",
+   "title": "PRODUÇÃO CONJUNTA – INDUSTRIALIZAÇÃO EFETUADA POR TERCEIROS – INSUMOS CONSUMIDOS"
   },
   "K990": {
    "fields": [

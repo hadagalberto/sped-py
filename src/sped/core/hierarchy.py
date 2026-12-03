@@ -36,7 +36,10 @@ def level_of(record: Record, layout: Layout) -> int:
         return 2
     definition = layout.registers.get(code)
     if definition is not None and definition.level is not None:
-        return max(2, definition.level)
+        # Levels come from the hand-checked table in
+        # scripts/layout_overrides/ (P1-2); the old ``max(2, level)`` clamp
+        # that hid wrongly extracted levels is gone.
+        return definition.level
     return 2
 
 

@@ -1,6 +1,7 @@
 {
  "metadata": {
   "cod_ver": "006",
+  "corrected_registers": 1,
   "gap_filled_fields": 0,
   "obrigacao": "efd_contribuicoes",
   "source_date": "2021-06-18",
@@ -1255,7 +1256,7 @@
     {
      "dec": "-",
      "description": "Nível da conta analítica/grupo de contas.",
-     "name": "NÍVEL",
+     "name": "NIVEL",
      "num": 5,
      "obrig": "S",
      "tam": "005",
@@ -1499,7 +1500,7 @@
     {
      "dec": "02",
      "description": "Parcela da receita total escriturada (Campo 14), não classificada como receita bruta (Soma dos Campos 03, 05, 07, 09, 11 e 13)",
-     "name": "REC_TOTAL_NRB_PERÍODO",
+     "name": "REC_TOTAL_NRB_PERIODO",
      "num": 15,
      "obrig": "N",
      "tam": "-",
@@ -5022,7 +5023,7 @@
     {
      "dec": "-",
      "description": "Código da situação do documento fiscal, conforme a Tabela 4.1.2",
-     "name": "COD_SIT;",
+     "name": "COD_SIT",
      "num": 6,
      "obrig": "S",
      "tam": "002*",
@@ -6730,7 +6731,7 @@
     {
      "dec": "-",
      "description": "Número do documento de Importação.",
-     "name": "NUM_DOC__IMP",
+     "name": "NUM_DOC_IMP",
      "num": 3,
      "obrig": "S",
      "tam": "015",
@@ -8155,7 +8156,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Fiscal Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 15,
      "obrig": "N",
      "tam": "044*",
@@ -9888,7 +9889,7 @@
     {
      "dec": "-",
      "description": "Tipo de Conhecimento de Transporte Eletrônico conforme definido no Manual de Integração do CT-e",
-     "name": "TP_CT-e",
+     "name": "TP_CT_E",
      "num": 13,
      "obrig": "N",
      "tam": "001*",
@@ -11842,6 +11843,16 @@
      "valid_values": []
     },
     {
+     "dec": "04",
+     "description": "Alíquota da COFINS (em percentual)",
+     "name": "ALIQ_COFINS",
+     "num": 7,
+     "obrig": "N",
+     "tam": "008",
+     "type": "N",
+     "valid_values": []
+    },
+    {
      "dec": "02",
      "description": "Valor da COFINS",
      "name": "VL_COFINS",
@@ -11864,6 +11875,7 @@
    ],
    "level": 4,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD-Contribuições 1.35, p. 226 (o Guia imprime o tamanho do campo 07 como \"008-\"; o gerador descartava a linha)",
    "title": "Complemento da Consolidação da Prestação de Serviços (Códigos 21 e 22) – Cofins"
   },
   "D609": {

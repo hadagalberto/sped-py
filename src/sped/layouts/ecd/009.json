@@ -1,6 +1,7 @@
 {
  "metadata": {
   "cod_ver": "009",
+  "corrected_registers": 0,
   "gap_filled_fields": 0,
   "obrigacao": "ecd",
   "source_date": "2026-05-01",
@@ -839,6 +840,16 @@
     },
     {
      "dec": "-",
+     "description": "Natureza do livro.",
+     "name": "NAT_LIVR",
+     "num": 9,
+     "obrig": "- Sim -",
+     "tam": "080",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
      "description": "Indicador de situação especial da ECD recuperada: 1 – Cisão. 2 – Fusão. 3 - Incorporação. 4 – Extinção.",
      "name": "IND_SIT_ESP_ECD_REC",
      "num": 10,
@@ -1581,7 +1592,7 @@
     {
      "dec": "-",
      "description": "Descrição do campo adicional.",
-     "name": "DESCRIÇÃO",
+     "name": "DESCRICAO",
      "num": 5,
      "obrig": "- Não -",
      "tam": "-",
@@ -1826,6 +1837,26 @@
      "num": 1,
      "obrig": "“I051” Sim -",
      "tam": "004",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do centro de custo.",
+     "name": "COD_CCUS",
+     "num": 2,
+     "obrig": "- Sim (*) [REGRA_CCUS_NO_ CENTRO_CUSTOS_N3]",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código da conta de acordo com o plano de contas referencial, conforme tabela publicada pelos órgãos indicados no campo COD_PLAN_REF do registro 0000.",
+     "name": "COD_CTA_REF",
+     "num": 3,
+     "obrig": "- Sim [REGRA_VALIDADE_ COD_CTA_PAD] [REGRA_NAO_EXISTE_ COD_CTA_PAD]",
+     "tam": "-",
      "type": "C",
      "valid_values": []
     }
@@ -2961,10 +2992,40 @@
     },
     {
      "dec": "-",
+     "description": "Nível do Código de aglutinação (mesmo conceito do plano de contas – Registro I050).",
+     "name": "NIVEL_AGL",
+     "num": 4,
+     "obrig": "- Sim [REGRA_MAIOR_QUE _ZERO] [REGRA_VALIDA_ NIVEL_AGL]",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
      "description": "Código de aglutinação sintético/grupo de código de aglutinação de nível superior.",
      "name": "COD_AGL_SUP",
      "num": 5,
      "obrig": "- Não [REGRA_COD_AGL_ SUP_OBRIGATORIO] [REGRA_COD_AGL_DE _NIVEL_SUPERIOR_ INVALIDO] [REGRA_COD_AGL_NAO _SE_APLICA]",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Indicador de grupo do balanço: A – Ativo; P – Passivo e Patrimônio Líquido .",
+     "name": "IND_GRP_BAL",
+     "num": 6,
+     "obrig": "[“ A ” ,” P ”] Sim -",
+     "tam": "001",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Descrição do Código de aglutinação.",
+     "name": "DESCR_COD_AGL",
+     "num": 7,
+     "obrig": "- Sim -",
      "tam": "-",
      "type": "C",
      "valid_values": []
@@ -3008,6 +3069,16 @@
      "tam": "001",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Referência a numeração das n otas explicativas relativas às demonstrações contábeis.",
+     "name": "NOTA_EXP_REF",
+     "num": 12,
+     "obrig": "- Não -",
+     "tam": "12",
+     "type": "C",
+     "valid_values": []
     }
    ],
    "level": 3,
@@ -3037,6 +3108,76 @@
      "valid_values": []
     },
     {
+     "dec": "-",
+     "description": "Código de aglutinação das linhas , atribuído pela pessoa jurídica. Observação: Caso o indicador de código de aglutinação seja totalizador (T), o código de aglutinação deve ser informado, mas não deve estar cadastrado no registro I052 – os códigos de aglutinação informados no registro I052 são somente para contas analíticas.",
+     "name": "COD_AGL",
+     "num": 3,
+     "obrig": "- Não [REGRA_COD_AGL_ IGUAL_COD_AGL_ SUPERIOR ]",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Indicador do tipo de código de aglutinação das linhas: T – Totalizador (nível que totaliza um ou mais níveis inferiores da demonstração financeira) D – Detalhe (nível mais detalhado da demonstração financeira)",
+     "name": "IND_COD_AGL",
+     "num": 4,
+     "obrig": "[“T ”,“ D”] Sim -",
+     "tam": "001",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Nível do Código de aglutinação (mesmo conceito do plano de contas – Registro I050).",
+     "name": "NIVEL_AGL",
+     "num": 5,
+     "obrig": "- Sim [REGRA_MAIOR_QUE _ZERO] [REGRA_VALIDA_ NIVEL_AGL]",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código de aglutinação sintético/grupo de código de aglutinação de nível superior.",
+     "name": "COD_AGL_SUP",
+     "num": 6,
+     "obrig": "- Não [REGRA_COD_AGL_ SUP_OBRIGATORIO] [REGRA_COD_AGL_DE _NIVEL_SUPERIOR_ INVALIDO] [REGRA_COD_AGL_NAO _SE_APLICA]",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Descrição do Código de aglutinação.",
+     "name": "DESCR_COD_AGL",
+     "num": 7,
+     "obrig": "- Sim -",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do saldo final da linha no período imediatamente anterior (saldo final da DRE anterior).",
+     "name": "VL_CTA_INI",
+     "num": 8,
+     "obrig": "- Não -",
+     "tam": "019",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Indicador da situação do valor final da linha no período i mediatamente anterior : D – Devedor; C – Credor.",
+     "name": "IND_DC_CTA_INI",
+     "num": 9,
+     "obrig": "[“D ”,“ C”] Não -",
+     "tam": "001",
+     "type": "C",
+     "valid_values": []
+    },
+    {
      "dec": "02",
      "description": "Valor final da linha antes do encerramento do exercício.",
      "name": "VL_CTA_FIN",
@@ -3063,6 +3204,16 @@
      "num": 12,
      "obrig": "[“D” ,”R ”] Sim -",
      "tam": "001",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Referência a numeração das notas explicativas relativas às demonstrações contábeis.",
+     "name": "NOTA_EXP_REF",
+     "num": 13,
+     "obrig": "- Não -",
+     "tam": "12",
      "type": "C",
      "valid_values": []
     }
@@ -3199,6 +3350,26 @@
      "tam": "-",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do fato contábil.",
+     "name": "VL_FAT_CONT",
+     "num": 4,
+     "obrig": "- Sim -",
+     "tam": "019",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Indicador de situação do saldo informado no campo anterior: D – Devedor C – Credor P – Subtotal ou total positivo N – Subtotal ou total negativo",
+     "name": "IND_DC_FAT",
+     "num": 5,
+     "obrig": "[“D”, “C”, “P”, “N”] Sim -",
+     "tam": "001",
+     "type": "C",
+     "valid_values": []
     }
    ],
    "level": 4,
@@ -3249,6 +3420,16 @@
     },
     {
      "dec": "-",
+     "description": "Sequência de bytes que representem um único arquivo no formato RTF (Rich Text Format).",
+     "name": "ARQ_RTF",
+     "num": 5,
+     "obrig": "- Sim -",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
      "description": "Indicador de fim do arquivo RTF. Texto fixo contendo “J800FIM”.",
      "name": "IND_FIM_RTF",
      "num": 6,
@@ -3291,6 +3472,46 @@
      "num": 3,
      "obrig": "- Não -",
      "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Código do motivo da substituição : 001 – Mudanças de saldos das contas que não podem ser realizadas por meio de lançamentos extemporâneos 002 – Alteração de assinatura 003 – Alteração de demonstrações contábeis 004 – Alteração da forma de escrituração contábil 005 – Alteração do número do livro 099 – Outros Observação: O código a ser adotado deve ser aquele cujo motivo é o preponderante na substituição da ECD.",
+     "name": "COD_MOT_SUBS",
+     "num": 4,
+     "obrig": "[“001”; “002”; “003”; “004”; “005”; “099”] Sim -",
+     "tam": "010",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Hash do arquivo . rtf incluído. Observação: O HASH é preenchido automaticamente pelo sistema (não é editável e não pode ser alterado).",
+     "name": "HASH_RTF",
+     "num": 5,
+     "obrig": "- Não [REGRA_VALIDA_ HASH_ARQUIVO]",
+     "tam": "041",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Sequência de bytes que representem um único arquivo no formato RTF (Rich Text Format).",
+     "name": "ARQ_RTF",
+     "num": 6,
+     "obrig": "- Sim -",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Indicador de fim do arquivo RTF. Texto fixo contendo “J801FIM”.",
+     "name": "IND_FIM_RTF",
+     "num": 7,
+     "obrig": "\"J801FIM\" Sim -",
+     "tam": "007",
      "type": "C",
      "valid_values": []
     }
@@ -3338,6 +3559,16 @@
      "num": 4,
      "obrig": "- Sim [REGRA_VALIDA _CONTEUDO_ NAT_LIVR]",
      "tam": "80",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Nome empresarial.",
+     "name": "NOME",
+     "num": 5,
+     "obrig": "- Sim [REGRA_IGUAL_ NOME_REG0000]",
+     "tam": "-",
      "type": "C",
      "valid_values": []
     },
@@ -3394,6 +3625,16 @@
      "name": "IDENT_NOM",
      "num": 2,
      "obrig": "- Sim ",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "CPF ou CNPJ",
+     "name": "IDENT_CPF_CNPJ",
+     "num": 3,
+     "obrig": "- Sim [REGRA_VALIDA_CPF] [REGRA_VALIDA_CNPJ]",
      "tam": "-",
      "type": "C",
      "valid_values": []
@@ -3517,6 +3758,16 @@
     },
     {
      "dec": "-",
+     "description": "CPF ou CNPJ do assinante do termo de verificação .",
+     "name": "IDENT_CPF_CNPJ_T",
+     "num": 3,
+     "obrig": "- Sim [REGRA_VALIDA_CPF] [REGRA_VALIDA_CNPJ]",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
      "description": "Qualificação do assinante do termo de verificação , conforme tabela.",
      "name": "IDENT_QUALIF_T",
      "num": 4,
@@ -3609,6 +3860,36 @@
      "num": 1,
      "obrig": "[“J935”] Sim -",
      "tam": "004",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "CPF do auditor independente/CNPJ da pessoa jurídica de auditoria independente.",
+     "name": "NI_CPF_CNPJ",
+     "num": 2,
+     "obrig": "- Sim [REGRA_VALIDA_CNJP] [REGRA_VALIDA_CPF]",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Nome do auditor independente ou pessoa jurídica de auditoria independente.",
+     "name": "NOME_AUDITOR_FIRMA",
+     "num": 3,
+     "obrig": "- Sim -",
+     "tam": "-",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Registro do auditor independente na CVM.",
+     "name": "COD_CVM_AUDITOR",
+     "num": 4,
+     "obrig": "- Não [REGRA_COD_CVM_AUD _OBRIGATORIO]",
+     "tam": "-",
      "type": "C",
      "valid_values": []
     }

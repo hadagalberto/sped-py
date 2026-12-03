@@ -6,6 +6,8 @@ is guessed.  See ``scripts/generate_layouts.py`` for provenance.
 
 from __future__ import annotations
 
+import re
+import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -14,6 +16,26 @@ from typing import Final
 
 #: Official field types (section 2.7.1 of the EFD ICMS/IPI layout manual).
 FIELD_TYPES: Final[frozenset[str]] = frozenset({"C", "N"})
+
+#: Runs of anything but letters and digits, underscores included, so that a
+#: broken ``NUM_DOC__IMP`` collapses to ``NUM_DOC_IMP``.
+_NON_IDENTIFIER: Final = re.compile(r"[^A-Z0-9]+")
+
+
+def normalize_field_name(name: str) -> str:
+    """Return the ASCII identifier used for a field mnemonic.
+
+    The official tables print a few mnemonics with accents, lowercase
+    letters, hyphens or footnote marks (``MES_REF*``, ``CHV_DOCe``,
+    ``TP_CT-e``, ``VL_DEDUÇÕES_ST``, ``NIF/CNPJ``). Field names are the keys
+    of :meth:`Record.get`, so they are normalised to ``[A-Z0-9_]``: accents
+    are removed, letters upper-cased, other characters become ``_`` and
+    trailing marks are dropped. ``Record.get`` normalises its argument too,
+    so the printed spelling keeps working.
+    """
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    return _NON_IDENTIFIER.sub("_", ascii_name.upper()).strip("_")
+
 
 #: Obrigatoriedade codes found in the official tables.
 OBRIG_CODES: Final[frozenset[str]] = frozenset({"O", "OC", "O*", "N", "NA", "NI"})
@@ -95,10 +117,15 @@ class RegisterDef:
         return tuple(field.name for field in self.fields)
 
     def field(self, name_or_num: str | int) -> FieldDef:
-        """Look up a field by mnemonic or 1-based number."""
+        """Look up a field by mnemonic (printed or normalised) or 1-based number."""
         for field in self.fields:
             if name_or_num in (field.name, field.num):
                 return field
+        if isinstance(name_or_num, str):
+            wanted = normalize_field_name(name_or_num)
+            for field in self.fields:
+                if field.name == wanted:
+                    return field
         raise KeyError(f"campo {name_or_num!r} não existe no registro {self.code}")
 
 
@@ -154,16 +181,23 @@ class Record:
     def raw_values(self) -> tuple[str, ...]:
         return tuple(field.raw for field in self.fields)
 
-    def get(self, name: str, default: object = None) -> object:
-        """Return the converted value of a field by mnemonic."""
+    def _find(self, name: str) -> Field | None:
         for field in self.fields:
             if field.definition.name == name:
-                return field.value
-        return default
+                return field
+        wanted = normalize_field_name(name)
+        if wanted != name:
+            for field in self.fields:
+                if field.definition.name == wanted:
+                    return field
+        return None
+
+    def get(self, name: str, default: object = None) -> object:
+        """Return the converted value of a field by mnemonic."""
+        field = self._find(name)
+        return default if field is None else field.value
 
     def raw_get(self, name: str, default: str = "") -> str:
         """Return the raw value of a field by mnemonic."""
-        for field in self.fields:
-            if field.definition.name == name:
-                return field.raw
-        return default
+        field = self._find(name)
+        return default if field is None else field.raw

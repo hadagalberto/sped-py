@@ -46,6 +46,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
 
+from layout_fixes import apply_fixes
+
 ROOT: Final = Path(__file__).resolve().parent.parent
 CACHE: Final = ROOT / "tmp" / "pdf"
 OUTPUT: Final = ROOT / "src" / "sped" / "layouts" / "efd_icmsipi"
@@ -193,14 +195,43 @@ def _download(url: str, path: Path, offline: bool) -> Path:
     return path
 
 
+def official_size(raw: str) -> str:
+    """Normalise a manual's "Tamanho" column to ``NNN``, ``NNN*`` or ``-``.
+
+    The Word manuals split digits ("0 10", "1 9"). Prose sizes in the ECD/ECF
+    manuals ("CPF (11) CNPJ(14)", "(*)", "30 megabytes", "Não há limite")
+    have no single length, so the field is kept as variable-length (``-``)
+    instead of dropping the row, which used to shift every later field.
+    """
+    text = raw.strip()
+    if re.fullmatch(r"\d[\d ]*\*?", text):
+        return text.replace(" ", "")
+    return "-"
+
+
+def official_type(raw: str) -> str:
+    """Map a manual's "Tipo" column to the reader's ``C``/``N`` types.
+
+    The ECD/ECF manuals also use ``NS`` (numeric, signed; sometimes printed
+    ``N S``) and ``D`` (date, ``DDMMAAAA``). Both are digit strings the
+    numeric type already accepts (it allows a leading minus sign). Dropping
+    those rows, as the generator used to, left numbering gaps that shifted
+    every later field of the register.
+    """
+    compact = raw.replace(" ", "")
+    return "N" if compact in {"NS", "D"} else compact
+
+
 def _row_to_field(row: Sequence[str | None]) -> dict[str, Any] | None:
     cells = [norm(cell) for cell in row]
+    if cells:
+        cells[0] = cells[0].replace(" ", "")  # the ECD Word tables print "0 4"
     if len(cells) < 6 or not NUM_RE.match(cells[0]):
         return None
-    ftype = cells[3]
+    ftype = official_type(cells[3])
     if ftype not in {"C", "N"}:
         return None
-    tam = cells[4] or "-"
+    tam = official_size(cells[4])
     dec = cells[5] or "-"
     if not re.fullmatch(r"\d{1,5}\*?|-|65536", tam) or not re.fullmatch(r"\d{1,6}|-", dec):
         return None
@@ -436,10 +467,10 @@ def validate_layout(document: dict[str, Any], *, enforce_block_closings: bool = 
         if not fields or fields[0]["name"] != "REG":
             problems.append(f"{code}: campo 01 não é REG")
         for index, field_def in enumerate(fields, start=1):
-            if field_def["num"] < index or (
-                index > 1 and field_def["num"] <= fields[index - 2]["num"]
-            ):
-                problems.append(f"{code}: numeração não crescente em {field_def['num']}")
+            # Contiguous 01..N: the reader maps values by position, so a gap
+            # (a table row the extraction lost) shifts every later field.
+            if field_def["num"] != index:
+                problems.append(f"{code}: campo {index:02d} ausente (numeração {field_def['num']})")
                 break
             if field_def["type"] not in {"C", "N"}:
                 problems.append(f"{code}.{index}: tipo inválido")
@@ -484,6 +515,7 @@ def generate(offline: bool, only: str | None) -> None:
             },
             "registers": registers,
         }
+        apply_fixes(document)
         validate_layout(document)
         target = OUTPUT / f"{source.cod_ver}.json"
         target.write_text(

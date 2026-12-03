@@ -1,0 +1,199 @@
+{
+ "_doc": "Correções por versão aplicadas por scripts/layout_fixes.py sobre a saída de scripts/generate_layouts_accounting.py. Cada registro substitui integralmente a lista de campos extraída; a fonte é o Guia Prático da EFD-Contribuições e a página onde a tabela do registro foi conferida.",
+ "versions": {
+  "005": {
+   "D605": {
+    "fields": [
+     {
+      "dec": "-",
+      "description": "Texto fixo contendo \"D605”",
+      "name": "REG",
+      "num": 1,
+      "obrig": "S",
+      "tam": "004*",
+      "type": "C",
+      "valid_values": []
+     },
+     {
+      "dec": "-",
+      "description": "Código de classificação do item do serviço de comunicação ou de telecomunicação, conforme a Tabela 4.4.1",
+      "name": "COD_CLASS",
+      "num": 2,
+      "obrig": "S",
+      "tam": "004*",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor acumulado do item",
+      "name": "VL_ITEM",
+      "num": 3,
+      "obrig": "S",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor acumulado dos descontos/exclusões da base de cálculo",
+      "name": "VL_DESC",
+      "num": 4,
+      "obrig": "N",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "-",
+      "description": "Código da Situação Tributária referente a COFINS",
+      "name": "CST_COFINS",
+      "num": 5,
+      "obrig": "S",
+      "tam": "002*",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor da base de cálculo da COFINS",
+      "name": "VL_BC_COFINS",
+      "num": 6,
+      "obrig": "N",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "04",
+      "description": "Alíquota da COFINS (em percentual)",
+      "name": "ALIQ_COFINS",
+      "num": 7,
+      "obrig": "N",
+      "tam": "008",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor da COFINS",
+      "name": "VL_COFINS",
+      "num": 8,
+      "obrig": "N",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "-",
+      "description": "Código da conta contábil debitada/creditada",
+      "name": "COD_CTA",
+      "num": 9,
+      "obrig": "N",
+      "tam": "255",
+      "type": "C",
+      "valid_values": []
+     }
+    ],
+    "source": "Guia Prático EFD-Contribuições 1.32, p. 229 (o Guia imprime o tamanho do campo 07 como \"008-\"; o gerador descartava a linha)"
+   }
+  },
+  "006": {
+   "D605": {
+    "fields": [
+     {
+      "dec": "-",
+      "description": "Texto fixo contendo \"D605”",
+      "name": "REG",
+      "num": 1,
+      "obrig": "S",
+      "tam": "004*",
+      "type": "C",
+      "valid_values": []
+     },
+     {
+      "dec": "-",
+      "description": "Código de classificação do item do serviço de comunicação ou de telecomunicação, conforme a Tabela 4.4.1",
+      "name": "COD_CLASS",
+      "num": 2,
+      "obrig": "S",
+      "tam": "004*",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor acumulado do item",
+      "name": "VL_ITEM",
+      "num": 3,
+      "obrig": "S",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor acumulado dos descontos/exclusões da base de cálculo",
+      "name": "VL_DESC",
+      "num": 4,
+      "obrig": "N",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "-",
+      "description": "Código da Situação Tributária referente a COFINS",
+      "name": "CST_COFINS",
+      "num": 5,
+      "obrig": "S",
+      "tam": "002*",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor da base de cálculo da COFINS",
+      "name": "VL_BC_COFINS",
+      "num": 6,
+      "obrig": "N",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "04",
+      "description": "Alíquota da COFINS (em percentual)",
+      "name": "ALIQ_COFINS",
+      "num": 7,
+      "obrig": "N",
+      "tam": "008",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "02",
+      "description": "Valor da COFINS",
+      "name": "VL_COFINS",
+      "num": 8,
+      "obrig": "N",
+      "tam": "-",
+      "type": "N",
+      "valid_values": []
+     },
+     {
+      "dec": "-",
+      "description": "Código da conta contábil debitada/creditada",
+      "name": "COD_CTA",
+      "num": 9,
+      "obrig": "N",
+      "tam": "255",
+      "type": "C",
+      "valid_values": []
+     }
+    ],
+    "source": "Guia Prático EFD-Contribuições 1.35, p. 226 (o Guia imprime o tamanho do campo 07 como \"008-\"; o gerador descartava a linha)"
+   }
+  }
+ }
+}

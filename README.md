@@ -230,15 +230,24 @@ python scripts/generate_layouts.py
 python scripts/generate_layouts_accounting.py
 ```
 
-Nenhuma posição de campo é inventada: as tabelas estruturadas dos manuais
-oficiais são extraídas diretamente pelos scripts. Quando a extração de uma
-versão antiga perde linhas, o gerador preenche a lacuna apenas com o campo de
-mesmo número publicado no Guia Prático v3.2.4 e registra a quantidade em
-`metadata.gap_filled_fields` de cada JSON (visível em `layout.gap_filled_fields`).
-Esses campos são explicitamente sinalizados como provenientes da tabela completa
-mais recente, não como extração específica daquela versão. Pesquisas posteriores
-que alteram campos sem criar novo COD_VER são refletidas no último guia/manual
-publicado daquela versão.
+As tabelas estruturadas dos manuais oficiais são extraídas pelos scripts, mas
+a extração automática de PDF/Word não é perfeita. Para a EFD ICMS/IPI, quando a
+extração de uma versão perde linhas, o gerador completa a lacuna com o campo de
+mesmo número do Guia Prático v3.2.4 e registra a quantidade em
+`metadata.gap_filled_fields` (visível em `layout.gap_filled_fields` e em
+`sped info`). Como esse preenchimento já trouxe campos de outra versão (por
+exemplo `IND_BENEFICIO`, que só existe a partir de 2027), os registros
+divergentes são substituídos por listas conferidas à mão no Guia Prático ou na
+Nota Técnica de cada versão, com documento e página anotados em
+`scripts/layout_overrides/` (`scripts/layout_fixes.py`). Os testes
+`tests/test_layout_golden.py` (lista de campos e nível de mais de 40 registros
+da EFD ICMS/IPI e 30 da EFD-Contribuições, conferidos nos Guias Práticos) e
+`tests/test_layout_invariants.py` (toda diferença entre versões precisa de uma
+fonte em `tests/layout_changes.yaml`) impedem que ruído de extração volte. As
+diferenças entre versões da ECD e da ECF ainda não foram conferidas campo a
+campo nos manuais e estão marcadas como "NÃO CONFERIDO" nesse arquivo.
+Pesquisas posteriores que alteram campos sem criar novo COD_VER são refletidas
+no último guia/manual publicado daquela versão.
 
 ## Desenvolvimento
 

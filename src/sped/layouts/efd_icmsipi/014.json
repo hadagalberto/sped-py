@@ -2,7 +2,8 @@
  "metadata": {
   "cod_ver": "014",
   "complete_table_source": "https://www.confaz.fazenda.gov.br/legislacao/arquivo-manuais/guia_pratico_efd___versao_3-2-4.docx",
-  "gap_filled_fields": 18,
+  "corrected_registers": 3,
+  "gap_filled_fields": 17,
   "obrigacao": "efd_icmsipi",
   "source_date": "2019-10-14",
   "source_page": "http://sped.rfb.gov.br/item/show/5699",
@@ -222,7 +223,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "CLASSIFICAÇÃO DO ESTABELECIMENTO INDUSTRIAL OU EQUIPARADO A INDUSTRIAL"
   },
@@ -366,7 +367,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "DADOS DO CONTRIBUINTE SUBSTITUTO OU RESPONSÁVEL PELO ICMS DESTINO"
   },
@@ -1116,7 +1117,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CADASTRO DE BENS OU COMPONENTES DO ATIVO IMOBILIZADO"
   },
@@ -1163,7 +1164,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "Vários (por arquivo)",
    "title": "INFORMAÇÃO SOBRE A UTILIZAÇÃO DO BEM"
   },
@@ -1237,7 +1238,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:1",
    "title": "TABELA DE INFORMAÇÃO COMPLEMENTAR DO DOCUMENTO FISCAL"
   },
@@ -1323,7 +1324,7 @@
     {
      "dec": "-",
      "description": "Nível da conta analítica/grupo de contas.",
-     "name": "NÍVEL",
+     "name": "NIVEL",
      "num": 5,
      "obrig": "O",
      "tam": "005",
@@ -1425,7 +1426,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 1,
    "occurrence": "vários (por arquivo)",
    "title": "ENCERRAMENTO DO BLOCO 0"
   },
@@ -1452,7 +1453,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ABERTURA DO BLOCO 1"
   },
@@ -1809,7 +1810,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "DOCUMENTOS FISCAIS DE EXPORTAÇÃO."
   },
@@ -1924,7 +1925,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "OPERAÇÕES DE EXPORTAÇÃO INDIRETA – MERCADORIAS DE TERCEIROS."
   },
@@ -2050,7 +2051,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 5,
      "obrig": "OC",
      "tam": "044*",
@@ -2058,7 +2059,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "UTILIZAÇÃO DE CRÉDITOS FISCAIS – ICMS."
   },
@@ -2125,7 +2126,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES CONSOLIDADAS DE SALDOS DE RESTITUIÇÃO, RESSARCIMENTO E COMPLEMENTAÇÃO DO ICMS"
   },
@@ -2319,7 +2320,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "MOVIMENTAÇÃO DIÁRIA DE COMBUSTÍVEIS"
   },
@@ -2426,7 +2427,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "MOVIMENTAÇÃO DIÁRIA DE COMBUSTÍVEIS POR TANQUE"
   },
@@ -2543,7 +2544,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "VOLUME DE VENDAS"
   },
@@ -2637,7 +2638,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "LACRES DA BOMBA"
   },
@@ -2820,7 +2821,7 @@
     {
      "dec": "02",
      "description": "Saídas (litros / kg)",
-     "name": "SAÍDAS",
+     "name": "SAIDAS",
      "num": 11,
      "obrig": "OC",
      "tam": "-",
@@ -3652,7 +3653,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "V",
    "title": "DOCUMENTOS FISCAIS CANCELADOS/INUTILIZADOS"
   },
@@ -3839,7 +3840,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "PERÍODO DA SUB-APURAÇÃO DO ICMS"
   },
@@ -4194,7 +4195,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC",
      "tam": "044*",
@@ -4249,7 +4250,7 @@
      "valid_values": []
     }
    ],
-   "level": 6,
+   "level": 5,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES ADICIONAIS DA SUB-APURAÇÃO – VALORES DECLARATÓRIOS"
   },
@@ -4348,7 +4349,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -4493,7 +4494,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 2,
    "occurrence": "1:N",
    "title": "GIAF 1 - GUIA DE INFORMAÇÃO E APURAÇÃO DE INCENTIVOS FISCAIS E FINANCEIROS: INDÚSTRIA (CRÉDITO PRESUMIDO)"
   },
@@ -4978,7 +4979,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 0,
    "occurrence": "vários (por arquivo)",
    "title": "ENCERRAMENTO DO ARQUIVO DIGITAL."
   },
@@ -5243,7 +5244,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "NOTA FISCAL (CÓDIGO 01), NOTA FISCAL DE SERVIÇOS (CÓDIGO 03), NOTA FISCAL DE SERVIÇOS AVULSA (CÓDIGO 3B), NOTA FISCAL DE PRODUTOR (CÓDIGO 04), CONHECIMENTO DE TRANSPORTE RODOVIÁRIO DE CARGAS (CÓDIGO 08), NF-e (CÓDIGO 55), NFC-e (CÓDIGO 65) e NF3-e (CÓDIGO 66)."
   },
@@ -5447,7 +5448,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "NOTA FISCAL DE SERVIÇOS SIMPLIFICADA (CÓDIGO 3A)"
   },
@@ -6151,7 +6152,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "um (por arquivo)",
    "title": "UNIPROFISSIONAL - EMPREGADOS E SÓCIOS"
   },
@@ -6534,7 +6535,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "NOTA FISCAL (CÓDIGO 01), NOTA FISCAL AVULSA (CÓDIGO 1B), NOTA FISCAL DE PRODUTOR (CÓDIGO 04), NF-e (CÓDIGO 55) e NFC-e (CÓDIGO 65)."
   },
@@ -6782,7 +6783,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "DOCUMENTO DE ARRECADAÇÃO REFERENCIADO"
   },
@@ -6884,7 +6885,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC OC",
      "tam": "044*",
@@ -7196,7 +7197,7 @@
     {
      "dec": "02",
      "description": "Valor pago de COFINS na importação",
-     "name": "COFINSIMP",
+     "name": "COFINS_IMP",
      "num": 5,
      "obrig": "OC ",
      "tam": "-",
@@ -7428,7 +7429,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:1",
    "title": "VENCIMENTO DA FATURA (CÓDIGO 01)"
   },
@@ -7642,7 +7643,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "OPERAÇÕES COM COMBUSTÍVEIS (CÓDIGO 01)."
   },
@@ -8615,20 +8616,11 @@
      "tam": "008*",
      "type": "C",
      "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Quantidade de selo de controle do IPI aplicada",
-     "name": "QT_SELO_IPI",
-     "num": 3,
-     "obrig": " O",
-     "tam": "012",
-     "type": "N",
-     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:1",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.3, p. 82",
    "title": "OPERAÇÕES COM PRODUTOS SUJEITOS A SELO DE CONTROLE IPI (VÁLIDO ATÉ 31/12/2018)"
   },
   "C178": {
@@ -8729,10 +8721,21 @@
      "tam": "-",
      "type": "N",
      "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor da parcela do imposto retido em remessa promovida por substituído intermediário",
+     "name": "ICMS_RET",
+     "num": 6,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 4,
    "occurrence": "1:1",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.3, p. 83",
    "title": "INFORMAÇÕES COMPLEMENTARES ST (CÓDIGO 01)"
   },
   "C180": {
@@ -9203,7 +9206,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:1",
    "title": "OBSERVAÇÕES DO LANÇAMENTO FISCAL (CÓDIGO 01, 1B, 04, 55 E 65)"
   },
@@ -9290,7 +9293,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "OUTRAS OBRIGAÇÕES TRIBUTÁRIAS, AJUSTES E INFORMAÇÕES DE VALORES PROVENIENTES DE DOCUMENTO FISCAL."
   },
@@ -9407,7 +9410,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "RESUMO DIÁRIO DAS NOTAS FISCAIS DE VENDA A CONSUMIDOR (CÓDIGO 02)"
   },
@@ -9638,7 +9641,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "ITENS DO RESUMO DIÁRIO DOS DOCUMENTOS (CÓDIGO 02)."
   },
@@ -9989,7 +9992,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "ITENS DO DOCUMENTO (CÓDIGO 02)"
   },
@@ -10310,7 +10313,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "EQUIPAMENTO ECF (CÓDIGO 02, 2D e 60)"
   },
@@ -10391,7 +10394,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "REDUÇÃO Z (CÓDIGO 02, 2D e 60)"
   },
@@ -11687,7 +11690,7 @@
     {
      "dec": "-",
      "description": "Código de tipo de Ligação 1 - Monofásico 2 - Bifásico 3 - Trifásico",
-     "name": "TPLIGACAO",
+     "name": "TP_LIGACAO",
      "num": 26,
      "obrig": "OC OC",
      "tam": "001*",
@@ -11726,7 +11729,7 @@
     {
      "dec": "-",
      "description": "Chave da Nota Fiscal de Energia Elétrica Eletrônica",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 28,
      "obrig": "OC OC",
      "tam": "044*",
@@ -11736,7 +11739,7 @@
     {
      "dec": "-",
      "description": "Finalidade da emissão do documento eletrônico: 1 – Normal 2 – Substituição 3 – Normal com ajuste",
-     "name": "FIN_DOCe",
+     "name": "FIN_DOCE",
      "num": 29,
      "obrig": "OC OC",
      "tam": "001*",
@@ -11750,7 +11753,7 @@
     {
      "dec": "-",
      "description": "Chave da nota referenciada.",
-     "name": "CHV_DOCe_REF",
+     "name": "CHV_DOCE_REF",
      "num": 30,
      "obrig": "OC OC",
      "tam": "044*",
@@ -12287,7 +12290,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "OUTRAS OBRIGAÇÕES TRIBUTÁRIAS, AJUSTES E INFORMAÇÕES DE VALORES PROVENIENTES DE DOCUMENTO FISCAL"
   },
@@ -12518,7 +12521,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CONSOLIDAÇÃO DIÁRIA DE NOTAS FISCAIS/CONTAS DE ENERGIA ELÉTRICA (CÓDIGO 06), NOTA FISCAL/CONTA DE FORNECIMENTO D'ÁGUA CANALIZADA (CÓDIGO 29) E NOTA FISCAL/CONTA DE FORNECIMENTO DE GÁS (CÓDIGO 28) (EMPRESAS NÃO OBRIGADAS AO CONVÊNIO ICMS 115/03)."
   },
@@ -13282,7 +13285,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "CUPOM FISCAL ELETRÔNICO – SAT (CF-E-SAT) (CÓDIGO 59)"
   },
@@ -13516,7 +13519,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES COMPLEMENTARES DAS OPERAÇÕES DE SAÍDA DE MERCADORIAS SUJEITAS À SUBSTITUIÇÃO TRIBUTÁRIA (CF-E-SAT) (CÓDIGO 59)"
   },
@@ -13670,7 +13673,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "IDENTIFICAÇÃO DO EQUIPAMENTO SAT-CF-E"
   },
@@ -13737,7 +13740,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "ITENS DO RESUMO DIÁRIO DOS DOCUMENTOS (CF-E-SAT) (CÓDIGO 59)"
   },
@@ -14184,7 +14187,7 @@
     {
      "dec": "-",
      "description": "Tipo de Conhecimento de Transporte Eletrônico conforme definido no Manual de Integração do CT-e ou do Bilhete de Passagem Eletrônico conforme definido no Manual de Integração do BP-e",
-     "name": "TP_CT-e",
+     "name": "TP_CT_E",
      "num": 13,
      "obrig": "OC OC",
      "tam": "001*",
@@ -14473,7 +14476,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:1",
    "title": "COMPLEMENTO DA NOTA FISCAL DE SERVIÇOS DE TRANSPORTE (CÓDIGO 07)"
   },
@@ -15069,7 +15072,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "LOCAL DA COLETA E ENTREGA (CÓDIGO 08, 8B, 09, 10, 11 e 26)"
   },
@@ -15335,7 +15338,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "COMPLEMENTO DO CONHECIMENTO MULTIMODAL DE CARGAS (CÓDIGO 26)"
   },
@@ -16092,7 +16095,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 2,
    "occurrence": "1:N",
    "title": "EQUIPAMENTO ECF (CÓDIGOS 2E, 13, 14, 15 e 16)."
   },
@@ -16206,7 +16209,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 4,
    "occurrence": "vários (por arquivo)",
    "title": "PIS E COFINS TOTALIZADOS NO DIA (CÓDIGOS 2E, 13, 14, 15 e 16)."
   },
@@ -16330,7 +16333,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:1",
    "title": "COMPLEMENTO DOS DOCUMENTOS INFORMADOS (CÓDIGOS 13, 14, 15 e 16 e 2E)"
   },
@@ -16447,7 +16450,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 4,
    "occurrence": "1:N",
    "title": "REGISTRO ANALÍTICO DO MOVIMENTO DIÁRIO (CÓDIGOS 13, 14, 15, 16 E 2E)."
   },
@@ -16771,7 +16774,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "DOCUMENTOS INFORMADOS (CÓDIGOS 13, 14, 15 E 16)."
   },
@@ -17102,7 +17105,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "vários (por arquivo)",
    "title": "NOTA FISCAL DE SERVIÇO DE COMUNICAÇÃO (CÓDIGO 21) E NOTA FISCAL DE SERVIÇO DE TELECOMUNICAÇÃO (CÓDIGO 22)."
   },
@@ -18236,7 +18239,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "vários (por arquivo)",
    "title": "REGISTRO ANALÍTICO DOS DOCUMENTOS (CÓDIGO 21 E 22)."
   },
@@ -18374,7 +18377,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por arquivo",
    "title": "PERÍODO DA APURAÇÃO DO ICMS"
   },
@@ -18531,7 +18534,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "APURAÇÃO DO ICMS – OPERAÇÕES PRÓPRIAS"
   },
@@ -18645,7 +18648,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
    "title": "INFORMAÇÕES ADICIONAIS DOS AJUSTES DA APURAÇÃO DO ICMS"
   },
@@ -18749,7 +18752,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC",
      "tam": "044*",
@@ -18903,7 +18906,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -19047,7 +19050,7 @@
     {
      "dec": "02",
      "description": "Valor Total do ICMS retido por Substituição Tributária",
-     "name": "VL_RETENÇAO_ST",
+     "name": "VL_RETENCAO_ST",
      "num": 8,
      "obrig": "O",
      "tam": "-",
@@ -19087,7 +19090,7 @@
     {
      "dec": "02",
      "description": "Valor total dos ajustes \"Deduções ST\"",
-     "name": "VL_DEDUÇÕES_ST",
+     "name": "VL_DEDUCOES_ST",
      "num": 12,
      "obrig": "O",
      "tam": "-",
@@ -19343,7 +19346,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 10,
      "obrig": "OC",
      "tam": "044*",
@@ -19450,7 +19453,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -19458,7 +19461,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 4,
    "occurrence": "1:N",
    "title": "OBRIGAÇÕES DO ICMS RECOLHIDO OU A RECOLHER – SUBSTITUIÇÃO TRIBUTÁRIA"
   },
@@ -19510,7 +19513,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "PERÍODO DE APURAÇÃO DO FUNDO DE COMBATE À POBREZA E DO ICMS DIFERENCIAL DE ALÍQUOTA – UF ORIGEM/DESTINO EC 87/15"
   },
@@ -19602,7 +19605,7 @@
     {
      "dec": "02",
      "description": "Valor total dos ajustes \"Deduções ICMS Diferencial de Alíquota da UF de Origem/Destino\"",
-     "name": "VL_DEDUÇÕES_DIFAL",
+     "name": "VL_DEDUCOES_DIFAL",
      "num": 9,
      "obrig": "O",
      "tam": "-",
@@ -19702,7 +19705,7 @@
     {
      "dec": "02",
      "description": "Valor total das deduções \"FCP\"",
-     "name": "VL_DEDUÇÕES_FCP",
+     "name": "VL_DEDUCOES_FCP",
      "num": 19,
      "obrig": "O",
      "tam": "-",
@@ -19928,7 +19931,7 @@
     {
      "dec": "-",
      "description": "Chave do Documento Eletrônico",
-     "name": "CHV_DOCe",
+     "name": "CHV_DOCE",
      "num": 7,
      "obrig": "OC",
      "tam": "044*",
@@ -20065,7 +20068,7 @@
     {
      "dec": "-",
      "description": "Informe o mês de referência no formato “mmaaaa”",
-     "name": "MES_REF*",
+     "name": "MES_REF",
      "num": 10,
      "obrig": "O",
      "tam": "006*",
@@ -20073,7 +20076,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 4,
    "occurrence": "1:N",
    "title": "OBRIGAÇÕES RECOLHIDAS OU A RECOLHER – FUNDO DE COMBATE À POBREZA E ICMS DIFERENCIAL DE ALÍQUOTA UF ORIGEM/DESTINO EC 87/15"
   },
@@ -20123,7 +20126,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 2,
    "occurrence": "1:N",
    "title": "PERÍODO DE APURAÇÃO DO IPI"
   },
@@ -20363,7 +20366,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:1",
    "title": "AJUSTES DA APURAÇÃO DO IPI"
   },
@@ -20497,7 +20500,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ENCERRAMENTO DO BLOCO E"
   },
@@ -20631,7 +20634,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por Arquivo",
    "title": "ICMS – ATIVO PERMANENTE – CIAP"
   },
@@ -20639,92 +20642,92 @@
    "fields": [
     {
      "dec": "-",
-     "description": "Texto fixo contendo \"G130\"",
+     "description": "Texto fixo contendo \"G125\"",
      "name": "REG",
      "num": 1,
-     "obrig": "O",
-     "tam": "004",
+     "obrig": "",
+     "tam": "004*",
      "type": "C",
      "valid_values": []
     },
     {
      "dec": "-",
-     "description": "Indicador do emitente do documento fiscal: 0- Emissão própria; 1- Terceiros",
-     "name": "IND_EMIT",
+     "description": "Código individualizado do bem ou componente adotado no controle patrimonial do estabelecimento informante",
+     "name": "COD_IND_BEM",
      "num": 2,
-     "obrig": "O",
-     "tam": "001*",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Código do participante : - do emitente do documento ou do remetente das mercadorias, no caso de entradas; - do adquirente, no caso de saídas",
-     "name": "COD_PART",
-     "num": 3,
-     "obrig": "O",
+     "obrig": "",
      "tam": "060",
      "type": "C",
      "valid_values": []
     },
     {
      "dec": "-",
-     "description": "Código do modelo de documento fiscal, conforme tabela 4.1.1",
-     "name": "COD_MOD",
-     "num": 4,
-     "obrig": "O",
-     "tam": "002*",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Série do documento fiscal",
-     "name": "SERIE",
-     "num": 5,
-     "obrig": "OC",
-     "tam": "003",
-     "type": "C",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Número de documento fiscal",
-     "name": "NUM_DOC",
-     "num": 6,
-     "obrig": "O",
-     "tam": "009",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Chave do documento fiscal eletrônico",
-     "name": "CHV_NFE_CTE",
-     "num": 7,
-     "obrig": "OC",
-     "tam": "044*",
-     "type": "N",
-     "valid_values": []
-    },
-    {
-     "dec": "-",
-     "description": "Data da emissão do documento fiscal",
-     "name": "DT_DOC",
-     "num": 8,
-     "obrig": "O",
+     "description": "Data da movimentação ou do saldo inicial",
+     "name": "DT_MOV",
+     "num": 3,
+     "obrig": "",
      "tam": "008*",
      "type": "N",
      "valid_values": []
     },
     {
      "dec": "-",
-     "description": "Número do documento de arrecadação estadual, se houver",
-     "name": "NUM_DA",
-     "num": 9,
+     "description": "Tipo de movimentação do bem ou componente: SI = Saldo inicial de bens imobilizados IM = Imobilização de bem individual IA = Imobilização em Andamento - Componente CI = Conclusão de Imobilização em Andamento - Bem Resultante; MC = Imobilização oriunda do Ativo Circulante BA = Baixa do bem - Fim do período de apropriação AT = Alienação ou Transferência PE = Perecimento, Extravio ou Deterioração OT = Outras Saídas do Imobilizado",
+     "name": "TIPO_MOV",
+     "num": 4,
+     "obrig": "",
+     "tam": "002*",
+     "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS da Operação Própria na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_OP",
+     "num": 5,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS da Oper. por Sub. Tributária na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_ST",
+     "num": 6,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS sobre Frete do Conhecimento de Transporte na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_FRT",
+     "num": 7,
+     "obrig": "",
+     "tam": "-",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "02",
+     "description": "Valor do ICMS - Diferencial de Alíquota, conforme Doc. de Arrecadação, na entrada do bem ou componente",
+     "name": "VL_IMOB_ICMS_DIF",
+     "num": 8,
      "obrig": "OC",
      "tam": "-",
-     "type": "C",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Número da parcela do ICMS",
+     "name": "NUM_PARC",
+     "num": 9,
+     "obrig": "",
+     "tam": "003",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -20732,7 +20735,7 @@
      "description": "Valor da parcela de ICMS passível de apropriação (antes da aplicação da participação percentual do valor das saídas tributadas/exportação sobre as saídas totais)",
      "name": "VL_PARC_PASS",
      "num": 10,
-     "obrig": "OC",
+     "obrig": "",
      "tam": "-",
      "type": "N",
      "valid_values": []
@@ -20740,6 +20743,7 @@
    ],
    "level": 3,
    "occurrence": "1:N",
+   "source": "Guia Prático EFD ICMS/IPI 3.0.3, p. 213",
    "title": "MOVIMENTAÇÃO DE BEM OU COMPONENTE DO ATIVO IMOBILIZADO"
   },
   "G126": {
@@ -21029,7 +21033,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 5,
    "occurrence": "1:N",
    "title": "IDENTIFICAÇÃO DO ITEM DO DOCUMENTO FISCAL"
   },
@@ -21056,7 +21060,7 @@
      "valid_values": []
     }
    ],
-   "level": 5,
+   "level": 1,
    "occurrence": "1:N",
    "title": "ENCERRAMENTO DO BLOCO G"
   },
@@ -21133,7 +21137,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por Arquivo",
    "title": "TOTAIS DO INVENTÁRIO"
   },
@@ -21250,7 +21254,7 @@
      "valid_values": []
     }
    ],
-   "level": 2,
+   "level": 3,
    "occurrence": "1:N",
    "title": "INVENTÁRIO."
   },
@@ -21297,7 +21301,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "Informação complementar do Inventário."
   },
@@ -21381,7 +21385,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 1,
    "occurrence": "1:1",
    "title": "ENCERRAMENTO DO BLOCO H."
   },
@@ -21448,7 +21452,7 @@
      "valid_values": []
     }
    ],
-   "level": 1,
+   "level": 2,
    "occurrence": "um por Arquivo",
    "title": "PERÍODO DE APURAÇÃO DO ICMS/IPI"
   },
@@ -21623,7 +21627,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "DESMONTAGEM DE MERCADORIAS – ITENS DE DESTINO"
   },
@@ -21690,7 +21694,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "OUTRAS MOVIMENTAÇÕES INTERNAS ENTRE MERCADORIAS"
   },
@@ -21776,7 +21780,7 @@
     {
      "dec": "-",
      "description": "Data de saída do estoque para alocação ao produto",
-     "name": "DT_SAÍDA",
+     "name": "DT_SAIDA",
      "num": 2,
      "obrig": "O",
      "tam": "8",
@@ -21814,7 +21818,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "INSUMOS CONSUMIDOS"
   },
@@ -21861,7 +21865,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "INDUSTRIALIZAÇÃO EFETUADA POR TERCEIROS – ITENS PRODUZIDOS"
   },
@@ -21957,7 +21961,7 @@
     {
      "dec": "-",
      "description": "Data de saída do estoque",
-     "name": "DT_SAÍDA",
+     "name": "DT_SAIDA",
      "num": 4,
      "obrig": "O",
      "tam": "008*",
@@ -21967,7 +21971,7 @@
     {
      "dec": "6",
      "description": "Quantidade de saída do estoque",
-     "name": "QTD_SAÍDA",
+     "name": "QTD_SAIDA",
      "num": 5,
      "obrig": "O",
      "tam": "-",
@@ -22129,7 +22133,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "CORREÇÃO DE APONTAMENTO DOS REGISTROS K210, K220, K230, K250, K260, K291, K292, K301 E K302"
   },
@@ -22186,7 +22190,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "CORREÇÃO DE APONTAMENTO E RETORNO DE INSUMOS DOS REGISTROS K215, K220, K235, K255 E K265."
   },
@@ -22263,7 +22267,7 @@
      "valid_values": []
     }
    ],
-   "level": 4,
+   "level": 3,
    "occurrence": "1:N",
    "title": "CORREÇÃO DE APONTAMENTO – ESTOQUE ESCRITURADO"
   },
@@ -22485,7 +22489,7 @@
      "valid_values": []
     }
    ],
-   "level": 3,
+   "level": 4,
    "occurrence": "1:N",
    "title": "PRODUÇÃO CONJUNTA – INDUSTRIALIZAÇÃO EFETUADA POR TERCEIROS – INSUMOS CONSUMIDOS"
   },

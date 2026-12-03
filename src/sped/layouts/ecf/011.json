@@ -1,6 +1,7 @@
 {
  "metadata": {
   "cod_ver": "011",
+  "corrected_registers": 0,
   "gap_filled_fields": 0,
   "obrigacao": "ecf",
   "source_date": "2025-09-29",
@@ -349,6 +350,74 @@
       "L",
       "C"
      ]
+    },
+    {
+     "dec": "-",
+     "description": "Tipo de Pessoa Jurídica Imune ou Isenta: 01 – Assistência Social 02 – Educacional 03 – Sindicato de Trabalhadores 04 – Associação Civil 05 – Cultural 06 – Entidade Fechada de Previdência Complementar 07 – Filantrópica 08 – Sindicato 09 – Recreativa 10 – Científica 11 – Associação de Poupança e Empréstimo 12 – Entidade Aberta de Previdência Complementar (Sem Fins Lucrativos) 13 – Fifa e Entidades Relacionadas 14 – CIO e Entidades Relacionadas 15 – Partidos Políticos 99 – Outras. Observação: Este campo é obrigatório para 0010.FORMA_TRIB igual a “8” (Imune do IRPJ) ou “9” (Isenta do IRPJ). Caso 0010.TIP_ENT = “01”, “02”, “03”, “04”, “05”, “07”, “08”, “09”, “10”, “13”, “14” ou “99”, os planos referenciais serão U100A e U150A. Caso 0010.TIP_ENT = “11”, os planos referenciais serão U100B e U150B. Caso 0010.TIP_ENT = “12”, os planos referenciais serão U100C e U150C. Caso 0010.TIP_ENT = “06”, os planos referenciais serão U100D e U150D. Caso 0010.TIP_ENT = “15”, os planos referenciais serão U100E e U150E.",
+     "name": "TIP_ENT",
+     "num": 10,
+     "obrig": "Não",
+     "tam": "2",
+     "type": "N",
+     "valid_values": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "99"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Apuração do IRPJ para Imunes ou Isentas: Existência ou não de atividade não abrangida pela imunidade ou isenção e tributada pelo IRPJ (para imunes ou isentas): A – Anual T – Trimestral D – Desobrigada",
+     "name": "FORMA_APUR_I",
+     "num": 11,
+     "obrig": "Não",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "A",
+      "T",
+      "D"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Apuração da CSLL para Imunes ou Isentas: A – Anual, se optou pela apuração da CSLL sobre a base de cálculo estimada, facultada a opção pelo levantamento de balanço ou balancete de suspensão ou redução. T – Trimestral, no caso de ter adotado a apuração trimestral da CSLL. D – Desobrigada, na hipótese de pessoa jurídica imune ou isenta da CSLL. Atenção: 1) As entidades sem fins lucrativos de que trata o inciso I do art. 12 do Decreto nº 3.048, de 6 de maio de 1999, que não se enquadram na imunidade e isenção da Lei nº 9.532, de 10 de dezembro de 1997, estão sujeitas à CSLL, devendo apurar a base de cálculo e a contribuição devida nos termos da legislação comercial. 2) As associações de poupança e empréstimo devem apurar a contribuição social sobre o lucro líquido. 3) São isentas da CSLL as entidades fechadas de previdência complementar, relativamente aos fatos geradores ocorridos a partir de 1º de janeiro de 2002. Observação: Este campo é obrigatório para 0010.FORMA_TRIB igual a “8” (Imune do IRPJ) ou “9” (Isenta do IRPJ).",
+     "name": "APUR_CSLL",
+     "num": 12,
+     "obrig": "Não",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "A",
+      "T",
+      "D"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Critério de reconhecimento de receitas para empresas tributadas pelo Lucro Presumido (Art. 215, § 9º, Instrução Normativa RFB nº 1.700/2017): 1. Regime de caixa 2. Regime de competência Em relação aos fatos contábeis ocorridos a partir de 1º de janeiro de 2016, a obrigatoriedade de adotar a ECD alcança todas as pessoas jurídicas tributadas com base no lucro presumido que utilizem o regime de competência. Então, caso a empresa tenha o reconhecimento de receitas pelo regime de competência, deve indicar no campo 9, a opção C – Obrigada a entregar a ECD .",
+     "name": "IND_REC_RECEITA",
+     "num": 13,
+     "obrig": "Não",
+     "tam": "1",
+     "type": "N",
+     "valid_values": [
+      "1",
+      "2"
+     ]
     }
    ],
    "level": 2,
@@ -523,6 +592,45 @@
     },
     {
      "dec": "-",
+     "description": "Participação Avaliada pelo Método de Equivalência Patrimonial: S – Sim N – Não A pessoa jurídica domiciliada no Brasil, que teve participações permanentes, no ano-calendário, em capital de pessoa jurídica domiciliada no Brasil ou no exterior, considerada, pela legislação brasileira, avaliada pelo método de equivalência patrimonial, deve assinalar este campo.",
+     "name": "IND_PART_COLIG",
+     "num": 14,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Recebimentos do Exterior ou de Não Residentes: S – Sim N – Não Deve assinalar este campo, a pessoa jurídica que recebeu, durante o ano-calendário, de pessoas físicas ou jurídicas, residentes ou domiciliadas no exterior ou de não-residentes: - quaisquer valores mediante operações de câmbio de qualquer natureza; - quaisquer valores por intermédio de transferências internacionais em reais (TIR), ou seja, provenientes de conta bancária em reais (R$) titulada por não-residente; - valores iguais ou superiores a R$ 120.000,00 (cento e vinte mil reais), equivalentes a R$ 10.000,00 por mês, por intermédio de cartões de crédito; - quaisquer valores por intermédio de depósitos em contas bancárias mantidas no exterior.",
+     "name": "IND_REC_EXT",
+     "num": 15,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Ativos no Exterior: S – Sim N – Não Preenchida por todas as pessoas jurídicas (Sim), salvo quando o valor contábil total dos ativos a declarar, convertido para Reais no final do período abrangido pela ECF, for inferior a R$ 100.000,00 (cem mil reais) (Não).",
+     "name": "IND_ATIV_EXT",
+     "num": 16,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
      "description": "Pagamentos ao Exterior ou a Não Residentes: S – Sim N – Não Deve assinalar este campo, a pessoa jurídica que tiver pagado, creditado, entregado, empregado ou remetido, durante o ano-calendário, a pessoas físicas ou jurídicas, residentes ou domiciliadas no exterior ou a não-residentes: - quaisquer valores mediante operações de câmbio de qualquer natureza; - quaisquer valores por intermédio de transferências internacionais em reais (TIR), ou seja, pela utilização de reais (R$) para crédito de conta bancária titulada por não-residentes; - valores iguais ou superiores a R$ 120.000,00 (cento e vinte mil reais), equivalentes a R$ 10.000,00 por mês, por intermédio de cartões de crédito; - quaisquer valores mediante a utilização de recursos mantidos no exterior.",
      "name": "IND_PGTO_EXT",
      "num": 17,
@@ -537,7 +645,7 @@
     {
      "dec": "-",
      "description": "Comércio Eletrônico e Tecnologia da Informação: S – Sim N – Não A pessoa jurídica que efetuou durante o ano-calendário vendas de bens (tangíveis ou intangíveis) ou tiver prestado serviços, por meio da Internet, para pessoas físicas e jurídicas, residentes ou domiciliadas no Brasil ou no exterior, deve assinalar este campo. Ao assinalar este campo, são disponibilizados os registros X400 (Comércio Eletrônico e Tecnologia da Informação) e X410 (Comércio Eletrônico).",
-     "name": "IND_E-COM_TI",
+     "name": "IND_E_COM_TI",
      "num": 18,
      "obrig": "Sim",
      "tam": "1",
@@ -562,9 +670,87 @@
     },
     {
      "dec": "-",
+     "description": "Royalties Pagos a Beneficiários do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver efetuado pagamento ou remessa, durante o ano-calendário, a pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, a título de royalties relativos a: exploração econômica dos direitos patrimoniais do autor, de marcas, de patentes e de desenho industrial; exploração de know-how; exploração de franquias e exploração dos direitos relativos à propriedade intelectual referente a cultivares, deve preencher este campo com “Sim”.",
+     "name": "IND_ROY_PAG",
+     "num": 20,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Rendimentos Relativos a Serviços, Juros e Dividendos Recebidos do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver recebido, durante o ano-calendário, de pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, rendimentos relativos a: serviços de assistência técnica, científica, administrativa e semelhantes que impliquem transferência de tecnologia; serviços técnicos e de assistência que não impliquem transferência de tecnologia; juros sobre capital próprio, bem como juros decorrentes de contratos de mútuo entre empresas ligadas e juros decorrentes de contratos de financiamento; dividendos decorrentes de participações em outras empresas, deve preencher este campo com “Sim”.",
+     "name": "IND_REND_SERV",
+     "num": 21,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Pagamentos ou Remessas a Título de Serviços, Juros e Dividendos a Beneficiários do Brasil e do Exterior: S – Sim N – Não A pessoa jurídica que tiver pagado ou remetido, durante o ano-calendário, a pessoas físicas ou jurídicas, residentes ou domiciliadas no Brasil ou no exterior, valores relativos a: serviços de assistência técnica, científica, administrativa e semelhantes que impliquem transferência de tecnologia; serviços técnicos e de assistência que não impliquem transferência de tecnologia; juros sobre capital próprio, bem como juros decorrentes de contratos de mútuo entre empresas ligadas e juros decorrentes de contratos de financiamento; dividendos decorrentes de participações em outras empresas, deve preencher este campo com “Sim”. As pessoas jurídicas que realizaram pagamentos ou remessas ao exterior para as operações previstas no art. 1º, inc. II, III, IV, X, XI e XII, da Lei nº 9.481, de 1997, e art. 9º da Lei nº 11.774, de 2008.",
+     "name": "IND_PGTO_REM",
+     "num": 22,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Inovação Tecnológica e Desenvolvimento Tecnológico: S – Sim N – Não A pessoa jurídica beneficiária de incentivos fiscais relativos às atividades de pesquisa tecnológica e desenvolvimento de inovação tecnológica de que tratam os arts. 17 a 26 da Lei nº 11.196, de 21 de novembro de 2005, ou a pessoa jurídica executora dos programas de desenvolvimento tecnológico industrial ou agropecuário (PDTI/PDTA) de que trata a Lei nº 8.661, de 1993, aprovados até 31 de dezembro de 2005, que não tenha migrado para o regime estabelecido nos arts. 17 a 26 da Lei nº 11.196, de 2005, deve preencher este campo com “Sim”.",
+     "name": "IND_INOV_TEC",
+     "num": 23,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Capacitação de Informática e Inclusão Digital: S – Sim N – Não A pessoa jurídica que tiver investido em atividades de pesquisa e desenvolvimento em tecnologia da informação no âmbito dos programas de capacitação e competitividade dos setores de informática e automação e tecnologias da informação de que trata a Lei nº 8.248, de 23 de outubro de 1991, a Lei nº 10.176, de 11 de janeiro de 2001, e a Lei nº 11.077, de 30 de dezembro de 2004, regulamentadas pelo Decreto nº 5.906, de 26 de setembro de 2006, ou tiver efetuado venda a varejo nos termos dos arts. 28 a 30 da Lei nº 11.196, de 2005, que dispõem sobre o programa de inclusão digital, deve preencher este campo com “Sim”.",
+     "name": "IND_CAP_INF",
+     "num": 24,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
      "description": "PJ Habilitada ao Repes, Recap, Padis, Reidi, Recine, Retid, Óleo Bunker, Reporto, RET II, RET PMCMV/PCVA, RET EEI, EBAS Imune, Repetro-Industrialização, Repetro -Nacional, Repetro-Permanente e Repetro-Temporário : S – Sim N – Não Este registro deverá ser preenchido pela pessoa jurídica: a) habilitada ao Regime Especial de Tributação para a Plataforma de Exportação de Serviços de Tecnologia da Informação (Repes), instituído pela Lei nº 11.196, de 2005, com as alterações introduzidas pela Lei nº 11.774, de 17 de setembro de 2008 e pela Lei 12.715, de 17 de setembro de 2012 , regulamentado pelo Decreto nº 5.712, de 2 de março de 2006, com as alterações introduzidas pelo Decreto nº 6.887, de 25 de junho de 2009; ou b) habilitada ao Regime Especial de Aquisição de Bens de Capital para Empresas Exportadoras (Recap) instituído pela Lei nº 11.196, de 2005, com as alterações introduzidas pela Lei nº 11.774, de 2008 e pela Lei 12.715, de 17 de setembro de 2012 , regulamentado pelo Decreto nº 5.649, de 29 de dezembro de 2005, com as alterações posteriores ; ou c) executora de projeto aprovado no âmbito do Programa de Apoio ao Desenvolvimento Tecnológico da Indústria de Semicondutores (Padis), instituído pela Lei nº 11.484, de 31 de maio de 2007, com alterações introduzidas pelo art. 20 c/c art. 139, I, “d” da Lei nº 12.249, de 11 de junho de 2010, regulamentado pelo Decreto nº 6.233, de 11 de outubro de 2007, com as alterações introduzidas pelo Decreto nº 6.887, de 2009; ou d) habilitada ou co-habilitada ao Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura (Reidi), instituído pela Lei nº 11.488, de 15 de junho de 2007, com as alterações posteriores , regulamentado pelo Decreto nº 6.144, de 3 de julho de 2007, com as alterações introduzidas pelo Decreto nº 6.167, de 24 de julho de 2007 e pelo Decreto nº 6.416, de 28 de março de 2008; ou e) detentora de projeto de exibição cinematográfica aprovado no âmbito do Regime Especial de Tributação para Desenvolvimento da Atividade de Exibição Cinematográfica (Recine), instituído pela Lei nº 12.599, de 23 de março de 2012, regulamentada pelo Decreto nº 7.729, de 25 de maio de 2012; ou f) beneficiária do Regime Especial Tributário para a Indústria de Defesa (Retid), nos termos e condições estabelecidos na Lei nº 12.598, de 22 de março de 2012, ou g) habilitada a usufruir a suspensão do pagamento da Contribuição para o PIS/Pasep e da Cofins incidentes nas vendas no mercado interno de óleo combustível do tipo bunker destinado à navegação de cabotagem e de apoio portuário e marítimo e da Contribuição para o PIS/Pasep-Importação e da Cofins-Importação incidentes na sua importação, criada pelo art. 2º da Lei nº 11.774, de 17 de setembro de 2008. h) habilitada ao Regime Tributário para o Incentivo à Modernização e à Ampliação da Estrutura Portuária (Reporto), instituído pelo art. 13 da Lei nº 11.033, de 2004, regulamentado pelo Decreto nº 6.582, de 2008, e Decreto nº 8.033, de 2013. i) com opção efetivada pela RFB para o Regime Especial de Tributação Aplicável às Incorporações Imobiliárias objeto de patrimônio de afetação (RET-II), de que tratam os arts. 1º a 11-A da Lei nº 10.931, de 2 de agosto de 2004. j) com opção efetivada pela RFB para o Regime Especial de Tributação Aplicável às Construções de Unidades Habitacionais Contratadas no Âmbito do Programa Minha Casa, Minha Vida (RET-PMCMV), de que tratam os arts. 1º a 2º-A da Lei nº 12.024, de 27 de agosto de 2009, ou do Programa Casa Verde e Amarela (RET-PCVA), de que trata a Lei nº 14.118, de 2021 k) com opção efetivada pela RFB para o Regime Especial de Tributação Aplicável às Construções ou Reformas de Estabelecimentos de Educação Infantil (RET-EEI), de que tratam os arts. 24 a 27 da Lei nº 12.715, de 17 de setembro de 2012, regulamentados pelos arts. 486 a 495 do Decreto nº 9.580, de 22 de novembro de 2018. l) entidade beneficente de assistência social (EBAS) imune de contribuições sociais, de que trata o parágrafo 7º do art. 195 da Constituição da República Federativa do Brasil, de 5 de outubro de 1988, e certificada nos termos da Lei Complementar nº 187, de 16 de dezembro de 2021. m) habilitada ao Regime Especial de Industrialização de Bens Destinados às Atividades de Exploração, de Desenvolvimento e de Produção de Petróleo, de Gás Natural e de Outros Hidrocarbonetos Fluidos (Repetro-Industrialização), instituído pelo art. 6º da Lei nº 13.586, de 28 de dezembro de 2017, regulamentado pelo Decreto nº 9.537, de 24 de outubro de 2018. n) habilitada ao Regime Aduaneiro Especial de Exportação e Importação de Bens Destinados às Atividades de Pesquisa e de Lavra das Jazidas de Petróleo e de Gás Natural (Repetro), de que tratam o art. 6º da Lei nº 12.276, de 30 de junho de 2010, o art. 61 da Lei nº 12.351, de 22 de dezembro de 2010, o art. 5º da Lei nº 13.586, de 28 de dezembro de 2017, e regulamentado pelos arts. 458 a 462 do Decreto nº 6.759, de 5 de fevereiro de 2009. o) habilitada ao Regime Tributário e Aduaneiro Especial de Utilização Econômica de Bens Destinados às Atividades de Exploração, Desenvolvimento e Produção das Jazidas de Petróleo e de Gás Natural (Repetr o-Sped ), de que tratam o art. 6º da Lei nº 12.276, de 30 de junho de 2010, o art. 61 da Lei nº 12.351, de 22 de dezembro de 2010, o art. 5º da Lei nº 13.586, de 28 de dezembro de 2017, e regulamentado pelos arts. 372, 377, 426 e 462 do Decreto nº 6.759, de 5 de fevereiro de 2009.",
      "name": "IND_PJ_HAB",
      "num": 25,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Pólo Industrial de Manaus e Amazônia Ocidental: S – Sim N – Não A pessoa jurídica que estiver localizada na área de atuação da Superintendência da Zona Franca de Manaus (Suframa) que seja beneficiária dos incentivos de que trata o Decreto-lei nº 288, de 28 de fevereiro de 1967, e alterações posteriores; a Lei nº 8.387, de 30 de dezembro de 1991, e alterações posteriores; ou o Decreto-lei nº 356, de 15 de agosto de 1968, e alterações posteriores (Amazônia Ocidental), deve preencher este campo com “Sim”.",
+     "name": "IND_POLO_AM",
+     "num": 26,
      "obrig": "Sim",
      "tam": "1",
      "type": "C",
@@ -617,6 +803,19 @@
      "description": "Declaração sobre utilização dos recursos em moeda estrangeira decorrentes do recebimento de exportações (DEREX) S – Sim N – Não",
      "name": "IND_DEREX",
      "num": 30,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
+     "description": "Opção pelas novas regras de preços de transferência no ano-calendário 2023 (Lei nº 14.956/2023): S – Sim N – Não",
+     "name": "IND_PR_TRANSF",
+     "num": 31,
      "obrig": "Sim",
      "tam": "1",
      "type": "C",
@@ -836,6 +1035,19 @@
       "S",
       "N"
      ]
+    },
+    {
+     "dec": "-",
+     "description": "R egime T ributário e A duaneiro E special de U tilização E conômica de B ens D estinados às A tividades de E xploração, D esenvolvimento e P rodução das J azidas de P etróleo e de G ás N atura l, na modalidade REPETRO-TEMPORARIO: S - Sim N – Não",
+     "name": "IND_REPETRO_TEMPORARIO",
+     "num": 17,
+     "obrig": "Não",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
     }
    ],
    "level": 2,
@@ -1034,7 +1246,7 @@
      "name": "IDENT_CPF_CNPJ",
      "num": 3,
      "obrig": "Sim",
-     "tam": "CPF (11) CNPJ(14)",
+     "tam": "-",
      "type": "N",
      "valid_values": []
     },
@@ -1190,6 +1402,26 @@
      "obrig": "N",
      "tam": "-",
      "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Conteúdo: Conteúdo do campo – Valor preenchido pelo usuário.",
+     "name": "CONTEUDO",
+     "num": 6,
+     "obrig": "N",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor Original ou Calculado: Valor original ou calculado que era esperado como conteúdo do campo.",
+     "name": "VALOR_ESPERADO",
+     "num": 7,
+     "obrig": "N",
+     "tam": "19",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -1556,6 +1788,19 @@
     },
     {
      "dec": "-",
+     "description": "Identificação de moeda funcional: Indica que a escrituração abrange valores com base na moeda funcional (art. 287 da Instrução Normativa RFB nº 1.700, de 14 de março de 2017).",
+     "name": "IDENT_MF",
+     "num": 12,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "S",
+      "N"
+     ]
+    },
+    {
+     "dec": "-",
      "description": "Escriturações Contábeis Consolidadas: (Deve ser preenchido pela empresa controladora obrigada a informar demonstrações contábeis consolidadas, nos termos da Lei nº 6.404/76 e/ou do Pronunciamento Técnico CPC 36 – Demonstrações Consolidadas) S – Sim N – Não",
      "name": "IND_ESC_CONS",
      "num": 13,
@@ -1666,7 +1911,7 @@
     {
      "dec": "-",
      "description": "Nível da Conta Analítica/Sintética.",
-     "name": "NÍVEL",
+     "name": "NIVEL",
      "num": 5,
      "obrig": "Sim",
      "tam": "-",
@@ -2256,6 +2501,16 @@
      "valid_values": []
     },
     {
+     "dec": "2",
+     "description": "Valor Total da Conta Referencial.",
+     "name": "VAL_CTA_REF",
+     "num": 5,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
      "dec": "-",
      "description": "Indicador do Valor Total da Conta Referencial: C – Credor D – Devedor",
      "name": "IND_VAL_CTA_REF",
@@ -2787,7 +3042,7 @@
     {
      "dec": "-",
      "description": "Nível da Conta Analítica/Sintética: Número crescente a partir da conta de menor detalhamento. Deve ser acrescido de “1” a cada mudança de nível. Exemplo: Nível 1 = Ativo Nível 2 = Ativo Circulante Nível 3 = Disponível Nível 4 = Caixa Geral Nível 5 = Caixa",
-     "name": "NÍVEL",
+     "name": "NIVEL",
      "num": 5,
      "obrig": "Sim",
      "tam": "-",
@@ -3699,6 +3954,16 @@
      "tam": "1",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Justificativa da divergência entre o(s) valor(es) calculado(s) pelo PGE da ECF e o(s) valor(es) preenchido(s).",
+     "name": "JUSTIFICATIVA",
+     "num": 10,
+     "obrig": "S",
+     "tam": "500",
+     "type": "C",
+     "valid_values": []
     }
    ],
    "level": 2,
@@ -4315,6 +4580,16 @@
       "D",
       "C"
      ]
+    },
+    {
+     "dec": "-",
+     "description": "CNPJ da outra pessoa jurídica relacionada com evento originário da conta. Exemplos: 1- Identificar a investida no caso de valores (ganhos/perdas no novo AVJ) da participação societária anterior, nos caso de aquisições em estágios. 2- Identificar a investida no caso de amortização de mais-valia e menos-valia. 3- Identificar a investida no caso de impairment de goodwill, mais-valia e menos-valia. 4- Identificar a investida no caso de ganho por compra vantajosa. 5- Identificar a investida no caso registro do ágio gerado na aquisição de participação societária ocorrida até 31/12/2009. 6 - Identificar a investida no caso de ágio gerado pela sistemática de transição disciplinada no art. 65, Lei Nº 12.973/14. 7 - Identificar a pessoa jurídica antecessora no caso de conta incorporada devido a evento societário.",
+     "name": "CNPJ_SIT_ESP",
+     "num": 10,
+     "obrig": "Não",
+     "tam": "14",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 2,
@@ -4447,6 +4722,16 @@
       "3",
       "4"
      ]
+    },
+    {
+     "dec": "2",
+     "description": "Valor do Lançamento no e-Lalur",
+     "name": "VALOR",
+     "num": 6,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -4701,6 +4986,16 @@
       "3",
       "4"
      ]
+    },
+    {
+     "dec": "2",
+     "description": "Valor do Lançamento no e-Lalur",
+     "name": "VALOR",
+     "num": 6,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     },
     {
      "dec": "-",
@@ -5277,6 +5572,29 @@
       "C",
       "D"
      ]
+    },
+    {
+     "dec": "2",
+     "description": "Saldo Final da Conta no Período de Apuração.",
+     "name": "SD_FIM_LAL",
+     "num": 11,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Indicador de Saldo Final: D – Para prejuízos ou valores que serão excluídos do lucro real ou da base de cálculo da contribuição social em períodos subsequentes. C – Para valores que serão adicionados ao lucro real ou à base de cálculo da contribuição social em períodos subsequentes.",
+     "name": "IND_SD_FIM_LAL",
+     "num": 12,
+     "obrig": "Sim",
+     "tam": "1",
+     "type": "C",
+     "valid_values": [
+      "C",
+      "D"
+     ]
     }
    ],
    "level": 3,
@@ -5639,12 +5957,42 @@
      "valid_values": []
     },
     {
+     "dec": "2",
+     "description": "Valor Líquido do Incentivo FINOR.",
+     "name": "VL_LIQ_INCEN_FINOR",
+     "num": 4,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
      "dec": "4",
      "description": "Percentual do Incentivo FINAM (até 6%).",
      "name": "PER_INCEN_FINAM",
      "num": 5,
      "obrig": "Sim",
      "tam": "8",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor Líquido do Incentivo FINAM.",
+     "name": "VL_LIQ_INCEN_FINAM",
+     "num": 6,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Total dos Incentivos.",
+     "name": "VL_TOTAL",
+     "num": 7,
+     "obrig": "Sim",
+     "tam": "19",
      "type": "N",
      "valid_values": []
     }
@@ -5778,6 +6126,16 @@
      "tam": "-",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor",
+     "name": "VALOR",
+     "num": 4,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 3,
@@ -5815,6 +6173,16 @@
      "tam": "-",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor",
+     "name": "VALOR",
+     "num": 4,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 3,
@@ -5851,6 +6219,16 @@
      "obrig": "Não",
      "tam": "-",
      "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor",
+     "name": "VALOR",
+     "num": 4,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
      "valid_values": []
     }
    ],
@@ -6616,6 +6994,16 @@
      "name": "VL_SAIDA",
      "num": 6,
      "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Saldo Final.",
+     "name": "SLD_FIN",
+     "num": 7,
+     "obrig": "Sim",
      "tam": "19",
      "type": "N",
      "valid_values": []
@@ -7943,6 +8331,26 @@
     },
     {
      "dec": "0",
+     "description": "Lucro ou Prejuízo Antes do IR em Moeda Estrangeira (identificada no campo W100.TIP_MOEDA): Deve ser reportada a soma do lucro (ou prejuízo) antes do imposto de renda, em moeda estrangeira, de todas as entidades integrantes do grupo multinacional presentes na jurisdição em questão. O lucro (ou prejuízo) antes do imposto de renda deve incluir todas as receitas e despesas extraordinárias. Observação: Esse campo deve ser preenchido somente se W100.TIP_MOEDA for diferente de Real.",
+     "name": "VL_LUC_PREJ_ANTES_IR_EST",
+     "num": 9,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "0",
+     "description": "Lucro ou Prejuízo Antes do IR: Deve ser reportada a soma do lucro (ou prejuízo) antes do imposto de renda, em reais, de todas as entidades integrantes do grupo multinacional presentes na jurisdição em questão. O lucro (ou prejuízo) antes do imposto de renda deve incluir todas as receitas e despesas extraordinárias. Observação: Caso o campo W200.VL_LUC_PREJ_ANTES_IR_EST seja informado, este campo será calculado pelo sistema, utilizando como base para conversão tabela do Banco Central para a data de 31 de dezembro do ano da Declaração.",
+     "name": "VL_LUC_PREJ_ANTES_IR",
+     "num": 10,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "0",
      "description": "Imposto de Renda Pago, em moeda estrangeira (identificada no campo W100.TIP_MOEDA): deve ser informado o montante total de imposto de renda efetivamente pago, em moeda estrangeira, durante o ano fiscal de declaração por todas as entidades integrantes do grupo multinacional presentes na jurisdição reportada. Nesse montante devem ser incluídos impostos pagos por uma entidade integrante a sua própria jurisdição de residência para fins tributários e para todas as outras jurisdições. Também estão incluídos valores pagos a título de imposto de renda retido na fonte por outras entidades (sejam elas independentes ou relacionadas) com relação a pagamentos realizados a uma entidade integrante do grupo multinacional. Dessa forma, se, por exemplo: a entidade A, residente na jurisdição A, recebe valores a título de juros na jurisdição B, o imposto retido na jurisdição B deve ser reportado pela entidade A (isto é, com referência à jurisdição em que a entidade A está situada). Observação: Esse campo deve ser preenchido somente se W100.TIP_MOEDA for diferente de Real.",
      "name": "VL_IR_PAGO_EST",
      "num": 11,
@@ -8157,7 +8565,7 @@
     {
      "dec": "-",
      "description": "Deve ser fornecido, em texto livre, o endereço completo de residência permanente da entidade integrante reportada.",
-     "name": "ENDEREÇO",
+     "name": "ENDERECO",
      "num": 10,
      "obrig": "Sim",
      "tam": "150",
@@ -8366,7 +8774,7 @@
     {
      "dec": "-",
      "description": "Outras Informações: Campo de utilização opcional, para o fornecimento de informações adicionais sobre a entidade reportada. Conforme previsto na Instrução Normativa RFB nº 1.681/2016, artigo 9, § 3º, todas as informações em texto livre da Declaração País-a-País deverão ser fornecidas em um único idioma, a ser escolhido pela entidade declarante dentre as opções de português, inglês e espanhol.",
-     "name": "OBSERVAÇÃO",
+     "name": "OBSERVACAO",
      "num": 27,
      "obrig": "Não",
      "tam": "1000",
@@ -8533,7 +8941,7 @@
     {
      "dec": "-",
      "description": "Observações.",
-     "name": "OBSERVAÇÃO",
+     "name": "OBSERVACAO",
      "num": 13,
      "obrig": "Sim",
      "tam": "4000",
@@ -8695,6 +9103,26 @@
      "obrig": "Sim",
      "tam": "30",
      "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Prazo de Vigência – Início Informar a data de início de fruição do benefício conforme consignada no Ato Concessório.",
+     "name": "VIG_INI",
+     "num": 6,
+     "obrig": "Sim",
+     "tam": "8",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "-",
+     "description": "Prazo de Vigência – Fim Informar a data de encerramento do prazo de fruição do benefício conforme consignada no Ato Concessório.",
+     "name": "VIG_FIM",
+     "num": 7,
+     "obrig": "Sim",
+     "tam": "8",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -8955,6 +9383,16 @@
     },
     {
      "dec": "2",
+     "description": "Lucro Bruto: Deve ser igual a (X350.REC_LIQ – X350.CUSTOS)",
+     "name": "LUC_BRUTO",
+     "num": 4,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
      "description": "Receitas Financeiras Auferidas com a Vinculada no Brasil: Valor total das receitas financeiras auferidas pela filial, sucursal, controlada ou coligada domiciliada no exterior nas operações efetuadas com a pessoa jurídica vinculada domiciliada no Brasil.",
      "name": "REC_AUFERIDAS",
      "num": 5,
@@ -8995,6 +9433,26 @@
     },
     {
      "dec": "2",
+     "description": "Lucro Operacional: Deve ser igual a (X350.LUC_BRUTO + X350.REC_AUFERIDAS + X350.REC_OUTRAS_OPER – X350.DESP_BRASIL – X350.DESP_OPER)",
+     "name": "LUC_OPER",
+     "num": 9,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Receitas de Participação em Controladas, Coligadas, Filiais ou Sucursais: Valor total das receitas de participação em controladas, coligadas, filiais ou sucursais residentes ou domiciliadas no exterior.",
+     "name": "REC_PARTIC",
+     "num": 10,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
      "description": "Outras Receitas: Valor total das demais receitas, ou seja, daquelas que não estão ligadas a atividade principal ou acessória da filial, sucursal, controlada ou coligada domiciliada no exterior.",
      "name": "REC_OUTRAS",
      "num": 11,
@@ -9008,6 +9466,46 @@
      "description": "Outras Despesas: Valor total das demais despesas, ou seja, daquelas que não estão ligadas a atividade principal ou acessória da filial, sucursal, controlada ou coligada domiciliada no exterior.",
      "name": "DESP_OUTRAS",
      "num": 12,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Lucro Líquido Antes do Imposto de Renda. Deve ser igual a (X350.LUC_OPER + X350.REC_PARTIC + X350.REC_OUTRAS – X350.DESP_OUTRAS)",
+     "name": "LUC_LIQ_ANT_IR",
+     "num": 13,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Lucro Arbitrado Antes do Imposto de R enda.",
+     "name": "LUC_ARB_ANT_IR",
+     "num": 14,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Devido: Valor do tributo incidente sobre o lucro devido no país de domicílio da filial, sucursal, controlada ou coligada. O tributo pago no exterior, a ser compensado com o imposto devido no Brasil, deve ser convertido em Reais.",
+     "name": "IMP_DEV",
+     "num": 15,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Lucro líquido do Período de Apuração. Deve ser igual a (X350.LUC_LIQ_ANT_IR + LUC_ARB_ANT_IR – X350.IMP_DEV)",
+     "name": "LUC_LIQ",
+     "num": 16,
      "obrig": "Sim",
      "tam": "19",
      "type": "N",
@@ -9028,6 +9526,46 @@
      "obrig": "Sim",
      "tam": "4",
      "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado (positivo ou negativo) da Própria Investida em Moeda do País de Domicílio. Devem ser expurgados o valor do resultado positivo ou negativo de eventuais controladas indiretas .",
+     "name": "RES_INV_PER",
+     "num": 2,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado (positivo ou negativo) da Própria Investida em Reais. Devem ser expurgados o valor do resultado positivo ou negativo de eventuais controladas indiretas .",
+     "name": "RES_INV_PER_REAL",
+     "num": 3,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado da Investida em Operações que Gozem de Isenção Relacionada à Prospecção e Exploração de Petróleo e Gás: Resultado (positivo ou negativo) da própria investida em moeda do país de domicílio apenas em operações decorrentes de afretamento por tempo ou casco nu, arrendamento mercantil operacional, aluguel, empréstimo de bens ou prestação de serviços diretamente relacionados à prospecção e exploração de petróleo e gás, em território brasileiro, que gozem de isenção nos termos do art. 77, §3º, da Lei nº 12.973, de 13 de maio de 2014. Deve ser expurgado o valor do resultado positivo ou negativo de eventuais controladas indiretas.",
+     "name": "RES_ISEN_PETR_PER",
+     "num": 4,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado da Investida em Operações que Gozem de Isenção Relacionada à Prospecção e Exploração de Petróleo e Gás em Reais (R$): Resultado (positivo ou negativo) da própria investida em Reais apenas em operações decorrentes de afretamento por tempo ou casco nu, arrendamento mercantil operacional, aluguel, empréstimo de bens ou prestação de serviços diretamente relacionados à prospecção e exploração de petróleo e gás, em território brasileiro, que gozem de isenção nos termos do art. 77, §3º, da Lei nº 12.973, de 13 de maio de 2014. Deve ser expurgado o valor do resultado positivo ou negativo de eventuais controladas indiretas.",
+     "name": "RES_ISEN_PETR_PER_REAL",
+     "num": 5,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -9079,6 +9617,66 @@
      "tam": "19",
      "type": "N",
      "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Efetivamente Pago em Reais (R$): Imposto incidente sobre o lucro distribuído no país de domicílio em reais (R$) (Instrução Normativa RFB n o 1.520, art. 40, V).",
+     "name": "IMP_LUCR_REAL",
+     "num": 11,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Efetivamente Pago no Exterior Sobre Rendimentos Recebidos na Moeda do País de Domicílio (Instrução Normativa RFB n o 1.520, art. 36, X e art. 40, III).",
+     "name": "IMP_PAG_REND",
+     "num": 12,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Efetivamente Pago no Exterior Sobre Rendimentos Recebidos em Reais (R$) (Instrução Normativa RFB n o 1.520, art. 36, X e art. 40, III).",
+     "name": "IMP_PAG_REND_REAL",
+     "num": 13,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Retido na Fonte no Exterior: Imposto retido na fonte no exterior decorrente de rendimentos recebidos pela filial, sucursal ou controlada domiciliada no exterior, na moeda estrangeira (Instrução Normativa RFB n o 1.520, art. 40, IV).",
+     "name": "IMP_RET_EXT",
+     "num": 14,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Retido na Fonte no Exterior em Reais: Imposto retido na fonte no exterior decorrente de rendimentos recebidos pela filial, sucursal ou controlada domiciliada no exterior, em reais (Instrução Normativa RFB n o 1.520, art. 40, IV).",
+     "name": "IMP_RET_EXT_REAL",
+     "num": 15,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Imposto Retido na Fonte no Brasil: Imposto retido na fonte no Brasil decorrente de rendimentos recebidos pela filial, sucursal ou controlada domiciliada no exterior, em Reais (Instrução Normativa RFB n o 1.520, art. 40, IV).",
+     "name": "IMP_RET_BR",
+     "num": 16,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 3,
@@ -9095,6 +9693,26 @@
      "obrig": "Sim",
      "tam": "4",
      "type": "C",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado (positivo ou negativo) do Período na Moeda do País de Domicílio.",
+     "name": "RES_PER",
+     "num": 2,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado (positivo ou negativo) do Período em Reais.",
+     "name": "RES_PER_REAL",
+     "num": 3,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
      "valid_values": []
     },
     {
@@ -9169,6 +9787,26 @@
      "description": "Saldo do Resultado Negativo Não Utilizado em Reais.",
      "name": "SALDO_RES_NEG_NAO_UTIL_REAL",
      "num": 5,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado (positivo ou negativo) Próprio da Controlada no Período na Moeda do País de Domicílio.",
+     "name": "RES_PROP",
+     "num": 6,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado (positivo ou negativo) Próprio da Controlada no Período em Reais.",
+     "name": "RES_PROP_REAL",
+     "num": 7,
      "obrig": "Sim",
      "tam": "19",
      "type": "N",
@@ -9344,6 +9982,16 @@
      "tam": "19",
      "type": "N",
      "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Patrimônio Líquido em Reais: Patrimônio líquido de cada controlada, direta ou indireta, equiparada ou coligada em regime de competência.",
+     "name": "PAT_LIQUIDO",
+     "num": 4,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 3,
@@ -9375,7 +10023,7 @@
     {
      "dec": "-",
      "description": "NIF: Número de identificação fiscal de cada investidora direta (“CNPJ” da investida no exterior) ou CNPJ. Observação: 1 – Caso a investidora direta não possua NIF, utilize “0000” 2 – Para investidoras diretas de um mesmo país diferente do Brasil que não possuam NIF, utilizar “0000”, “0001”, “0002”, e assim por diante, conforme a quantidade de investid oras diretas .",
-     "name": "NIF/CNPJ",
+     "name": "NIF_CNPJ",
      "num": 3,
      "obrig": "Sim",
      "tam": "-",
@@ -10426,6 +11074,16 @@
      "tam": "-",
      "type": "C",
      "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor",
+     "name": "VALOR",
+     "num": 4,
+     "obrig": "Não",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
     }
    ],
    "level": 2,
@@ -10507,7 +11165,7 @@
      "name": "ID_OBRA_2020",
      "num": 6,
      "obrig": "Não",
-     "tam": "01 8",
+     "tam": "018",
      "type": "N",
      "valid_values": []
     },
@@ -10517,7 +11175,7 @@
      "name": "ID_OBRA_EEI",
      "num": 7,
      "obrig": "Não",
-     "tam": "01 8",
+     "tam": "018",
      "type": "N",
      "valid_values": []
     },
@@ -10527,7 +11185,7 @@
      "name": "PORT_CEBAS",
      "num": 8,
      "obrig": "Não",
-     "tam": "0 07",
+     "tam": "007",
      "type": "N",
      "valid_values": []
     },
@@ -10537,7 +11195,7 @@
      "name": "DT_DOU_PORT_CEBAS",
      "num": 9,
      "obrig": "Não",
-     "tam": "0 08",
+     "tam": "008",
      "type": "N",
      "valid_values": [
       "DDMMAAAA"
@@ -10549,7 +11207,7 @@
      "name": "DT_INI_PORT_CEBAS",
      "num": 10,
      "obrig": "Não",
-     "tam": "0 08",
+     "tam": "008",
      "type": "N",
      "valid_values": [
       "DDMMAAAA"
@@ -10561,7 +11219,7 @@
      "name": "DT_FIN_PORT_CEBAS",
      "num": 11,
      "obrig": "Não",
-     "tam": "0 08",
+     "tam": "008",
      "type": "N",
      "valid_values": [
       "DDMMAAAA"
@@ -11360,6 +12018,26 @@
      "valid_values": []
     },
     {
+     "dec": "2",
+     "description": "Valor Total da Participação em Reais (Cotação da data do evento).",
+     "name": "VALOR_REAIS",
+     "num": 7,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Valor Total da Participação em Moeda Original do País da Empresa Investida.",
+     "name": "VALOR_ESTR",
+     "num": 8,
+     "obrig": "Sim",
+     "tam": "19",
+     "type": "N",
+     "valid_values": []
+    },
+    {
      "dec": "4",
      "description": "Percentual de Participação no Capital Total da Coligada ou Controlada.",
      "name": "PERC_CAP_TOT",
@@ -11376,6 +12054,16 @@
      "num": 10,
      "obrig": "Sim",
      "tam": "8",
+     "type": "N",
+     "valid_values": []
+    },
+    {
+     "dec": "2",
+     "description": "Resultado de Equivalência Patrimonial",
+     "name": "RES_EQ_PAT",
+     "num": 11,
+     "obrig": "Não",
+     "tam": "19",
      "type": "N",
      "valid_values": []
     },
@@ -12182,7 +12870,7 @@
      "name": "ARQ_RTF",
      "num": 5,
      "obrig": "Sim",
-     "tam": "Não há limite",
+     "tam": "-",
      "type": "C",
      "valid_values": []
     },

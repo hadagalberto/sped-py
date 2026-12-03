@@ -1,0 +1,930 @@
+# Lista de campos e nível hierárquico de registros da EFD ICMS/IPI e da
+# EFD-Contribuições, conforme as tabelas dos Guias Práticos oficiais
+# (itens P1-1/P1-2 de docs/IMPROVEMENTS-2026-12.md).
+#
+# Origem: texto dos PDFs oficiais (Guia Prático de cada versão do leiaute; NT
+# 2026.001 para o leiaute 021), não a saída desta biblioteca. A coluna
+# "Campo" dos PDFs corta mnemônicos longos (por exemplo "VL_SLD_CREDOR_TRA");
+# nesses casos o nome completo é o que o mesmo Guia imprime por extenso nas
+# regras de preenchimento do campo. M210 e M610 da EFD-Contribuições foram
+# transcritos à mão do leiaute "a partir de 01/01/2019".
+#
+# Uma entrada vale para todas as versões listadas em `versions`; `sources`
+# dá o documento e a página (numeração do PDF) conferidos em cada versão.
+# Versões ausentes de um registro não tinham a tabela legível no texto do
+# PDF e não são afirmadas aqui.
+efd_icmsipi:
+  "0000":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 0
+      fields: [REG, COD_VER, COD_FIN, DT_INI, DT_FIN, NOME, CNPJ, CPF, UF, IE, COD_MUN, IM, SUFRAMA, IND_PERFIL, IND_ATIV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 24"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 24"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 26"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 26"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 28"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 28"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 28"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 28"
+        "021": "NT 2026.001 (leiaute 021), p. 45"
+  "0001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 26"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 26"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 28"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 28"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 30"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 30"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 30"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 30"
+        "021": "NT 2026.001 (leiaute 021), p. 46"
+  "0005":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, FANTASIA, CEP, END, NUM, COMPL, BAIRRO, FONE, FAX, EMAIL]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 26"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 27"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 29"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 29"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 30"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 30"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 31"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 31"
+        "021": "NT 2026.001 (leiaute 021), p. 46"
+  "0100":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, NOME, CPF, CRC, CNPJ, CEP, END, NUM, COMPL, BAIRRO, FONE, FAX, EMAIL, COD_MUN]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 27"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 28"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 30"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 30"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 31"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 31"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 32"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 32"
+        "021": "NT 2026.001 (leiaute 021), p. 47"
+  "0150":
+    - versions: ["013", "014", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, COD_PART, NOME, COD_PAIS, CNPJ, CPF, IE, COD_MUN, SUFRAMA, END, NUM, COMPL, BAIRRO]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 28"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 29"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 31"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 32"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 32"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 33"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 33"
+        "021": "NT 2026.001 (leiaute 021), p. 47"
+  "0190":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, UNID, DESCR]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 30"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 31"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 33"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 33"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 34"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 34"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 35"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 35"
+        "021": "NT 2026.001 (leiaute 021), p. 48"
+  "0200":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, COD_ITEM, DESCR_ITEM, COD_BARRA, COD_ANT_ITEM, UNID_INV, TIPO_ITEM, COD_NCM, EX_IPI, COD_GEN, COD_LST, ALIQ_ICMS, CEST]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 30"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 31"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 33"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 33"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 35"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 35"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 35"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 35"
+        "021": "NT 2026.001 (leiaute 021), p. 48"
+  "0220":
+    - versions: ["013", "014", "015"]
+      level: 3
+      fields: [REG, UNID_CONV, FAT_CONV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 35"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 36"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 38"
+    - versions: ["016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, UNID_CONV, FAT_CONV, COD_BARRA]
+      sources:
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 38"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 40"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 40"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 40"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 40"
+        "021": "NT 2026.001 (leiaute 021), p. 49"
+  "0990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_0]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 39"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 40"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 43"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 44"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 46"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 46"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 47"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 47"
+        "021": "NT 2026.001 (leiaute 021), p. 51"
+  "1001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 212"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 239"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 267"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 261"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 283"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 283"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 285"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 285"
+        "021": "NT 2026.001 (leiaute 021), p. 129"
+  "1010":
+    - versions: ["013"]
+      level: 2
+      fields: [REG, IND_EXP, IND_CCRF, IND_COMB, IND_USINA, IND_VA, IND_EE, IND_CART, IND_FORM, IND_AER, IND_GIAF1, IND_GIAF3, IND_GIAF4]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 212"
+    - versions: ["014", "015", "016", "017", "018", "019", "020"]
+      level: 2
+      fields: [REG, IND_EXP, IND_CCRF, IND_COMB, IND_USINA, IND_VA, IND_EE, IND_CART, IND_FORM, IND_AER, IND_GIAF1, IND_GIAF3, IND_GIAF4, IND_REST_RESSARC_COMPL_ICMS]
+      sources:
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 240"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 268"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 261"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 283"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 284"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 285"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 285"
+  "1990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_1]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 241"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 270"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 301"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 294"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 317"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 318"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 320"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 320"
+        "021": "NT 2026.001 (leiaute 021), p. 141"
+  "9001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 241"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 270"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 302"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 294"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 317"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 318"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 320"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 320"
+        "021": "NT 2026.001 (leiaute 021), p. 141"
+  "9900":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, REG_BLC, QTD_REG_BLC]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 241"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 271"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 302"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 295"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 318"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 319"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 320"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 320"
+        "021": "NT 2026.001 (leiaute 021), p. 142"
+  "9990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_9]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 242"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 271"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 302"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 295"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 318"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 319"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 321"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 321"
+        "021": "NT 2026.001 (leiaute 021), p. 142"
+  "9999":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 0
+      fields: [REG, QTD_LIN]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 242"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 271"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 303"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 295"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 318"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 319"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 321"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 321"
+        "021": "NT 2026.001 (leiaute 021), p. 142"
+  "C001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 55"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 54"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 58"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 58"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 61"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 61"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 62"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 62"
+        "021": "NT 2026.001 (leiaute 021), p. 57"
+  "C100":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020"]
+      level: 2
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, NUM_DOC, CHV_NFE, DT_DOC, DT_E_S, VL_DOC, IND_PGTO, VL_DESC, VL_ABAT_NT, VL_MERC, IND_FRT, VL_FRT, VL_SEG, VL_OUT_DA, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, VL_IPI, VL_PIS, VL_COFINS, VL_PIS_ST, VL_COFINS_ST]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 55"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 54"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 59"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 59"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 62"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 62"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 62"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 62"
+  "C170":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, NUM_ITEM, COD_ITEM, DESCR_COMPL, QTD, UNID, VL_ITEM, VL_DESC, IND_MOV, CST_ICMS, CFOP, COD_NAT, VL_BC_ICMS, ALIQ_ICMS, VL_ICMS, VL_BC_ICMS_ST, ALIQ_ST, VL_ICMS_ST, IND_APUR, CST_IPI, COD_ENQ, VL_BC_IPI, ALIQ_IPI, VL_IPI, CST_PIS, VL_BC_PIS, ALIQ_PIS, QUANT_BC_PIS, ALIQ_PIS, VL_PIS, CST_COFINS, VL_BC_COFINS, ALIQ_COFINS, QUANT_BC_COFINS, ALIQ_COFINS, VL_COFINS, COD_CTA, VL_ABAT_NT]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 70"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 70"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 76"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 75"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 78"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 79"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 79"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 79"
+        "021": "NT 2026.001 (leiaute 021), p. 62"
+  "C190":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, CST_ICMS, CFOP, ALIQ_ICMS, VL_OPR, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, VL_RED_BC, VL_IPI, COD_OBS]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 83"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 89"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 102"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 101"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 104"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 105"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 105"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 105"
+        "021": "NT 2026.001 (leiaute 021), p. 70"
+  "C197":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020"]
+      level: 4
+      fields: [REG, COD_AJ, DESCR_COMPL_AJ, COD_ITEM, VL_BC_ICMS, ALIQ_ICMS, VL_ICMS, VL_OUTROS]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 86"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 92"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 106"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 104"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 107"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 108"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 108"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 109"
+    - versions: ["021"]
+      level: 4
+      fields: [REG, COD_AJ, DESCR_COMPL_AJ, COD_ITEM, VL_BC_ICMS, ALIQ_ICMS, VL_ICMS, VL_OUTROS, IND_BENEFICIO]
+      sources:
+        "021": "NT 2026.001 (leiaute 021), p. 71"
+  "C500":
+    - versions: ["013"]
+      level: 2
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, SUB, COD_CONS, NUM_DOC, DT_DOC, DT_E_S, VL_DOC, VL_DESC, VL_FORN, VL_SERV_NT, VL_TERC, VL_DA, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, COD_INF, VL_PIS, VL_COFINS, TP_LIGACAO, COD_GRUPO_TENSAO]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 99"
+    - versions: ["014", "015"]
+      level: 2
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, SUB, COD_CONS, NUM_DOC, DT_DOC, DT_E_S, VL_DOC, VL_DESC, VL_FORN, VL_SERV_NT, VL_TERC, VL_DA, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, COD_INF, VL_PIS, VL_COFINS, TP_LIGACAO, COD_GRUPO_TENSAO, CHV_DOCE, FIN_DOCE, CHV_DOCE_REF, IND_DEST, COD_MUN_DEST, COD_CTA]
+      sources:
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 117"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 133"
+    - versions: ["016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, SUB, COD_CONS, NUM_DOC, DT_DOC, DT_E_S, VL_DOC, VL_DESC, VL_FORN, VL_SERV_NT, VL_TERC, VL_DA, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, COD_INF, VL_PIS, VL_COFINS, TP_LIGACAO, COD_GRUPO_TENSAO, CHV_DOCE, FIN_DOCE, CHV_DOCE_REF, IND_DEST, COD_MUN_DEST, COD_CTA, COD_MOD_DOC_REF, HASH_DOC_REF, SER_DOC_REF, NUM_DOC_REF, MES_DOC_REF, ENER_INJET, OUTRAS_DED]
+      sources:
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 130"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 134"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 135"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 135"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 135"
+        "021": "NT 2026.001 (leiaute 021), p. 79"
+  "C590":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, CST_ICMS, CFOP, ALIQ_ICMS, VL_OPR, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, VL_RED_BC, COD_OBS]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 103"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 122"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 139"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 137"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 141"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 142"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 142"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 142"
+        "021": "NT 2026.001 (leiaute 021), p. 81"
+  "C990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_C]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 116"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 145"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 163"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 161"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 169"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 170"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 170"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 170"
+        "021": "NT 2026.001 (leiaute 021), p. 90"
+  "D001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 117"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 145"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 164"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 161"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 169"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 170"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 171"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 171"
+        "021": "NT 2026.001 (leiaute 021), p. 90"
+  "D100":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, SUB, NUM_DOC, CHV_CTE, DT_DOC, DT_A_P, TP_CT_E, CHV_CTE_REF, VL_DOC, VL_DESC, IND_FRT, VL_SERV, VL_BC_ICMS, VL_ICMS, VL_NT, COD_INF, COD_CTA, COD_MUN_ORIG, COD_MUN_DEST]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 117"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 146"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 164"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 162"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 170"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 171"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 171"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 171"
+        "021": "NT 2026.001 (leiaute 021), p. 91"
+  "D190":
+    - versions: ["013", "014", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, CST_ICMS, CFOP, ALIQ_ICMS, VL_OPR, VL_BC_ICMS, VL_ICMS, VL_RED_BC, COD_OBS]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 130"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 158"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 175"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 184"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 184"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 185"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 185"
+        "021": "NT 2026.001 (leiaute 021), p. 96"
+  "D990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020"]
+      level: 1
+      fields: [REG, QTD_LIN_D]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 154"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 183"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 205"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 201"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 220"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 220"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 221"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 221"
+  "E001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 154"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 183"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 206"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 201"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 220"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 221"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 222"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 222"
+        "021": "NT 2026.001 (leiaute 021), p. 110"
+  "E100":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, DT_INI, DT_FIN]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 155"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 183"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 206"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 202"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 220"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 221"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 222"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 222"
+        "021": "NT 2026.001 (leiaute 021), p. 110"
+  "E110":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020"]
+      level: 3
+      fields: [REG, VL_TOT_DEBITOS, VL_AJ_DEBITOS, VL_TOT_AJ_DEBITOS, VL_ESTORNOS_CRED, VL_TOT_CREDITOS, VL_AJ_CREDITOS, VL_TOT_AJ_CREDITOS, VL_ESTORNOS_DEB, VL_SLD_CREDOR_ANT, VL_SLD_APURADO, VL_TOT_DED, VL_ICMS_RECOLHER, VL_SLD_CREDOR_TRANSPORTAR, DEB_ESP]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 155"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 184"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 207"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 202"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 221"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 222"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 223"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 223"
+  "E111":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020"]
+      level: 4
+      fields: [REG, COD_AJ_APUR, DESCR_COMPL_AJ, VL_AJ_APUR]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 158"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 187"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 210"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 205"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 224"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 224"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 225"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 225"
+    - versions: ["021"]
+      level: 4
+      fields: [REG, COD_AJ_APUR, DESCR_COMPL_AJ, VL_AJ_APUR, IND_BENEFICIO]
+      sources:
+        "021": "NT 2026.001 (leiaute 021), p. 110"
+  "E116":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 4
+      fields: [REG, COD_OR, VL_OR, DT_VCTO, COD_REC, NUM_PROC, IND_PROC, PROC, TXT_COMPL, MES_REF]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 160"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 189"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 212"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 208"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 226"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 227"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 228"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 228"
+        "021": "NT 2026.001 (leiaute 021), p. 112"
+  "E200":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, UF, DT_INI, DT_FIN]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 161"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 190"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 213"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 209"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 227"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 228"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 229"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 229"
+        "021": "NT 2026.001 (leiaute 021), p. 112"
+  "E210":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020"]
+      level: 3
+      fields: [REG, IND_MOV_ST, VL_SLD_CRED_ANT_ST, VL_DEVOL_ST, VL_RESSARC_ST, VL_OUT_CRED_ST, VL_AJ_CREDITOS_ST, VL_RETENCAO_ST, VL_OUT_DEB_ST, VL_AJ_DEBITOS_ST, VL_SLD_DEV_ANT_ST, VL_DEDUCOES_ST, VL_ICMS_RECOL_ST, VL_SLD_CRED_ST_TRANSPORTAR, DEB_ESP_ST]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 162"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 191"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 214"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 209"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 228"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 229"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 230"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 230"
+  "E250":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 4
+      fields: [REG, COD_OR, VL_OR, DT_VCTO, COD_REC, NUM_PROC, IND_PROC, PROC, TXT_COMPL, MES_REF]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 167"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 195"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 219"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 214"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 233"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 234"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 235"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 235"
+        "021": "NT 2026.001 (leiaute 021), p. 114"
+  "E990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_E]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 183"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 210"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 236"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 230"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 249"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 250"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 251"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 251"
+        "021": "NT 2026.001 (leiaute 021), p. 119"
+  "G110":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, DT_INI, DT_FIN, SALDO_IN_ICMS, SOM_PARC, VL_TRIB_EXP, VL_TOTAL, IND_PER_SAI, ICMS_APROP, SOM_ICMS_OC]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 184"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 211"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 236"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 231"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 250"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 251"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 252"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 252"
+        "021": "NT 2026.001 (leiaute 021), p. 119"
+  "G125":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, COD_IND_BEM, DT_MOV, TIPO_MOV, VL_IMOB_ICMS_OP, VL_IMOB_ICMS_ST, VL_IMOB_ICMS_FRT, VL_IMOB_ICMS_DIF, NUM_PARC, VL_PARC_PASS]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 185"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 213"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 238"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 233"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 252"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 252"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 254"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 254"
+        "021": "NT 2026.001 (leiaute 021), p. 120"
+  "H001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 190"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 219"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 245"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 239"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 258"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 259"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 260"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 260"
+        "021": "NT 2026.001 (leiaute 021), p. 122"
+  "H005":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, DT_INV, VL_INV, MOT_INV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 191"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 219"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 245"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 239"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 259"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 259"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 261"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 261"
+        "021": "NT 2026.001 (leiaute 021), p. 122"
+  "H010":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, COD_ITEM, UNID, QTD, VL_UNIT, VL_ITEM, IND_PROP, COD_PART, TXT_COMPL, COD_CTA, VL_ITEM_IR]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 192"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 220"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 246"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 241"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 260"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 261"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 262"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 262"
+        "021": "NT 2026.001 (leiaute 021), p. 122"
+  "H990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_H]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 193"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 222"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 249"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 243"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 262"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 263"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 264"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 264"
+        "021": "NT 2026.001 (leiaute 021), p. 123"
+  "K001":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 194"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 223"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 249"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 243"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 263"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 264"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 265"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 265"
+        "021": "NT 2026.001 (leiaute 021), p. 123"
+  "K100":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 2
+      fields: [REG, DT_INI, DT_FIN]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 194"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 223"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 250"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 244"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 265"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 265"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 267"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 267"
+        "021": "NT 2026.001 (leiaute 021), p. 124"
+  "K200":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, DT_EST, COD_ITEM, QTD, IND_EST, COD_PART]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 195"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 224"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 250"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 244"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 265"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 266"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 267"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 267"
+        "021": "NT 2026.001 (leiaute 021), p. 124"
+  "K280":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 3
+      fields: [REG, DT_EST, COD_ITEM, QTD_COR_POS, QTD_COR_NEG, IND_EST, COD_PART]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 206"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 234"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 262"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 255"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 277"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 278"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 279"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 279"
+        "021": "NT 2026.001 (leiaute 021), p. 127"
+  "K990":
+    - versions: ["013", "014", "015", "016", "017", "018", "019", "020", "021"]
+      level: 1
+      fields: [REG, QTD_LIN_K]
+      sources:
+        "013": "Guia Prático EFD ICMS/IPI 3.0.1, p. 210"
+        "014": "Guia Prático EFD ICMS/IPI 3.0.3, p. 239"
+        "015": "Guia Prático EFD ICMS/IPI 3.0.6, p. 267"
+        "016": "Guia Prático EFD ICMS/IPI 3.0.7, p. 260"
+        "017": "Guia Prático EFD ICMS/IPI 3.1.1, p. 282"
+        "018": "Guia Prático EFD ICMS/IPI 3.1.4, p. 283"
+        "019": "Guia Prático EFD ICMS/IPI 3.1.7, p. 285"
+        "020": "Guia Prático EFD ICMS/IPI 3.2.1, p. 285"
+        "021": "NT 2026.001 (leiaute 021), p. 128"
+efd_contribuicoes:
+  "0001":
+    - versions: ["005", "006"]
+      level: 1
+      fields: [REG, IND_MOV]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 65"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 69"
+  "0110":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, COD_INC_TRIB, IND_APRO_CRED, COD_TIPO_CONT, IND_REG_CUM]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 67"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 71"
+  "0140":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, COD_EST, NOME, CNPJ, UF, IE, COD_MUN, IM, SUFRAMA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 74"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 78"
+  "0150":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, COD_PART, NOME, COD_PAIS, CNPJ, CPF, IE, COD_MUN, SUFRAMA, END, NUM, COMPL, BAIRRO]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 77"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 81"
+  "0200":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, COD_ITEM, DESCR_ITEM, COD_BARRA, COD_ANT_ITEM, UNID_INV, TIPO_ITEM, COD_NCM, EX_IPI, COD_GEN, COD_LST, ALIQ_ICMS]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 79"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 83"
+  "1100":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, PER_APU_CRED, ORIG_CRED, CNPJ_SUC, COD_CRED, VL_CRED_APU, VL_CRED_EXT_APU, VL_TOT_CRED_APU, VL_CRED_DESC_PA_ANT, VL_CRED_PER_PA_ANT, VL_CRED_DCOMP_PA_ANT, SD_CRED_DISP_EFD, VL_CRED_DESC_EFD, VL_CRED_PER_EFD, VL_CRED_DCOMP_EFD, VL_CRED_TRANS, VL_CRED_OUT, SLD_CRED_FIM]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 391"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 384"
+  "1500":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, PER_APU_CRED, ORIG_CRED, CNPJ_SUC, COD_CRED, VL_CRED_APU, VL_CRED_EXT_APU, VL_TOT_CRED_APU, VL_CRED_DESC_PA_ANT, VL_CRED_PER_PA_ANT, VL_CRED_DCOMP_PA_ANT, SD_CRED_DISP_EFD, VL_CRED_DESC_EFD, VL_CRED_PER_EFD, VL_CRED_DCOMP_EFD, VL_CRED_TRANS, VL_CRED_OUT, SLD_CRED_FIM]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 403"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 396"
+  "9900":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, REG_BLC, QTD_REG_BLC]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 421"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 415"
+  "9999":
+    - versions: ["005", "006"]
+      level: 0
+      fields: [REG, QTD_LIN]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 422"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 416"
+  "A170":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, NUM_ITEM, COD_ITEM, DESCR_COMPL, VL_ITEM, VL_DESC, NAT_BC_CRED, IND_ORIG_CRED, CST_PIS, VL_BC_PIS, ALIQ_PIS, VL_PIS, CST_COFINS, VL_BC_COFINS, ALIQ_COFINS, VL_COFINS, COD_CTA, COD_CCUS]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 97"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 101"
+  "C100":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, NUM_DOC, CHV_NFE, DT_DOC, DT_E_S, VL_DOC, IND_PGTO, VL_DESC, VL_ABAT_NT, VL_MERC, IND_FRT, VL_FRT, VL_SEG, VL_OUT_DA, VL_BC_ICMS, VL_ICMS, VL_BC_ICMS_ST, VL_ICMS_ST, VL_IPI, VL_PIS, VL_COFINS, VL_PIS_ST, VL_COFINS_ST]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 101"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 105"
+  "C170":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, NUM_ITEM, COD_ITEM, DESCR_COMPL, QTD, UNID, VL_ITEM, VL_DESC, IND_MOV, CST_ICMS, CFOP, COD_NAT, VL_BC_ICMS, ALIQ_ICMS, VL_ICMS, VL_BC_ICMS_ST, ALIQ_ST, VL_ICMS_ST, IND_APUR, CST_IPI, COD_ENQ, VL_BC_IPI, ALIQ_IPI, VL_IPI, CST_PIS, VL_BC_PIS, ALIQ_PIS, QUANT_BC_PIS, ALIQ_PIS_QUANT, VL_PIS, CST_COFINS, VL_BC_COFINS, ALIQ_COFINS, QUANT_BC_COFINS, ALIQ_COFINS_QUANT, VL_COFINS, COD_CTA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 112"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 117"
+  "C175":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, CFOP, VL_OPR, VL_DESC, CST_PIS, VL_BC_PIS, ALIQ_PIS, QUANT_BC_PIS, ALIQ_PIS_QUANT, VL_PIS, CST_COFINS, VL_BC_COFINS, ALIQ_COFINS, QUANT_BC_COFINS, ALIQ_COFINS_QUANT, VL_COFINS, COD_CTA, INFO_COMPL]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 118"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 122"
+  "C180":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, COD_MOD, DT_DOC_INI, DT_DOC_FIN, COD_ITEM, COD_NCM, EX_IPI, VL_TOT_ITEM]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 122"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 126"
+  "C181":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, CST_PIS, CFOP, VL_ITEM, VL_DESC, VL_BC_PIS, ALIQ_PIS, QUANT_BC_PIS, ALIQ_PIS_QUANT, VL_PIS, COD_CTA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 127"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 130"
+  "C185":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, CST_COFINS, CFOP, VL_ITEM, VL_DESC, VL_BC_COFINS, ALIQ_COFINS, QUANT_BC_COFINS, ALIQ_COFINS_QUANT, VL_COFINS, COD_CTA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 129"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 132"
+  "D100":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, IND_OPER, IND_EMIT, COD_PART, COD_MOD, COD_SIT, SER, SUB, NUM_DOC, CHV_CTE, DT_DOC, DT_A_P, TP_CT_E, CHV_CTE_REF, VL_DOC, VL_DESC, IND_FRT, VL_SERV, VL_BC_ICMS, VL_ICMS, VL_NT, COD_INF, COD_CTA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 195"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 194"
+  "D101":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, IND_NAT_FRT, VL_ITEM, CST_PIS, NAT_BC_CRED, VL_BC_PIS, ALIQ_PIS, VL_PIS, COD_CTA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 198"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 197"
+  "D105":
+    - versions: ["005", "006"]
+      level: 4
+      fields: [REG, IND_NAT_FRT, VL_ITEM, CST_COFINS, NAT_BC_CRED, VL_BC_COFINS, ALIQ_COFINS, VL_COFINS, COD_CTA]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 201"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 200"
+  "F100":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, IND_OPER, COD_PART, COD_ITEM, DT_OPER, VL_OPER, CST_PIS, VL_BC_PIS, ALIQ_PIS, VL_PIS, CST_COFINS, VL_BC_COFINS, ALIQ_COFINS, VL_COFINS, NAT_BC_CRED, IND_ORIG_CRED, COD_CTA, COD_CCUS, DESC_DOC_OPER]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 235"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 230"
+  "F600":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, IND_NAT_RET, DT_RET, VL_BC_RET, VL_RET, COD_REC, IND_NAT_REC, CNPJ, VL_RET_PIS, VL_RET_COFINS, IND_DEC]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 284"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 277"
+  "M100":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, COD_CRED, IND_CRED_ORI, VL_BC_PIS, ALIQ_PIS, QUANT_BC_PIS, ALIQ_PIS_QUANT, VL_CRED, VL_AJUS_ACRES, VL_AJUS_REDUC, VL_CRED_DIF, VL_CRED_DISP, IND_DESC_CRED, VL_CRED_DESC, SLD_CRED]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 302"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 295"
+  "M105":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, NAT_BC_CRED, CST_PIS, VL_BC_PIS_TOT, VL_BC_PIS_CUM, VL_BC_PIS_NC, VL_BC_PIS, QUANT_BC_PIS_TOT, QUANT_BC_PIS, DESC_CRED]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 306"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 299"
+  "M205":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, NUM_CAMPO, COD_REC, VL_DEBITO]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 315"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 308"
+  "M210":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, COD_CONT, VL_REC_BRT, VL_BC_CONT, VL_AJUS_ACRES_BC_PIS, VL_AJUS_REDUC_BC_PIS, VL_BC_CONT_AJUS, ALIQ_PIS, QUANT_BC_PIS, ALIQ_PIS_QUANT, VL_CONT_APUR, VL_AJUS_ACRES, VL_AJUS_REDUC, VL_CONT_DIFER, VL_CONT_DIFER_ANT, VL_CONT_PER]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, leiaute do M210 a partir de 01/01/2019 (transcrito à mão)"
+        "006": "Guia Prático EFD-Contribuições 1.35, leiaute do M210 a partir de 01/01/2019 (transcrito à mão)"
+  "M400":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, CST_PIS, VL_TOT_REC, COD_CTA, DESC_COMPL]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 332"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 326"
+  "M410":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, NAT_REC, VL_REC, COD_CTA, DESC_COMPL]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 334"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 327"
+  "M500":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, COD_CRED, IND_CRED_ORI, VL_BC_COFINS, ALIQ_COFINS, QUANT_BC_COFINS, ALIQ_COFINS_QUANT, VL_CRED, VL_AJUS_ACRES, VL_AJUS_REDUC, VL_CRED_DIFER, VL_CRED_DISP, IND_DESC_CRED, VL_CRED_DESC, SLD_CRED]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 335"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 329"
+  "M605":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, NUM_CAMPO, COD_REC, VL_DEBITO]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 348"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 342"
+  "M610":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, COD_CONT, VL_REC_BRT, VL_BC_CONT, VL_AJUS_ACRES_BC_COFINS, VL_AJUS_REDUC_BC_COFINS, VL_BC_CONT_AJUS, ALIQ_COFINS, QUANT_BC_COFINS, ALIQ_COFINS_QUANT, VL_CONT_APUR, VL_AJUS_ACRES, VL_AJUS_REDUC, VL_CONT_DIFER, VL_CONT_DIFER_ANT, VL_CONT_PER]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, leiaute do M610 a partir de 01/01/2019 (transcrito à mão)"
+        "006": "Guia Prático EFD-Contribuições 1.35, leiaute do M610 a partir de 01/01/2019 (transcrito à mão)"
+  "M800":
+    - versions: ["005", "006"]
+      level: 2
+      fields: [REG, CST_COFINS, VL_TOT_REC, COD_CTA, DESC_COMPL]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 366"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 359"
+  "M810":
+    - versions: ["005", "006"]
+      level: 3
+      fields: [REG, NAT_REC, VL_REC, COD_CTA, DESC_COMPL]
+      sources:
+        "005": "Guia Prático EFD-Contribuições 1.32, p. 367"
+        "006": "Guia Prático EFD-Contribuições 1.35, p. 361"
