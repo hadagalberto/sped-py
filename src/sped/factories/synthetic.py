@@ -20,6 +20,8 @@ from typing import Final
 from sped.core.types import Layout
 from sped.core.writer import OutputRecord, format_line, write
 from sped.layouts import load_layout
+from sped.validation.documents import nfe_key_check_digit
+from sped.validation.tables import ibge_code_of_uf
 
 #: Variantes genéricas (quaisquer obrigações) usadas pelos testes legados.
 BROKEN_KINDS: Final[tuple[str, ...]] = (
@@ -121,7 +123,9 @@ class SyntheticOptions:
     cod_ver: str = "020"
     obrigacao: str = "efd_icmsipi"
     cnpj: str = "12345678000195"
-    ie: str = "123456789012"
+    # Exemplo de IE de SP publicado pelo SINTEGRA (dígitos verificadores válidos).
+    ie: str = "110042490114"
+    cod_mun: str = "3550308"
     uf: str = "SP"
     dt_ini: str = "01012024"
     dt_fin: str = "31122024"
@@ -180,6 +184,26 @@ def _period(layout: Layout, options: SyntheticOptions) -> tuple[str, str]:
     return f"0101{year}", f"3112{year}"
 
 
+def _nfe_key(options: SyntheticOptions, dt_ini: str) -> str:
+    """Chave de acesso coerente com o C100 sintético (série 001, número 1).
+
+    Emitente = participante, cujo CNPJ é ``options.cnpj``. Com CNPJ
+    alfanumérico o DV não é calculado (ver ``documents.key_problem``).
+    """
+    body = (
+        ibge_code_of_uf().get(options.uf, "35")
+        + dt_ini[6:8]
+        + dt_ini[2:4]
+        + options.cnpj
+        + "55"
+        + "001"
+        + "000000001"
+        + "1"
+        + "00000001"
+    )
+    return body + (str(nfe_key_check_digit(body)) if body.isdigit() else "0")
+
+
 def _overrides(layout: Layout, options: SyntheticOptions) -> dict[str, str]:
     dt_ini, dt_fin = _period(layout, options)
     values: dict[str, str] = {
@@ -193,6 +217,7 @@ def _overrides(layout: Layout, options: SyntheticOptions) -> dict[str, str]:
         "CPF": "12345678909",
         "UF": options.uf,
         "IE": options.ie,
+        "COD_MUN": options.cod_mun,
         "LECD": "LECD",
         "NOME_ESC": "LECF",
         "IND_MOV": "0",
@@ -211,7 +236,9 @@ def _overrides(layout: Layout, options: SyntheticOptions) -> dict[str, str]:
         "IND_EMIT": "1",
         "CST_ICMS": "000",
         "CFOP": "1101",
-        "CHV_NFE": "0" * 44,
+        "CHV_NFE": _nfe_key(options, dt_ini),
+        "C100.SER": "001",
+        "C100.NUM_DOC": "1",
         "DT_DOC": dt_ini,
         "DT_E_S": dt_ini,
         "NUM_ITEM": "1",
@@ -363,6 +390,22 @@ BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "bad_ecd_balance": (Mutation("set", "I155", "VL_CRED", "20000"),),
     "bad_ecd_saldo": (Mutation("set", "I155", "IND_DC_FIN", "C"),),
     "bad_ecf_saldo": (Mutation("set", "C155", "IND_VL_SLD_FIN", "C"),),
+    # Documentos e cadastros (plano P2-5).
+    "invalid_ie": (Mutation("set", "0000", "IE", "110042490115"),),
+    "unchecked_ie_uf": (Mutation("set", "0000", "UF", "MT"),),
+    "invalid_municipio": (Mutation("set", "0150", "COD_MUN", "3550309"),),
+    "bad_c100_icms": (Mutation("set", "C100", "VL_ICMS", "19000"),),
+    "bad_key_dv": (Mutation("increment", "C100", "CHV_NFE"),),
+    "key_cnpj_mismatch": (Mutation("set", "0150", "CNPJ", "11222333000181"),),
+    "key_after_dt_doc": (Mutation("set", "C100", "DT_DOC", "31122023"),),
+    "key_uf_mismatch": (
+        Mutation("set", "C100", "IND_EMIT", "0"),
+        Mutation("splice_key", "C100", "CHV_NFE", "33", anchor="0"),
+    ),
+    "key_number_mismatch": (Mutation("splice_key", "C100", "CHV_NFE", "000000002", anchor="25"),),
+    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "01012025"),),
+    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "31122023"),),
+    "duplicate_c100": (Mutation("duplicate", "C100"),),
 }
 
 #: Todas as variantes, inclusive as específicas por obrigação.
@@ -402,6 +445,19 @@ def _fix_block_counts(lines: list[str], options: SyntheticOptions) -> list[str]:
     return buffer.getvalue().decode(options.encoding).splitlines()
 
 
+def _mutated_value(current: str, mutation: Mutation) -> str:
+    if mutation.action == "set":
+        return mutation.value
+    if mutation.action == "increment":
+        # Last digit + 1 (mod 10): breaks a check digit and nothing else.
+        return current[:-1] + str((int(current[-1]) + 1) % 10)
+    # splice_key: replace part of an access key, then recompute its DV so
+    # that only the spliced information is wrong.
+    start = int(mutation.anchor)
+    body = (current[:start] + mutation.value + current[start + len(mutation.value) :])[:43]
+    return body + str(nfe_key_check_digit(body))
+
+
 def _apply_mutation(  # noqa: PLR0911
     lines: list[str], mutation: Mutation, options: SyntheticOptions
 ) -> list[str]:
@@ -434,10 +490,11 @@ def _apply_mutation(  # noqa: PLR0911
         anchor = next(i for i, item in enumerate(lines) if item.startswith(f"|{mutation.anchor}|"))
         lines.insert(anchor, line)
         return _fix_block_counts(lines, options)
-    if action == "set":
+    if action in {"set", "increment", "splice_key"}:
         index = next(i for i, line in enumerate(lines) if line.startswith(f"|{code}|"))
         parts = lines[index].split("|")
-        parts[_field_index(code, mutation.field, options)] = mutation.value
+        position = _field_index(code, mutation.field, options)
+        parts[position] = _mutated_value(parts[position], mutation)
         lines[index] = "|".join(parts)
         return lines
     raise AssertionError(f"ação desconhecida: {action!r}")

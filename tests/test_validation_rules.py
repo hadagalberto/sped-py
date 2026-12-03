@@ -80,6 +80,18 @@ CASES: tuple[Case, ...] = (
     Case("SPED-TOT-ECD-001", "bad_ecd_balance", ECD),
     Case("SPED-TOT-ECD-002", "bad_ecd_saldo", ECD),
     Case("SPED-TOT-ECF-001", "bad_ecf_saldo", ECF),
+    Case("SPED-TAB-IE-001", "invalid_ie", EFD),
+    Case("SPED-TAB-IE-002", "unchecked_ie_uf", EFD),
+    Case("SPED-TAB-MUN-001", "invalid_municipio", EFD),
+    Case("SPED-TOT-ICMS-C100-001", "bad_c100_icms", EFD),
+    Case("SPED-CHV-001", "bad_key_dv", EFD),
+    Case("SPED-CHV-002", "key_cnpj_mismatch", EFD),
+    Case("SPED-CHV-003", "key_after_dt_doc", EFD),
+    Case("SPED-CHV-004", "key_uf_mismatch", EFD),
+    Case("SPED-CHV-005", "key_number_mismatch", EFD),
+    Case("SPED-DT-001", "dt_e_s_after_period", EFD),
+    Case("SPED-DT-002", "dt_e_s_before_dt_doc", EFD),
+    Case("SPED-DUP-C100-001", "duplicate_c100", EFD),
 )
 
 CASE_IDS = [case.rule_id for case in CASES]

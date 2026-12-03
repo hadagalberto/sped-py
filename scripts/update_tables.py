@@ -57,6 +57,10 @@ CST_GUIDE_URL: Final = (
     "manuais-e-documentos-tecnicos/guia-pratico-efd-versao-3-2-4.pdf/@@display-file/file"
 )
 CSOSN_URL: Final = "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2010/AJ_003_10"
+MUNICIPIOS_URL: Final = (
+    "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado"
+)
+MUNICIPIOS_RETRIEVED_AT: Final = "2026-12-03"
 RETRIEVED_AT: Final = "2026-11-20"
 
 #: Guia Prático EFD ICMS/IPI v3.2.4, Cap. IV subseção 1.1, Tabelas A e B.
@@ -135,6 +139,35 @@ def parse_ncm(payload: bytes) -> tuple[list[str], str, str]:
     if len(codes) < 9000:
         raise ValueError(f"tabela NCM incompleta: apenas {len(codes)} códigos extraídos")
     return codes, str(document["Data_Ultima_Atualizacao_NCM"]), str(document["Ato"])
+
+
+def parse_municipios(payload: bytes) -> dict[str, str]:
+    """Return ``{código IBGE de 7 dígitos: UF}`` from the IBGE localidades API."""
+    rows = json.loads(payload.decode("utf-8"))
+    codes = {
+        str(row["municipio-id"]): str(row["UF-sigla"])
+        for row in rows
+        if re.fullmatch(r"\d{7}", str(row["municipio-id"]))
+    }
+    if len(codes) < 5500:
+        raise ValueError(f"tabela de municípios incompleta: {len(codes)} códigos")
+    return dict(sorted(codes.items()))
+
+
+def municipios_document(codes: dict[str, str], retrieved_at: str) -> dict[str, Any]:
+    """Build ``municipios.json`` (COD_MUN of the SPED layouts is the IBGE code)."""
+    doc = document(
+        "municipios",
+        MUNICIPIOS_URL,
+        {
+            "law": "IBGE — Divisão Territorial Brasileira (API de localidades)",
+            "landing_page": "https://servicodados.ibge.gov.br/api/docs/localidades",
+            "count": len(codes),
+        },
+        retrieved_at,
+    )
+    doc["codes"] = codes
+    return doc
 
 
 def document(
@@ -228,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
     cfop = parse_cfop(fetch(CFOP_URL, "cfop.html", offline=args.offline))
     ncm = parse_ncm(fetch(NCM_URL, "ncm.json", offline=args.offline))
     docs = build_documents(cfop, ncm, args.retrieved_at)
+    municipios = parse_municipios(fetch(MUNICIPIOS_URL, "municipios.json", offline=args.offline))
+    docs["municipios"] = municipios_document(municipios, MUNICIPIOS_RETRIEVED_AT)
     if args.check:
         stale = []
         for name, doc in docs.items():

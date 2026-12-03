@@ -41,6 +41,17 @@ MANUAL_ECF: Final = (
     "Manual de Orientação do Leiaute 12 da ECF, registros C155/E155/K155 — "
     "https://www.confaz.fazenda.gov.br/legislacao/arquivo-manuais"
 )
+GUIA_ICMS_317: Final = (
+    "Guia Prático EFD ICMS/IPI v3.1.7 — http://sped.rfb.gov.br/arquivo/download/8011"
+)
+IBGE_MUNICIPIOS: Final = (
+    "Tabela de Municípios do IBGE (src/sped/tables/municipios.json) — "
+    "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado"
+)
+SINTEGRA_IE: Final = (
+    "SINTEGRA, Conferência de Inscrições Estaduais (algoritmo de cada UF) — "
+    "http://www.sintegra.gov.br/insc_est.html"
+)
 TABELAS: Final = (
     "Tabelas oficiais agrupadas em src/sped/tables (ver scripts/update_tables.py): "
     "CFOP — Ajuste SINIEF 07/01, "
@@ -181,6 +192,86 @@ _RULES: Final[tuple[Rule, ...]] = (
         "CFOP x IND_OPER",
         "{register}.CFOP {value} é de {kind}, mas IND_OPER informado é {operation}.",
         GUIDA_ICMS,
+    ),
+    _rule(
+        "SPED-TAB-IE-001",
+        "Inscrição Estadual",
+        "{register} linha {line}: IE {value} inválida para a UF {uf}: dígito verificador "
+        "não confere.",
+        f"{GUIA_ICMS_317}, registro 0000 campo 10 (p. 30) e registro 0150 campo 07 "
+        f"(p. 34); {SINTEGRA_IE}",
+    ),
+    _rule(
+        "SPED-TAB-IE-002",
+        "Inscrição Estadual não conferida",
+        "IE da UF {uf} não conferida: o dígito verificador desta UF não é implementado "
+        "(conferidas: {supported}).",
+        f"{GUIA_ICMS_317}, registro 0000 campo 10 (p. 30); {SINTEGRA_IE}",
+        Severity.WARNING,
+    ),
+    _rule(
+        "SPED-TAB-MUN-001",
+        "Município IBGE",
+        "{register}.{field} linha {line}: {value} não existe na Tabela de Municípios do IBGE.",
+        f"{GUIA_ICMS_317}, registro 0000 campo 11 (p. 30) e registro 0150 campo 08 "
+        f"(p. 34); {IBGE_MUNICIPIOS}",
+    ),
+    # --- documentos fiscais (C100) ---------------------------------------------
+    _rule(
+        "SPED-TOT-ICMS-C100-001",
+        "C100 x C190",
+        "C100 linha {line}: {field} informado {stated} diverge da soma dos C190 ({computed}).",
+        f"{GUIA_ICMS_317}, registro C100 campos 21 a 25 (p. 67)",
+    ),
+    _rule(
+        "SPED-CHV-001",
+        "Dígito verificador da chave",
+        "C100 linha {line}: CHV_NFE {value} inválida: {detail}.",
+        f"{GUIA_ICMS_317}, registro C100 campo 09 (p. 66)",
+    ),
+    _rule(
+        "SPED-CHV-002",
+        "CNPJ da chave",
+        "C100 linha {line}: o CNPJ da CHV_NFE ({value}) não corresponde ao emitente "
+        "({expected}, {origin}).",
+        f"{GUIA_ICMS_317}, registro C100 campo 09 (p. 66)",
+    ),
+    _rule(
+        "SPED-CHV-003",
+        "Ano e mês da chave",
+        "C100 linha {line}: a CHV_NFE foi gerada em {value}, depois do mês de DT_DOC ({expected}).",
+        f"{GUIA_ICMS_317}, registro C100 campos 09 e 10 (p. 66)",
+    ),
+    _rule(
+        "SPED-CHV-004",
+        "UF da chave",
+        "C100 linha {line}: a UF da CHV_NFE ({value}) difere da UF do registro 0000 "
+        "({expected}) em documento de emissão própria.",
+        f"{GUIA_ICMS_317}, registro C100 campo 09 (p. 66)",
+    ),
+    _rule(
+        "SPED-CHV-005",
+        "Série e número da chave",
+        "C100 linha {line}: {field} {value} difere do contido na CHV_NFE ({expected}).",
+        f"{GUIA_ICMS_317}, registro C100 campo 09 (p. 66)",
+    ),
+    _rule(
+        "SPED-DT-001",
+        "Data do documento após o período",
+        "C100 linha {line}: {field} {value} é posterior a DT_FIN do registro 0000 ({expected}).",
+        f"{GUIA_ICMS_317}, registro C100 campos 10 e 11 (pp. 66-67)",
+    ),
+    _rule(
+        "SPED-DT-002",
+        "Entrada/saída antes da emissão",
+        "C100 linha {line}: DT_E_S {value} é anterior a DT_DOC ({expected}).",
+        f"{GUIA_ICMS_317}, registro C100 campo 11 (p. 67)",
+    ),
+    _rule(
+        "SPED-DUP-C100-001",
+        "Documento duplicado",
+        "C100 linha {line}: mesma chave de registro do C100 da linha {first} ({value}).",
+        f"{GUIA_ICMS_317}, registro C100, validação do registro (p. 64)",
     ),
     # --- referências cruzadas ------------------------------------------------
     _rule(

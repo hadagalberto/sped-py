@@ -21,6 +21,7 @@ from sped.validation.checks import (
     TableChecks,
 )
 from sped.validation.context import ValidationContext, ValidationIssue
+from sped.validation.documents import DocumentChecks, RegistrationChecks
 from sped.validation.rules import Severity
 from sped.validation.totals import TotalsChecks
 
@@ -110,6 +111,8 @@ def validate(path: str | Path) -> IssueList:
     hierarchy = HierarchyChecks()
     crossrefs = CrossrefChecks(layout)
     totals_checks = TotalsChecks(layout.obrigacao)
+    registrations = RegistrationChecks()
+    documents = DocumentChecks(layout.obrigacao)
 
     def consume(record: Record) -> None:
         ctx.feed(record)
@@ -118,6 +121,8 @@ def validate(path: str | Path) -> IssueList:
         hierarchy.feed(record, ctx)
         crossrefs.feed(record, ctx)
         totals_checks.feed(record, ctx)
+        registrations.feed(record, ctx)
+        documents.feed(record, ctx)
 
     try:
         reader = SpedReader(path, layout=layout, strict=False, on_issue=on_issue)
@@ -138,4 +143,5 @@ def validate(path: str | Path) -> IssueList:
     checks.check_perfil(ctx)
     crossrefs.finish(ctx)
     totals_checks.finish(ctx)
+    documents.finish(ctx)
     return ctx.issues

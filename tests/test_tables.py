@@ -72,7 +72,10 @@ def test_metadata_has_official_sources() -> None:
         info = metadata(name)
         assert info["source_url"].startswith("https://")
         assert info["retrieved_at"] == "2026-11-20"
-    assert set(table_sources()) == {"cfop", "ncm", "cst"}
+    # P2-5 bundled the IBGE municipality table, retrieved on its own date.
+    assert set(table_sources()) == {"cfop", "ncm", "cst", "municipios"}
+    assert metadata("municipios")["retrieved_at"] == "2026-12-03"
+    assert "servicodados.ibge.gov.br" in table_sources()["municipios"]
     assert "confaz" in table_sources()["cfop"]
     assert "siscomex" in table_sources()["ncm"]
 
@@ -115,3 +118,15 @@ def test_update_script_builds_documents(updater: ModuleType) -> None:
     assert docs["cfop"]["title_codes"] == ["1100"]
     assert docs["ncm"]["metadata"]["official_update"] == "20/11/2026"
     assert docs["cst"]["tables"]["csosn"][0] == "101"
+
+
+def test_update_script_parses_municipios(updater: ModuleType) -> None:
+    with pytest.raises(ValueError, match="incompleta"):
+        updater.parse_municipios(b'[{"municipio-id": 3550308, "UF-sigla": "SP"}]')
+    bundled = json.loads((TABLES / "municipios.json").read_text(encoding="utf-8"))
+    rows = [{"municipio-id": int(code), "UF-sigla": uf} for code, uf in bundled["codes"].items()]
+    codes = updater.parse_municipios(json.dumps(rows).encode("utf-8"))
+    assert codes == bundled["codes"]
+    document = updater.municipios_document(codes, "2026-12-03")
+    assert document["metadata"]["count"] == len(codes)
+    assert document["codes"]["3550308"] == "SP"

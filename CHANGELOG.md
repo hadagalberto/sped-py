@@ -52,6 +52,14 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
 
 ### Added
 
+- Regras PVA de documentos e cadastros (Guia Prático 3.1.7):
+  `SPED-TOT-ICMS-C100-001` (C100 x soma dos C190), `SPED-CHV-001` a
+  `SPED-CHV-005` (DV, CNPJ, ano/mês, UF, série e número da chave da NF-e),
+  `SPED-DT-001`/`SPED-DT-002` (datas do C100 x período e DT_E_S x DT_DOC),
+  `SPED-DUP-C100-001` (chave do registro), `SPED-TAB-IE-001` (dígito da IE de
+  SP, MG, RJ, RS, PR, SC e BA; aviso `SPED-TAB-IE-002` para as demais UFs) e
+  `SPED-TAB-MUN-001` (tabela de municípios do IBGE, nova em
+  `src/sped/tables/municipios.json`).
 - `docs/SPEC-CHECKLIST.md` com verificação de cada requisito da SPEC.
 - Extra `[tools]` com `pdfplumber` para os scripts geradores de leiautes.
 - `tests/test_hardening.py` com 15 regressões de entradas maliciosas/edge cases.

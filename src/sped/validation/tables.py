@@ -9,8 +9,10 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Mapping
 from functools import lru_cache
 from importlib import resources
+from types import MappingProxyType
 from typing import Any, Final
 
 _TABLES_PACKAGE: Final = "sped.tables"
@@ -63,6 +65,25 @@ def cst_origem() -> frozenset[str]:
 def cst_tributacao() -> frozenset[str]:
     """Official last two digits of CST-ICMS (Tabela B do Guia Prático)."""
     return _cst_table("tributacao")
+
+
+@lru_cache(maxsize=1)
+def municipios() -> Mapping[str, str]:
+    """IBGE municipality code (7 digits, the ``COD_MUN`` of the layouts) -> UF."""
+    codes = _load("municipios")["codes"]
+    return MappingProxyType({str(code): str(uf) for code, uf in codes.items()})
+
+
+@lru_cache(maxsize=1)
+def uf_by_ibge_prefix() -> Mapping[str, str]:
+    """IBGE state code (first two digits of a municipality code) -> UF."""
+    return MappingProxyType({code[:2]: uf for code, uf in municipios().items()})
+
+
+@lru_cache(maxsize=1)
+def ibge_code_of_uf() -> Mapping[str, str]:
+    """UF -> IBGE state code (``cUF`` of the NF-e access key)."""
+    return MappingProxyType({uf: prefix for prefix, uf in uf_by_ibge_prefix().items()})
 
 
 def csosn_codes() -> frozenset[str]:
@@ -143,4 +164,4 @@ def valid_cpf(value: str) -> bool:
 
 def table_sources() -> dict[str, str]:
     """Return the official source URL of each bundled table."""
-    return {name: metadata(name)["source_url"] for name in ("cfop", "ncm", "cst")}
+    return {name: metadata(name)["source_url"] for name in ("cfop", "ncm", "cst", "municipios")}
