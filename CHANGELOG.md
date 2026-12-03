@@ -90,6 +90,18 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   `SPED-TAB-MUN-001` (tabela de municípios do IBGE, nova em
   `src/sped/tables/municipios.json`).
 - `docs/SPEC-CHECKLIST.md` com verificação de cada requisito da SPEC.
+- `sped.build.Register("C100", layout="019", IND_OPER="0", ...)`: monta um
+  registro pelos nomes de campo, com formatação de `Decimal`/datas e checagem
+  do leiaute; o resultado é aceito por `write` (P3-10).
+- `sped validate --format sarif`: relatório SARIF 2.1.0 para code scanning
+  (`sped.validation.sarif.to_sarif`) (P3-10).
+- README: seção "Comparação" (sped-py, python-sped e PVA) e aviso de que o
+  python-sped instala o mesmo pacote `sped`.
+- `docs/LAYOUTS.md`: obrigação, COD_VER, fonte, campos preenchidos de outra
+  versão e domínios de cada leiaute, conferido por teste (P3-12).
+- CI testa Python 3.14 (e 3.15 sem bloquear); classificadores acompanham a
+  matriz; `license = "MIT"` (SPDX) com `license-files`; actions/checkout v5
+  e setup-python v6 (P3-11).
 - Arquivos escritos à mão em `tests/fixtures/real/` para EFD ICMS/IPI 019,
   020 e 021, EFD-Contribuições 006, ECD 009 e ECF 012 (este só estrutural),
   com contagens feitas à mão; `tests/test_real_fixtures.py` exige zero

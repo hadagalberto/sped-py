@@ -64,6 +64,35 @@ with read("efd.txt", validate_fields=False) as f:
     total = sum(1 for record in f if record.code == "C100")
 ```
 
+### Building registers by field name
+
+`sped.build.Register` fills a register by the official field names, formats
+`Decimal` values with the published number of decimals and dates as
+`DDMMAAAA`, and checks the size, type and domain of every value (a
+`ValueError` lists every problem). The result is a `(code, values)` pair that
+`write` accepts:
+
+```python
+from decimal import Decimal
+from sped.build import Register
+
+c190 = Register(
+    "C190",
+    layout="019",
+    CST_ICMS="000",
+    CFOP="5102",
+    ALIQ_ICMS=18,
+    VL_OPR=Decimal("1000"),
+    VL_BC_ICMS=Decimal("1000"),
+    VL_ICMS=Decimal("180"),
+    VL_BC_ICMS_ST=0,
+    VL_ICMS_ST=0,
+    VL_RED_BC=0,
+    VL_IPI=0,
+)
+print(c190.line())  # |C190|000|5102|18,00|1000,00|1000,00|180,00|0,00|0,00|0,00|0,00||
+```
+
 ## PVA-like validation
 
 ```python
@@ -79,6 +108,10 @@ ICMS/IPI profile (A/B/C), totalizations for all four obligations, official
 CFOP/CST/NCM tables and 0150/0200/0190 cross-references. Bundled tables are
 refreshed with `python scripts/update_tables.py`; provenance is recorded in
 each JSON file.
+
+```bash
+sped validate efd.txt --format sarif > sped.sarif   # SARIF 2.1.0 for code scanning
+```
 
 ## Analysis
 
@@ -145,6 +178,7 @@ numbers such as `-1,00` included.
 ```bash
 sped info efd.txt
 sped validate efd.txt --json
+sped validate efd.txt --format sarif
 sped export efd.txt --to csv out/
 sped export efd.txt --to parquet out/
 sped export efd.txt --to excel out/sped.xlsx
@@ -192,6 +226,13 @@ layouts pinned to the official tables; ECD and ECF cross-version differences are
 listed in `tests/layout_changes.yaml` but are not yet checked against the
 manuals field by field.
 
+EFD ICMS/IPI value domains ("Valores válidos") are read only from the
+"Campo NN (NAME) - Valores válidos: [...]" notes that name the field; many
+fields have no extracted domain (none in EFD ICMS/IPI 020 and 021,
+EFD-Contribuições and ECD), so validation does not flag an out-of-list code in
+them. [docs/LAYOUTS.md](docs/LAYOUTS.md) lists every
+obligation and version with its source document and gap-filled field count.
+
 Versioned JSON layouts live in `src/sped/layouts/<obrigacao>/` and record the
 official source URL, publication date and validity period. The official
 sources are the Portal SPED manuals: EFD ICMS/IPI
@@ -204,6 +245,26 @@ v1.32/v1.35 ([items 4175](http://sped.rfb.gov.br/item/show/4175) and
 with `python scripts/generate_layouts.py` and
 `python scripts/generate_layouts_accounting.py` (network required, or
 `--offline` to use `tmp/pdf`).
+
+## Comparison
+
+| | sped-py | [python-sped](https://github.com/Trust-Code/python-sped) | Receita's PVA |
+|---|---|---|---|
+| Read files | yes, streaming | yes (`readfile`, whole file in memory) | yes |
+| Validate | part of the PVA rules (catalogue in `RULES`) | field format | complete, the reference |
+| Write / recompute totals | yes | yes (generation) | no |
+| Sign and transmit | no | no | yes |
+| External tables | CFOP, NCM, CST, IBGE municipalities, IE for 7 states | no | all, maintained by the Receita |
+| Obligations | EFD ICMS/IPI, EFD-Contribuições, ECD, ECF (layouts from 2019 on) | EFD ICMS/IPI, EFD-Contribuições, ECD, ECF (2016–2017 layouts), FCI | all |
+| Python | ≥ 3.10 | 3.6 (last release 1.1.4, 2021) | Java desktop application |
+
+sped-py does not replace the PVA: a file with no issues here still has to pass
+the PVA before transmission. Missing rules include table 5.1.1 (adjustment
+codes per state) and most cross-block checks.
+
+**Import name:** python-sped also installs a top-level package named `sped`.
+With both installed in one environment, one overwrites the other; keep them in
+separate environments.
 
 ## Development
 

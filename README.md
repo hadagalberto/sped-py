@@ -72,6 +72,34 @@ Campos `N` que são identificadores ou códigos (CNPJ, CPF, CEP, CST, CFOP,
 esquerda: `"00360305000104"`, `"000"`, `"01310100"`. O CNPJ alfanumérico
 (IN RFB 2.229/2024) é aceito na validação de dígitos verificadores.
 
+### Montar registros por nome
+
+`sped.build.Register` preenche um registro pelos nomes de campo do leiaute
+oficial, formata `Decimal` com as casas publicadas e datas como `DDMMAAAA`, e
+verifica tamanho, tipo e domínio de cada valor (`ValueError` lista todos os
+problemas). O resultado é um par `(código, valores)` aceito por `write`:
+
+```python
+from decimal import Decimal
+from sped.build import Register
+
+c190 = Register(
+    "C190",
+    layout="019",
+    CST_ICMS="000",
+    CFOP="5102",
+    ALIQ_ICMS=18,
+    VL_OPR=Decimal("1000"),
+    VL_BC_ICMS=Decimal("1000"),
+    VL_ICMS=Decimal("180"),
+    VL_BC_ICMS_ST=0,
+    VL_ICMS_ST=0,
+    VL_RED_BC=0,
+    VL_IPI=0,
+)
+print(c190.line())  # |C190|000|5102|18,00|1000,00|1000,00|180,00|0,00|0,00|0,00|0,00||
+```
+
 A obrigação e a versão são detectadas automaticamente (para a ECD a versão vem
 de `I010.COD_VER_LC` ou, na ausência desse registro, do ano de `0000.DT_INI`):
 
@@ -118,6 +146,7 @@ A saída JSON do CLI inclui a severidade:
 
 ```bash
 sped validate efd.txt --json    # exit 1 quando há erros
+sped validate efd.txt --format sarif > sped.sarif   # SARIF 2.1.0 para code scanning
 ```
 
 ### Tabelas oficiais
@@ -211,6 +240,7 @@ valores que começam com `=`, `+`, `-`, `@`, tab ou CR recebem um `'` na frente
 ```bash
 sped info efd.txt
 sped validate efd.txt --json          # exit 1 quando há erros
+sped validate efd.txt --format sarif  # relatório SARIF 2.1.0
 sped export efd.txt --to csv saida/
 sped export efd.txt --to parquet saida/
 sped export efd.txt --to excel saida/sped.xlsx
@@ -274,6 +304,34 @@ diferenças entre versões da ECD e da ECF ainda não foram conferidas campo a
 campo nos manuais e estão marcadas como "NÃO CONFERIDO" nesse arquivo.
 Pesquisas posteriores que alteram campos sem criar novo COD_VER são refletidas
 no último guia/manual publicado daquela versão.
+
+Domínios de valores ("Valores válidos") da EFD ICMS/IPI só são lidos das notas
+"Campo NN (NOME) - Valores válidos: [...]" que citam o nome do campo; muitos
+campos não têm domínio extraído (nenhum na EFD ICMS/IPI 020 e 021, na
+EFD-Contribuições e na ECD), então a validação não acusa um código fora da
+lista nesses campos. A tabela por obrigação e versão, com documento de
+origem e campos preenchidos de outra versão, está em
+[docs/LAYOUTS.md](docs/LAYOUTS.md).
+
+## Comparação
+
+| | sped-py | [python-sped](https://github.com/Trust-Code/python-sped) | PVA da Receita |
+|---|---|---|---|
+| Ler arquivos | sim, em streaming | sim (`readfile`, arquivo inteiro em memória) | sim |
+| Validar | parte das regras do PVA (catálogo em `RULES`) | formato dos campos | completo, é a referência |
+| Escrever / recalcular totais | sim | sim (geração) | não |
+| Assinar e transmitir | não | não | sim |
+| Tabelas externas | CFOP, NCM, CST, municípios IBGE, IE de 7 UFs | não | todas, atualizadas pela Receita |
+| Obrigações | EFD ICMS/IPI, EFD-Contribuições, ECD, ECF (leiautes de 2019 em diante) | EFD ICMS/IPI, EFD-Contribuições, ECD, ECF (leiautes de 2016–2017), FCI | todas |
+| Python | ≥ 3.10 | 3.6 (última versão 1.1.4, 2021) | Java, aplicativo desktop |
+
+O sped-py não substitui o PVA: um arquivo sem ocorrências aqui ainda precisa
+passar pelo PVA antes da transmissão. As regras que faltam incluem a tabela
+5.1.1 de ajustes por UF e boa parte das validações cruzadas entre blocos.
+
+**Nome do pacote:** o python-sped também instala um pacote de nível superior
+chamado `sped`. Com os dois instalados no mesmo ambiente, um sobrescreve o
+outro; use ambientes separados.
 
 ## Desenvolvimento
 
