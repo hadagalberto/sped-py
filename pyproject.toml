@@ -30,11 +30,11 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-pandas = ["pandas>=2.0", "pyarrow>=14"]
+pandas = ["pandas>=2.0", "pyarrow>=17"]
 polars = ["polars>=1.0"]
 excel = ["openpyxl>=3.1"]
-test = ["pandas>=2.0", "pyarrow>=14", "polars>=1.0", "openpyxl>=3.1", "pyyaml>=6.0", "types-PyYAML"]
-tools = ["pdfplumber>=0.10"]
+test = ["pandas>=2.0", "pyarrow>=17", "polars>=1.0", "openpyxl>=3.1", "pyyaml>=6.0", "types-PyYAML"]
+tools = ["pdfplumber>=0.11.9"]
 
 [project.scripts]
 sped = "sped.cli:main"
