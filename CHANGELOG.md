@@ -78,6 +78,11 @@ Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12
   estiver ausente.
 - CI: job lento usa `--no-cov` (o gate de 95% tornava o job impossível) e novo
   job de build com wheel + sdist.
+- **Segurança:** pisos dos extras elevados para fora de versões com avisos
+  conhecidos: `pyarrow>=17` (antes `>=14`, que aceitava o 14.0.0 com
+  desserialização insegura em IPC/Parquet, CVE-2023-47248 e CVE-2024-52338) e
+  `pdfplumber>=0.11.9` (antes `>=0.10`, cujas versões fixam um `pdfminer.six`
+  com execução de código via pickle, CVE-2025-64512 e CVE-2025-70559).
 
 ### Added
 
