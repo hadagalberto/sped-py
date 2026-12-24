@@ -211,7 +211,7 @@ com totais estruturais e apuração recalculados — o resultado passa em
 `DT_FIN` em meses diferentes é apontado por `SPED-PERIODO-001`, e um `COD_VER`
 fora de vigência em `DT_FIN`, por `SPED-VERSAO-001` (EFD ICMS/IPI). Um registro
 desconhecido ou com campos a mais interrompe a mescla, a divisão e o recálculo
-com `SpedParseError`, para que nenhum dado se perca.
+com `SpedParseError`, em vez de sumir do resultado.
 
 ## Exportação
 

@@ -147,8 +147,8 @@ Apuração formulas are not reimplemented: analysis calls the same pure function
 used by the validator (`sped.validation.totals`), which cite the official
 manuals. `merge_files`/`split_file` recompute structural totals and apuração, so
 their output passes `sped validate`. An unknown register or a line with extra
-fields stops merge, split and recompute with `SpedParseError`, so no data is lost
-silently. For the EFD ICMS/IPI, `SPED-VERSAO-001` reports a `COD_VER` that is not
+fields stops merge, split and recompute with `SpedParseError` instead of being
+dropped. For the EFD ICMS/IPI, `SPED-VERSAO-001` reports a `COD_VER` that is not
 in force on `DT_FIN`.
 
 ## Exports
