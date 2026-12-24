@@ -32,12 +32,12 @@ from sped.analysis._records import (
     lossless_records,
     raw_without_register,
     set_field,
+    tree_level,
 )
 from sped.analysis.apuracao import recompute_apuracao
 from sped.analysis.periods import MONTHLY_OBLIGATIONS, PeriodError, parse_date
-from sped.core.hierarchy import level_of
 from sped.core.reader import SpedParseError, SpedReader
-from sped.core.types import Layout, Record
+from sped.core.types import Layout
 from sped.core.writer import OutputRecord, write
 from sped.layouts import detect_layout
 
@@ -91,19 +91,6 @@ _DISTINCT: Final[dict[str, frozenset[str]]] = {
     "ecf": frozenset({"0035", "0930"}),
 }
 
-#: O leiaute publicado da ECD não traz o nível do bloco C; estes são os do
-#: bloco I, que tem a mesma estrutura (plano de contas, saldos, resultado).
-_ECD_BLOCK_C_LEVELS: Final[dict[str, int]] = {
-    "C040": 2,
-    "C050": 3,
-    "C051": 4,
-    "C052": 4,
-    "C150": 3,
-    "C155": 4,
-    "C600": 3,
-    "C650": 4,
-}
-
 #: Pai obrigatório dos detalhes que não podem trocar de documento.
 _PARENTS: Final[dict[str, str]] = {
     "C170": "C100",
@@ -131,12 +118,6 @@ class _Node:
         return (self.code, self.values, *(child.signature() for child in self.children))
 
 
-def _level(record: Record, layout: Layout) -> int:
-    if layout.obrigacao == "ecd" and record.code in _ECD_BLOCK_C_LEVELS:
-        return _ECD_BLOCK_C_LEVELS[record.code]
-    return level_of(record, layout)
-
-
 def _load(source: Path, layout: Layout, root: _Node, closing: list[OutputRecord]) -> None:
     """Acrescenta os blocos de ``source`` a ``root``; 9001 vai para ``closing``."""
     stack: list[tuple[int, _Node]] = [(0, root)]
@@ -148,7 +129,7 @@ def _load(source: Path, layout: Layout, root: _Node, closing: list[OutputRecord]
         if code == "9001":
             closing.append((code, node.values))
             continue
-        level = max(1, _level(record, layout))
+        level = max(1, tree_level(record, layout))
         while stack[-1][0] >= level:
             stack.pop()
         parent = _PARENTS.get(code)

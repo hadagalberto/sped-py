@@ -60,6 +60,12 @@ Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
   destino. Antes esses dados sumiam do arquivo gerado sem aviso.
 - Escritor: o bloco aberto é encerrado antes do 9001 quando a origem não traz o
   `x990`.
+- `split_file`: um registro sem data segue a do pai. Na ECD todos os lançamentos
+  (I200/I250) e resultados (I350/I355) iam para o mês do último I150, e J100
+  saía em todas as partes, mesmo sem o seu J005.
+- `split_file`: bloco que fica sem dados em uma parte é aberto na ordem do
+  leiaute e com indicador `1`; saía depois do 9001 e com indicador `0`. Linha
+  que não cabe no leiaute interrompe a divisão, como na mescla.
 
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 

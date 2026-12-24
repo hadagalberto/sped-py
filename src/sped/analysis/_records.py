@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Final
 
 from sped.analysis.periods import parse_date
+from sped.core.hierarchy import level_of
 from sped.core.reader import SpedParseError, SpedReader
 from sped.core.types import Layout, Record
 from sped.core.writer import OutputRecord
@@ -15,16 +16,40 @@ from sped.core.writer import OutputRecord
 #: Campos de data publicados nos leiautes, em ordem de preferência.
 DATE_FIELDS: Final[tuple[str, ...]] = (
     "DT_E_S",
+    "DT_A_P",
     "DT_DOC",
+    "DT_LCTO",
+    "DT_BCTE",
+    "DT_RES",
     "DT_INI",
     "DT_APUR",
     "DT_REF",
     "DT_FIN",
 )
 
+#: O leiaute publicado da ECD não traz o nível do bloco C; estes são os do
+#: bloco I, que tem a mesma estrutura (plano de contas, saldos, resultado).
+_ECD_BLOCK_C_LEVELS: Final[dict[str, int]] = {
+    "C040": 2,
+    "C050": 3,
+    "C051": 4,
+    "C052": 4,
+    "C150": 3,
+    "C155": 4,
+    "C600": 3,
+    "C650": 4,
+}
+
 #: Registros de controle que o escritor recalcula e não devem ser copiados.
 #: 9001 é preservado: em alguns leiautes (ex.: ECD) ele traz campos obrigatórios.
 CONTROL_CODES: Final[frozenset[str]] = frozenset({"0000", "9900", "9990", "9999"})
+
+
+def tree_level(record: Record, layout: Layout) -> int:
+    """Nível hierárquico de ``record``, também no bloco C da ECD."""
+    if layout.obrigacao == "ecd" and record.code in _ECD_BLOCK_C_LEVELS:
+        return _ECD_BLOCK_C_LEVELS[record.code]
+    return level_of(record, layout)
 
 
 def is_closing(code: str) -> bool:
