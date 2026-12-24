@@ -23,6 +23,18 @@ Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
   vários erros `campo obrigatório vazio` em `validate` e interrompia `read`.
   Também deixam de ser exigidos `DT_E_S` e `VL_MERC` nas saídas (C100),
   `DT_A_P` e `IND_FRT` nas saídas (D100) e `COD_PART` na NFC-e.
+- E110 (validação, `compute_apuracao` e `recompute_apuracao`), conforme o Guia
+  Prático v3.2.4, pp. 227-228:
+  - C590, C850, D590 etc. usam a operação e a situação do próprio documento;
+    antes valia o último C100/D100, e uma conta de energia (C500) depois de uma
+    saída virava débito;
+  - crédito de documento extemporâneo (`COD_SIT` 01, 07, 10) entra no total;
+    só o débito é excluído;
+  - CFOP 1605 soma nos débitos e CFOP 5605 nos créditos (eram ignorados);
+  - dedução maior que o saldo devedor zera `VL_ICMS_RECOLHER` e o excedente vai
+    para `VL_SLD_CREDOR_TRANSPORTAR` (o recálculo gravava valor negativo);
+  - com mais de um E100 no arquivo, cada E110 soma só os documentos do seu
+    período.
 
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 

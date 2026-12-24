@@ -63,7 +63,11 @@ def test_top_level_get_dataframe_export(efd_file: Path) -> None:
 
 
 def test_icms_totals_use_the_parent_of_their_own_block(tmp_path: Path) -> None:
-    """D190 inherits D100 (cancelado), never a stale C100 from block C."""
+    """D190 inherits D100 (extemporâneo), never a stale C100 from block C.
+
+    The D100 is an exit: late documents stay out of the debits, while a late
+    entry would be a credit (Guia Prático v3.2.4, E110 fields 02 and 06, p. 227).
+    """
     layout = load_layout("020")
     opts = SyntheticOptions()
     lines = write_synthetic(tmp_path / "base.txt").read_text("latin-1").splitlines()
@@ -81,7 +85,9 @@ def test_icms_totals_use_the_parent_of_their_own_block(tmp_path: Path) -> None:
     set_field("C100", "COD_SIT", "00")
     set_field("C100", "IND_OPER", "0")
     overrides = _overrides(layout, opts)
-    d100 = format_line("D100", _values(layout, "D100", {**overrides, "COD_SIT": "01"}))
+    d100 = format_line(
+        "D100", _values(layout, "D100", {**overrides, "COD_SIT": "01", "IND_OPER": "1"})
+    )
     d190 = format_line("D190", _values(layout, "D190", {**overrides, "VL_ICMS": "5000"}))
     index = next(i for i, line in enumerate(lines) if line.startswith("|D990|"))
     lines[index:index] = [d100, d190]

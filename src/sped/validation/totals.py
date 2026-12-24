@@ -8,8 +8,9 @@ memória constante mesmo em arquivos de vários GB.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from datetime import date
 from decimal import Decimal
 from typing import Final
 
@@ -78,11 +79,6 @@ E110_CREDIT_FIELDS: Final[tuple[str, ...]] = (
 )
 
 
-_ICMS_SOURCE_CODES: Final[frozenset[str]] = frozenset(
-    dict.fromkeys((*DEBIT_REGISTERS, *CREDIT_REGISTERS))
-)
-
-
 @dataclass(frozen=True, slots=True)
 class IcmsTotals:
     """Débitos e créditos de ICMS apurados dos registros de documento."""
@@ -91,45 +87,148 @@ class IcmsTotals:
     creditos: Decimal
 
 
-def _icms_contribution(record: Record, parent: Record | None) -> tuple[Decimal, Decimal]:
-    """Débito/crédito de um registro, já aplicadas as exclusões oficiais."""
-    if parent is not None and parent.raw_get("COD_SIT") in EXCLUDED_COD_SIT:
-        return ZERO, ZERO
-    operation = parent.raw_get("IND_OPER") if parent is not None else ""
-    cfop = record.raw_get("CFOP")
-    is_debit = record.code not in CREDIT_REGISTERS or operation == "1"
-    if is_debit:
-        return (ZERO if cfop == "5605" else number(record, "VL_ICMS")), ZERO
-    return ZERO, (ZERO if cfop == "1605" else number(record, "VL_ICMS"))
+#: Documento de cada registro de detalhe (COD_SIT, IND_OPER) e campos de data
+#: que o situam no período do E100, em ordem de preferência (E110 campo 02).
+_ICMS_DOCUMENTS: Final[dict[str, tuple[str, tuple[str, ...]]]] = {
+    "C190": ("C100", ("DT_E_S", "DT_DOC")),
+    "C320": ("C300", ("DT_DOC",)),
+    "C390": ("C350", ("DT_DOC",)),
+    "C490": ("C405", ("DT_DOC",)),
+    "C590": ("C500", ("DT_E_S", "DT_DOC")),
+    "C690": ("C600", ("DT_DOC",)),
+    "C790": ("C700", ("DT_DOC_FIN",)),
+    "C850": ("C800", ("DT_DOC",)),
+    "C890": ("C860", ("DT_DOC",)),
+    "D190": ("D100", ("DT_A_P", "DT_DOC")),
+    "D300": ("D300", ("DT_DOC",)),
+    "D390": ("D355", ("DT_DOC",)),
+    "D410": ("D400", ("DT_DOC",)),
+    "D590": ("D500", ("DT_A_P", "DT_DOC")),
+    "D690": ("D600", ("DT_DOC",)),
+    "D696": ("D695", ("DT_DOC_FIN",)),
+    "D730": ("D700", ("DT_E_S", "DT_DOC")),
+    "D760": ("D750", ("DT_DOC",)),
+}
+_ICMS_DOCUMENT_CODES: Final[frozenset[str]] = frozenset(
+    code for code, _ in _ICMS_DOCUMENTS.values()
+)
+
+
+def _as_date(raw: str) -> date | None:
+    try:
+        return date(int(raw[4:8]), int(raw[2:4]), int(raw[0:2]))
+    except ValueError:
+        return None
+
+
+class IcmsLedger:
+    """Débitos e créditos de ICMS por data, em memória limitada.
+
+    Fonte: Guia Prático EFD ICMS/IPI v3.2.4, E110 campos 02 e 06 (p. 227):
+
+    * documentos extemporâneos (``COD_SIT`` 01, 07 e 10) não entram nos
+      débitos; seus créditos entram no primeiro período de apuração;
+    * CFOP 1605 (entrada) soma nos débitos e CFOP 5605 (saída) nos créditos.
+    """
+
+    def __init__(self) -> None:
+        self._documents: dict[str, Record] = {}
+        self._days: dict[date | None, tuple[Decimal, Decimal]] = {}
+        self._late_credit = ZERO
+
+    def feed(self, record: Record) -> None:
+        """Contabiliza um registro (documentos devem preceder seus detalhes)."""
+        code = record.code
+        if code in _ICMS_DOCUMENT_CODES:
+            self._documents[code] = record
+        source = _ICMS_DOCUMENTS.get(code)
+        if source is None:
+            return
+        document = self._documents.get(source[0])
+        has_credit = code in CREDIT_REGISTERS
+        operation = document.raw_get("IND_OPER") if document is not None and has_credit else ""
+        is_debit = not has_credit or operation == "1"
+        cfop = record.raw_get("CFOP")
+        if (is_debit and cfop == "5605") or (not is_debit and cfop == "1605"):
+            is_debit = not is_debit
+            if not is_debit and not has_credit:
+                return
+        value = number(record, "VL_ICMS")
+        if document is not None and document.raw_get("COD_SIT") in EXCLUDED_COD_SIT:
+            if not is_debit:
+                self._late_credit += value
+            return
+        day = None
+        if document is not None:
+            raw = next((raw for name in source[1] if (raw := document.raw_get(name))), "")
+            day = _as_date(raw)
+        debitos, creditos = self._days.get(day, (ZERO, ZERO))
+        self._days[day] = (debitos + value, creditos) if is_debit else (debitos, creditos + value)
+
+    def totals(self) -> IcmsTotals:
+        """Totais do arquivo inteiro."""
+        return IcmsTotals(
+            sum((value[0] for value in self._days.values()), ZERO),
+            sum((value[1] for value in self._days.values()), self._late_credit),
+        )
+
+    def by_period(self, periods: Sequence[Record | None]) -> list[IcmsTotals]:
+        """Totais de cada E110, dado o E100 a que ele pertence.
+
+        Com um único período, todo o arquivo pertence a ele. Documentos sem
+        data ficam no primeiro período.
+        """
+        if len(periods) <= 1:
+            return [self.totals() for _ in periods]
+        bounds = [
+            (_as_date(period.raw_get("DT_INI")), _as_date(period.raw_get("DT_FIN")))
+            if period is not None
+            else (None, None)
+            for period in periods
+        ]
+        first = min(range(len(bounds)), key=lambda index: bounds[index][0] or date.max)
+        result = []
+        for index, (start, end) in enumerate(bounds):
+            debitos, creditos = ZERO, self._late_credit if index == first else ZERO
+            for day, (debito, credito) in self._days.items():
+                inside = (
+                    index == first
+                    if day is None
+                    else start is not None and end is not None and start <= day <= end
+                )
+                if inside:
+                    debitos += debito
+                    creditos += credito
+            result.append(IcmsTotals(debitos, creditos))
+        return result
 
 
 def compute_icms_totals(records: Iterable[Record]) -> IcmsTotals:
-    """Soma VL_ICMS dos registros de débito/crédito, em uma única passada.
+    """Soma VL_ICMS dos registros de débito/crédito do arquivo inteiro.
 
-    Réplica exata da apuração usada pelo validador: registros com ``COD_SIT``
-    em ``EXCLUDED_COD_SIT`` são ignorados; CFOP 5605 (débito) e 1605 (crédito)
-    são estornos e não entram na apuração. Fonte: Guia Prático EFD ICMS/IPI
-    v3.2.4, campos E110 02 e 06 (URL completa em ``validation.rules.GUIDA_ICMS``).
+    Aplica as regras de :class:`IcmsLedger`, as mesmas do validador.
     """
-    debitos = ZERO
-    creditos = ZERO
-    # One parent per block: a D190 must inherit D100's COD_SIT/IND_OPER, never
-    # a stale C100 from the previous block. Using ``last_c100 or last_d100``
-    # short-circuits to C forever once any C100 has been seen.
-    parents: dict[str, Record | None] = {"C": None, "D": None}
+    ledger = IcmsLedger()
     for record in records:
-        if record.code == "C100":
-            parents["C"] = record
-            continue
-        if record.code == "D100":
-            parents["D"] = record
-            continue
-        if record.code not in _ICMS_SOURCE_CODES:
-            continue
-        debito, credito = _icms_contribution(record, parents.get(record.code[0]))
-        debitos += debito
-        creditos += credito
-    return IcmsTotals(debitos, creditos)
+        ledger.feed(record)
+    return ledger.totals()
+
+
+def compute_e110_totals(records: Iterable[Record]) -> dict[int, IcmsTotals]:
+    """Débitos e créditos do período de cada E110, pela linha do E110."""
+    ledger = IcmsLedger()
+    lines: list[int] = []
+    periods: list[Record | None] = []
+    current: Record | None = None
+    for record in records:
+        if record.code == "E100":
+            current = record
+        elif record.code == "E110":
+            lines.append(record.line_no)
+            periods.append(current)
+        else:
+            ledger.feed(record)
+    return dict(zip(lines, ledger.by_period(periods), strict=True))
 
 
 def compute_e110_fields(record: Record, totals: IcmsTotals) -> dict[str, Decimal]:
@@ -137,13 +236,15 @@ def compute_e110_fields(record: Record, totals: IcmsTotals) -> dict[str, Decimal
     debitos = sum((number(record, name) for name in E110_DEBIT_FIELDS), ZERO)
     creditos = sum((number(record, name) for name in E110_CREDIT_FIELDS), ZERO)
     saldo = debitos - creditos - number(record, "VL_SLD_CREDOR_ANT")
-    apurado = max(ZERO, saldo)
+    # Campos 13 e 14 (p. 228): dedução maior que o saldo devedor zera o ICMS a
+    # recolher, e o excedente soma-se ao saldo credor a transportar.
+    liquido = saldo - number(record, "VL_TOT_DED")
     return {
         "VL_TOT_DEBITOS": totals.debitos,
         "VL_TOT_CREDITOS": totals.creditos,
-        "VL_SLD_APURADO": apurado,
-        "VL_ICMS_RECOLHER": apurado - number(record, "VL_TOT_DED"),
-        "VL_SLD_CREDOR_TRANSPORTAR": max(ZERO, -saldo),
+        "VL_SLD_APURADO": max(ZERO, saldo),
+        "VL_ICMS_RECOLHER": max(ZERO, max(ZERO, saldo) - number(record, "VL_TOT_DED")),
+        "VL_SLD_CREDOR_TRANSPORTAR": max(ZERO, -liquido),
     }
 
 
@@ -273,9 +374,7 @@ class TotalsChecks:
 
     def __init__(self, obrigacao: str) -> None:
         self.obrigacao = obrigacao
-        self.parents: dict[str, Record | None] = {"C": None, "D": None}
-        self.debitos = ZERO
-        self.creditos = ZERO
+        self.ledger = IcmsLedger()
         self.current_c100: Record | None = None
         self.c170_sum = ZERO
         self.c190_groups: dict[tuple[str, str, str], dict[str, Decimal]] = {}
@@ -283,6 +382,8 @@ class TotalsChecks:
         #: E110 resume documentos que podem vir depois dele (ex.: arquivos
         #: mesclados), por isso a comparação usa os totais finais.
         self.e110_records: list[Record] = []
+        self.e100: Record | None = None
+        self.e110_periods: list[Record | None] = []
         self.m210_by_cod: dict[str, Decimal] = {}
         self.m610_by_cod: dict[str, Decimal] = {}
         #: M200/M600 resumem registros que podem vir depois deles no arquivo;
@@ -293,9 +394,6 @@ class TotalsChecks:
         self.period_creditos = ZERO
 
     def feed(self, record: Record, ctx: ValidationContext) -> None:
-        code = record.code
-        if code in {"C100", "D100"}:
-            self.parents[code[0]] = record
         if self.obrigacao == "efd_icmsipi":
             self._icms_ipi(record, ctx)
         elif self.obrigacao == "efd_contribuicoes":
@@ -354,10 +452,10 @@ class TotalsChecks:
             self._check_c190(record, ctx)
         elif code == "E110":
             self.e110_records.append(record)
-        if code in _ICMS_SOURCE_CODES:
-            debito, credito = _icms_contribution(record, self.parents.get(code[0]))
-            self.debitos += debito
-            self.creditos += credito
+            self.e110_periods.append(self.e100)
+        elif code == "E100":
+            self.e100 = record
+        self.ledger.feed(record)
 
     def _close_c100(self, ctx: ValidationContext) -> None:
         if self.current_c100 is None or not self.c170_sum:
@@ -372,8 +470,9 @@ class TotalsChecks:
         )
 
     def _finish_e110(self, ctx: ValidationContext) -> None:
-        for record in self.e110_records:
-            computed = compute_e110_fields(record, IcmsTotals(self.debitos, self.creditos))
+        totals = self.ledger.by_period(self.e110_periods)
+        for record, period_totals in zip(self.e110_records, totals, strict=True):
+            computed = compute_e110_fields(record, period_totals)
             for field_name in ("VL_TOT_DEBITOS", "VL_TOT_CREDITOS"):
                 _compare(
                     ctx,
