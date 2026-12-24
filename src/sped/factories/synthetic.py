@@ -13,7 +13,7 @@ obrigação, de modo que um único gerador produza fixtures válidas para cada
 from __future__ import annotations
 
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
 
@@ -355,12 +355,14 @@ class Mutation:
     field: str = ""
     value: str = ""
     anchor: str = ""
+    #: Para datas: ``value`` é só ``ddmm`` e o ano é o do DT_INI mais este número.
+    year: int | None = None
 
 
 #: Uma ou mais mutações por variante; cada regra do validador tem sua variante.
 BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "bad_field_size": (Mutation("set", "0000", "CNPJ", "X" * 30),),
-    "invalid_date": (Mutation("set", "0000", "DT_INI", "31132026"),),
+    "invalid_date": (Mutation("set", "0000", "DT_INI", "3113", year=0),),
     "unknown_register": (Mutation("insert", "0000", value="|XXXX|valor|"),),
     "missing_block_closing": (Mutation("drop", "C990"),),
     "wrong_file_total": (Mutation("set", "9999", "QTD_LIN", "999"),),
@@ -408,20 +410,20 @@ BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "bad_c100_icms": (Mutation("set", "C100", "VL_ICMS", "19000"),),
     "bad_key_dv": (Mutation("increment", "C100", "CHV_NFE"),),
     "key_cnpj_mismatch": (Mutation("set", "0150", "CNPJ", "11222333000181"),),
-    "key_after_dt_doc": (Mutation("set", "C100", "DT_DOC", "31122023"),),
+    "key_after_dt_doc": (Mutation("set", "C100", "DT_DOC", "3112", year=-1),),
     "key_uf_mismatch": (
         Mutation("set", "C100", "IND_EMIT", "0"),
         Mutation("splice_key", "C100", "CHV_NFE", "33", anchor="0"),
     ),
     "key_number_mismatch": (Mutation("splice_key", "C100", "CHV_NFE", "000000002", anchor="25"),),
-    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "01012027"),),
-    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "31122025"),),
+    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "0101", year=1),),
+    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "3112", year=-1),),
     "duplicate_c100": (Mutation("duplicate", "C100"),),
     "layout_out_of_force": (
-        Mutation("set", "0000", "DT_INI", "01012027"),
-        Mutation("set", "0000", "DT_FIN", "31012027"),
+        Mutation("set", "0000", "DT_INI", "0101", year=1),
+        Mutation("set", "0000", "DT_FIN", "3101", year=1),
     ),
-    "two_month_period": (Mutation("set", "0000", "DT_FIN", "28022026"),),
+    "two_month_period": (Mutation("set", "0000", "DT_FIN", "2802", year=0),),
 }
 
 #: Todas as variantes, inclusive as específicas por obrigação.
@@ -523,7 +525,11 @@ def write_broken(path: str | Path, kind: str, options: SyntheticOptions | None =
     opts = options or SyntheticOptions()
     destination = write_synthetic(path, opts)
     lines = destination.read_text(encoding=opts.encoding).splitlines()
-    for mutation in BROKEN_SPECS[kind]:
+    start, _ = _period(load_layout(opts.cod_ver, opts.obrigacao), opts)
+    for spec in BROKEN_SPECS[kind]:
+        mutation = spec
+        if spec.year is not None:
+            mutation = replace(spec, value=f"{spec.value}{int(start[4:]) + spec.year}")
         lines = _apply_mutation(lines, mutation, opts)
     destination.write_bytes((opts.line_ending.join(lines) + opts.line_ending).encode(opts.encoding))
     return destination
