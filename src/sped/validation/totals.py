@@ -467,7 +467,9 @@ class TotalsChecks:
     def _close_c100(self, ctx: ValidationContext) -> None:
         if self.current_c100 is None or not self.c170_sum:
             return
-        # Campo 16 (p. 68): só documentos regulares; nos demais VL_MERC é facultativo.
+        # Só documentos regulares (campo 16, p. 68); nos demais VL_MERC é
+        # facultativo. O mesmo campo dispensa todo modelo 55, mas o campo 07 do
+        # C170 cobra a soma sempre: a NF-e de terceiros continua conferida.
         if self.current_c100.raw_get("COD_SIT") not in {"00", "01"}:
             return
         _compare(
