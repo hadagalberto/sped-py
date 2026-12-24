@@ -27,7 +27,7 @@ from sped.analysis import (
     split_file,
     summarize_file,
 )
-from sped.core.encoding import detect_encoding, iter_lines, read_signature, split_line
+from sped.core.encoding import file_encoding, iter_lines, read_signature, split_line
 from sped.core.reader import read
 from sped.core.writer import write
 from sped.exports import MissingOptionalDependencyError, SpedExport
@@ -163,10 +163,7 @@ def _cmd_diff(args: argparse.Namespace) -> int:
 
 
 def _cmd_fix_totals(args: argparse.Namespace) -> int:
-    encoding = args.encoding
-    if encoding is None:
-        with open(args.arquivo, "rb") as handle:
-            encoding = detect_encoding(handle.read(8192))
+    encoding = args.encoding or file_encoding(args.arquivo)
     source_lines = [
         (split[0], split[1])
         for line in iter_lines(args.arquivo, encoding)

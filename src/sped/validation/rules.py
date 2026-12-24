@@ -55,7 +55,9 @@ SINTEGRA_IE: Final = (
 TABELAS: Final = (
     "Tabelas oficiais agrupadas em src/sped/tables (ver scripts/update_tables.py): "
     "CFOP — Ajuste SINIEF 07/01, "
-    "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2001/AJ_007_01; "
+    "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2001/AJ_007_01, "
+    "e Convênio SINIEF s/nº de 1970, Anexo II (Ajuste SINIEF 03/24), "
+    "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24; "
     "NCM — Receita Federal/Siscomex, "
     "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json; "
     "CST/CSOSN — Guia Prático EFD ICMS/IPI v3.2.4 e Ajuste SINIEF 03/10, "
@@ -147,6 +149,12 @@ _RULES: Final[tuple[Rule, ...]] = (
         "Perfil de apresentação",
         "IND_PERFIL {value} inválido no registro 0000; permitidos: A, B e C.",
         GUIDA_ICMS,
+    ),
+    _rule(
+        "SPED-VERSAO-001",
+        "Versão do leiaute x período",
+        "0000.COD_VER {value} vale de {first} a {last}, mas DT_FIN é {end}.",
+        f"{GUIDA_ICMS}, registro 0000 campo 02",
     ),
     _rule(
         "SPED-PERFIL-002",

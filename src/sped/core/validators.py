@@ -35,6 +35,54 @@ from sped.core.types import (
 IssueHandler = Callable[[int, str, str], None]
 
 
+_ISSUED: Final = ("IND_OPER", "IND_EMIT", "COD_MOD", "COD_SIT", "NUM_DOC")
+_DOCUMENT: Final = frozenset({"REG", *_ISSUED, "COD_PART", "DT_DOC"})
+_CANCELLED: Final = frozenset({"REG", *_ISSUED})
+_CANCELLED_DATED: Final = frozenset({"REG", *_ISSUED, "DT_DOC"})
+_RMD: Final = frozenset({"REG", "COD_PART", "COD_MOD", "COD_SIT", "NUM_DOC", "DT_DOC"})
+_RMD_CANCELLED: Final = frozenset({"REG", "COD_MOD", "COD_SIT", "NUM_DOC"})
+_CFE_CANCELLED: Final = frozenset({"REG", "COD_MOD", "COD_SIT", "NUM_CFE", "NR_SAT", "CHV_CFE"})
+
+#: EFD ICMS/IPI: the only fields still mandatory for each COD_SIT. The "O" of
+#: the field tables is for regular documents; the exceptions of each register
+#: reduce it for cancelled (02, 03), denied (04), unused numbers (05),
+#: complementary (06, 07), special-regime (08) and value-reduction (09, 10)
+#: documents. Source: Guia Prático EFD ICMS/IPI v3.2.4, C100 exceptions 1, 3,
+#: 4 and 12 (pp. 63-64), C500 exceptions 1, 3 and 4, C800, D100 exceptions 1
+#: to 3, D400 exceptions 1 to 3, D500 exceptions 1 to 3 and D700 exception 1.
+_REQUIRED_BY_COD_SIT: Final[dict[str, dict[str, frozenset[str]]]] = {
+    "C100": {
+        **dict.fromkeys(("02", "03", "04", "05"), _CANCELLED),
+        **dict.fromkeys(("06", "07", "08", "09", "10"), _DOCUMENT),
+    },
+    "C500": {
+        **dict.fromkeys(("02", "03"), _CANCELLED_DATED),
+        **dict.fromkeys(("06", "07", "08"), _DOCUMENT),
+    },
+    "C800": dict.fromkeys(("02", "03"), _CFE_CANCELLED),
+    "D100": {
+        **dict.fromkeys(("02", "03", "04", "05"), _CANCELLED),
+        **dict.fromkeys(("06", "07", "08"), _DOCUMENT),
+    },
+    "D400": {
+        **dict.fromkeys(("02", "03"), _RMD_CANCELLED),
+        **dict.fromkeys(("06", "07", "08"), _RMD),
+    },
+    "D500": {
+        **dict.fromkeys(("02", "03"), _CANCELLED_DATED),
+        **dict.fromkeys(("06", "07", "08"), _DOCUMENT),
+    },
+    "D700": {"08": _DOCUMENT | {"SER"}},
+}
+
+#: EFD ICMS/IPI: fields that are "O" for entries and "OC" for exits in the
+#: field tables of C100 (p. 65) and D100 of the same guide.
+_OPTIONAL_ON_EXIT: Final[dict[str, frozenset[str]]] = {
+    "C100": frozenset({"DT_E_S", "VL_MERC"}),
+    "D100": frozenset({"DT_A_P", "IND_FRT"}),
+}
+
+
 def validate_field(  # noqa: PLR0911
     definition: FieldDef,
     raw: str,
@@ -144,6 +192,7 @@ class RegisterPlan:
     """
 
     __slots__ = (
+        "_by_situation",
         "_dates",
         "_line",
         "_value_defs",
@@ -154,7 +203,7 @@ class RegisterPlan:
         "register",
     )
 
-    def __init__(self, register: RegisterDef) -> None:
+    def __init__(self, register: RegisterDef, obrigacao: str = "") -> None:
         self.register = register
         self.defs: tuple[FieldDef, ...] = register.fields
         self.has_reg = bool(self.defs) and self.defs[0].name == "REG"
@@ -173,6 +222,26 @@ class RegisterPlan:
             for position, field in enumerate(self._value_defs)
             if field.is_date and not field.valid_values
         )
+
+        #: True when the mandatory fields depend on COD_SIT/IND_OPER/COD_MOD.
+        self._by_situation = obrigacao == "efd_icmsipi" and register.code in _REQUIRED_BY_COD_SIT
+
+    def _may_be_empty(self, values: tuple[str, ...], name: str) -> bool:
+        """True when this document does not have to fill in the field ``name``."""
+
+        def value(field: str) -> str:
+            position = self.index.get(field)
+            position = None if position is None else position - self.has_reg
+            return values[position] if position is not None and position < len(values) else ""
+
+        code = self.register.code
+        required = _REQUIRED_BY_COD_SIT[code].get(value("COD_SIT"))
+        if required is not None and name not in required:
+            return True
+        if value("IND_OPER") == "1" and name in _OPTIONAL_ON_EXIT.get(code, ()):
+            return True
+        # C100 exception 9 (p. 64): COD_PART must not be informed for NFC-e.
+        return code == "C100" and name == "COD_PART" and value("COD_MOD") == "65"
 
     def position(self, name: str) -> int | None:
         """Position of a field by mnemonic (printed or normalised)."""
@@ -204,6 +273,8 @@ class RegisterPlan:
         if validate and not (complete and self._valid_line(values)):
             offset = 1 if self.has_reg else 0
             for position, (definition, value) in enumerate(zip(value_defs, values, strict=False)):
+                if not value and self._by_situation and self._may_be_empty(values, definition.name):
+                    continue
                 message = validate_field(definition, value, line_no=line_no, code=code)
                 if message is not None:
                     report(line_no, code, message)
@@ -247,5 +318,5 @@ def plan_of(layout: Layout, code: str) -> RegisterPlan | None:
         register = layout.registers.get(code)
         if register is None:
             return None
-        plan = plans[code] = RegisterPlan(register)
+        plan = plans[code] = RegisterPlan(register, layout.obrigacao)
     return plan

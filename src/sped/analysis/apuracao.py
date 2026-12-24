@@ -23,7 +23,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Final
 
-from sped.core.reader import SpedReader
+from sped.analysis._records import lossless_records
 from sped.core.types import Field, Layout, Record
 from sped.core.writer import OutputRecord, write
 from sped.layouts import detect_layout
@@ -32,12 +32,13 @@ from sped.validation.totals import (
     C190_COMPARE_FIELDS,
     COD_CONT_CUM,
     COD_CONT_NC,
+    c190_group_key,
     compute_c190_groups,
     compute_consolidation,
     compute_cont_summary,
     compute_detail_fields,
     compute_e110_fields,
-    compute_icms_totals,
+    compute_e110_totals,
     compute_saldo_final,
 )
 
@@ -58,32 +59,25 @@ _SALDO_REGISTERS: Final[dict[str, tuple[str, str, str, str]]] = {
 _Computed = dict[tuple[str, int], dict[str, Decimal | str]]
 
 
-def _group_key(record: Record, parent_line: int) -> tuple[int, str, str, str]:
-    return (
-        parent_line,
-        record.raw_get("CST_ICMS"),
-        record.raw_get("CFOP"),
-        record.raw_get("ALIQ_ICMS"),
-    )
-
-
 def _computed_fields(  # noqa: PLR0912
     records: tuple[Record, ...], layout: Layout
 ) -> _Computed:
     """Mapa ``(registro, linha) -> {campo: valor apurado}`` por obrigação."""
     result: _Computed = {}
     if layout.obrigacao == "efd_icmsipi":
-        totals = compute_icms_totals(records)
+        totals = compute_e110_totals(records)
         for record in records:
             if record.code == "E110":
-                result[(record.code, record.line_no)] = dict(compute_e110_fields(record, totals))
+                result[(record.code, record.line_no)] = dict(
+                    compute_e110_fields(record, totals[record.line_no])
+                )
         groups = compute_c190_groups(records)
         current_c100 = 0
         for record in records:
             if record.code == "C100":
                 current_c100 = record.line_no
             elif record.code == "C190":
-                group = groups.get(_group_key(record, current_c100))
+                group = groups.get(c190_group_key(record, current_c100))
                 if group is not None:
                     result[(record.code, record.line_no)] = {
                         name: group[name] for name in C190_COMPARE_FIELDS
@@ -260,15 +254,14 @@ def recompute_apuracao(
         destination = source.with_name(f"{source.stem}-apurado{source.suffix}")
     target = Path(destination)
 
-    with SpedReader(source, layout=chosen, strict=False) as reader:
-        records = tuple(reader.iter_records())
+    records = tuple(lossless_records(source, chosen))
     computed = _computed_fields(records, chosen)
-    totals = compute_icms_totals(records) if chosen.obrigacao == "efd_icmsipi" else None
+    totals = compute_e110_totals(records) if chosen.obrigacao == "efd_icmsipi" else {}
 
     output: list[OutputRecord] = []
     for record in records:
         updates = dict(computed.get((record.code, record.line_no), {}))
-        if record.code == "E110" and totals is not None:
+        if record.code == "E110" and record.line_no in totals:
             # Os campos derivados dependem dos totais informados; aplica primeiro
             # VL_TOT_DEBITOS/CREDITOS e só depois recalcula o saldo.
             staged = record
@@ -276,7 +269,7 @@ def recompute_apuracao(
                 if name in updates:
                     dec = chosen.register(record.code).field(name).dec
                     staged = _replace_field(staged, chosen, name, _format_raw(updates[name], dec))
-            updates.update(compute_e110_fields(staged, totals))
+            updates.update(compute_e110_fields(staged, totals[record.line_no]))
         elif record.code in {"M200", "M600"}:
             # A consolidação de M200/M600 depende dos totais de M210/M610.
             staged = record

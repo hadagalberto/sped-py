@@ -1,9 +1,12 @@
 """Divide um arquivo SPED em arquivos válidos por período.
 
 Cada parte recebe um ``0000`` com ``DT_INI``/``DT_FIN`` do recorte, os registros
-de cadastro que não possuem data (replicados em todas as partes), os documentos
-cuja data pertence ao recorte e os registros de apuração (blocos E e M), que são
-replicados e recalculados para que cada parte seja autoconsistente.
+de cadastro (bloco 0) e os demais que não possuem data, replicados em todas as
+partes, os documentos cuja data pertence ao recorte e os registros de apuração
+(blocos E e M), que são replicados e recalculados para que cada parte seja
+autoconsistente.
+Um registro sem data própria segue a do pai mais próximo que a tenha: a partida
+(I250) segue o lançamento (I200), e o I155, o seu I150.
 Os totais estruturais são recalculados pelo escritor.
 
 Fonte dos campos de data: tabelas oficiais de leiaute (``sped.layouts``);
@@ -21,9 +24,11 @@ from sped.analysis._records import (
     get_field,
     is_closing,
     is_opener,
+    lossless_records,
     raw_without_register,
     record_date,
     set_field,
+    tree_level,
 )
 from sped.analysis.apuracao import recompute_apuracao
 from sped.analysis.periods import (
@@ -53,16 +58,6 @@ def _header(layout: Layout, source: Path) -> OutputRecord:
     return record.code, tuple(raw_without_register(record))
 
 
-def _openers(layout: Layout, source: Path) -> dict[str, OutputRecord]:
-    """Primeiro registro x001 de cada bloco, na ordem do arquivo."""
-    result: dict[str, OutputRecord] = {}
-    with SpedReader(source, layout=layout, strict=False) as reader:
-        for record in reader.iter_records():
-            if is_opener(record.code) and record.code != "9001" and record.code not in result:
-                result[record.code] = (record.code, tuple(raw_without_register(record)))
-    return result
-
-
 def _period_index(periods: tuple[Period, ...], value: date) -> int:
     for index, period in enumerate(periods):
         if period.contains(value):
@@ -70,66 +65,73 @@ def _period_index(periods: tuple[Period, ...], value: date) -> int:
     return 0 if value < periods[0].start else len(periods) - 1
 
 
-def _in_period(  # noqa: PLR0917
-    record: Record,
-    layout: Layout,
-    periods: tuple[Period, ...],
-    index: int,
-    current: date | None,
-    appraisal_block: str | None,
-) -> bool:
-    if appraisal_block is not None and record.code.startswith(appraisal_block):
-        return True
-    own_date = record_date(record, layout)
-    effective = own_date or current
-    if effective is None:
-        return True
-    return _period_index(periods, effective) == index
+class _DateStack:
+    """Data efetiva de cada registro: a própria ou a do ancestral mais próximo."""
+
+    def __init__(self, layout: Layout) -> None:
+        self.layout = layout
+        self.stack: list[tuple[int, date | None]] = []
+
+    def feed(self, record: Record) -> date | None:
+        level = tree_level(record, self.layout)
+        while self.stack and self.stack[-1][0] >= level:
+            self.stack.pop()
+        inherited = self.stack[-1][1] if self.stack else None
+        effective = record_date(record, self.layout) or inherited
+        self.stack.append((level, effective))
+        return effective
 
 
-def _part_records(  # noqa: PLR0917
+def _as_empty(opener: OutputRecord) -> OutputRecord:
+    """Abertura de um bloco que ficou sem dados (indicador de movimento 1)."""
+    code, values = opener
+    return code, ("1", *values[1:]) if values[:1] == ("0",) else values
+
+
+def _part_records(
     source: Path,
     chosen: Layout,
     part_header: OutputRecord,
     periods: tuple[Period, ...],
     index: int,
-    openers: dict[str, OutputRecord],
-    appraisal_block: str | None,
 ) -> Iterable[OutputRecord]:
     """Registros de uma parte, em streaming, com aberturas de bloco reconstruídas."""
     yield part_header
-    emitted_blocks: set[str] = set()
-    current: date | None = None
-    with SpedReader(source, layout=chosen, strict=False) as reader:
-        for record in reader.iter_records():
-            code = record.code
+    replicated = {"0", _APPRAISAL_BLOCKS.get(chosen.obrigacao, "0")}
+    dates = _DateStack(chosen)
+    seen_openers: set[str] = set()
+    #: Abertura lida cujo bloco ainda não teve registro nesta parte.
+    pending: OutputRecord | None = None
+    for record in lossless_records(source, chosen):
+        code = record.code
+        if code in CONTROL_CODES or is_closing(code):
+            continue
+        output: OutputRecord = (code, tuple(raw_without_register(record)))
+        if is_opener(code):
+            if pending is not None:
+                yield _as_empty(pending)
+                pending = None
             if code == "9001":
                 # Preserva campos obrigatórios que o escritor não pode inferir.
-                yield code, tuple(raw_without_register(record))
-                continue
-            if is_opener(code) or is_closing(code):
-                # Fim/abertura de bloco encerra o documento corrente.
-                current = None
-                continue
-            if code in CONTROL_CODES:
-                continue
-            if code in {"C100", "D100", "I150"}:
-                own = record_date(record, chosen)
-                if own is not None:
-                    current = own
-            if not _in_period(record, chosen, periods, index, current, appraisal_block):
-                continue
-            block = code[0]
-            if block not in emitted_blocks and f"{block}001" in openers:
-                emitted_blocks.add(block)
-                yield openers[f"{block}001"]
-            yield code, tuple(raw_without_register(record))
-    # Blocos sem dokumentos nesta parte ainda existem no arquivo original;
-    # o escritor gera o x990 correspondente a partir da abertura.
-    for opener_code, opener in openers.items():
-        if opener_code[0] not in emitted_blocks:
-            emitted_blocks.add(opener_code[0])
-            yield opener
+                yield output
+            elif code not in seen_openers:
+                seen_openers.add(code)
+                pending = output
+            dates.feed(record)
+            continue
+        effective = dates.feed(record)
+        if (
+            code[0] not in replicated
+            and effective is not None
+            and _period_index(periods, effective) != index
+        ):
+            continue
+        if pending is not None:
+            yield pending
+            pending = None
+        yield output
+    if pending is not None:
+        yield _as_empty(pending)
 
 
 def split_file(
@@ -153,8 +155,10 @@ def split_file(
     )
     if not periods:
         raise ValueError("nenhum período resultante da divisão")
-    openers = _openers(chosen, source)
-    appraisal_block = _APPRAISAL_BLOCKS.get(chosen.obrigacao)
+    # Uma passada completa antes de gravar: uma linha que não cabe no leiaute
+    # interrompe a divisão sem deixar arquivos pela metade.
+    for _ in lossless_records(source, chosen):
+        pass
     output_dir = Path(destination_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -168,7 +172,7 @@ def split_file(
             format_date(period.end),
         )
         write(
-            _part_records(source, chosen, part_header, periods, index, openers, appraisal_block),
+            _part_records(source, chosen, part_header, periods, index),
             target,
             layout=chosen,
         )

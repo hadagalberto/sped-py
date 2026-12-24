@@ -13,7 +13,7 @@ obrigação, de modo que um único gerador produza fixtures válidas para cada
 from __future__ import annotations
 
 import io
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
 
@@ -127,9 +127,11 @@ class SyntheticOptions:
     ie: str = "110042490114"
     cod_mun: str = "3550308"
     uf: str = "SP"
-    dt_ini: str = "01012024"
-    # EFD ICMS/IPI e EFD-Contribuições são mensais (SPED-PERIODO-001).
-    dt_fin: str = "31012024"
+    #: Vazias: janeiro do primeiro ano de vigência do leiaute. A EFD ICMS/IPI e a
+    #: EFD-Contribuições são mensais (SPED-PERIODO-001), e o leiaute precisa valer
+    #: em DT_FIN (SPED-VERSAO-001).
+    dt_ini: str = ""
+    dt_fin: str = ""
     participant: str = "CLIENTE001"
     item: str = "PRODUTO001"
     perfil: str = "A"
@@ -179,11 +181,11 @@ def _values(  # noqa: PLR0912
 
 def _period(layout: Layout, options: SyntheticOptions) -> tuple[str, str]:
     """Período coerente com a vigência oficial do leiaute."""
-    if options.obrigacao == "efd_icmsipi":
-        return options.dt_ini, options.dt_fin
     year = layout.valid_from[:4]
     if not year.isdigit():
         year = "2024"
+    if options.obrigacao == "efd_icmsipi":
+        return options.dt_ini or f"0101{year}", options.dt_fin or f"3101{year}"
     if options.obrigacao == "efd_contribuicoes":
         return f"0101{year}", f"3101{year}"
     return f"0101{year}", f"3112{year}"
@@ -251,7 +253,7 @@ def _overrides(layout: Layout, options: SyntheticOptions) -> dict[str, str]:
         "IND_PERFIL": options.perfil,
         # NCM real da tabela oficial (Receita Federal/Siscomex).
         "0200.COD_NCM": "84713011",
-        # C170/C190: VL_RED_BC = soma(VL_ITEM - VL_BC_ICMS) = 0 no fixture.
+        # C190: sem redução de base (CST 00).
         "C170.VL_DESC": "0",
         "C190.VL_RED_BC": "0",
         # E110: o único documento é de entrada (CFOP 1101), logo o ICMS de
@@ -353,12 +355,14 @@ class Mutation:
     field: str = ""
     value: str = ""
     anchor: str = ""
+    #: Para datas: ``value`` é só ``ddmm`` e o ano é o do DT_INI mais este número.
+    year: int | None = None
 
 
 #: Uma ou mais mutações por variante; cada regra do validador tem sua variante.
 BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "bad_field_size": (Mutation("set", "0000", "CNPJ", "X" * 30),),
-    "invalid_date": (Mutation("set", "0000", "DT_INI", "31132024"),),
+    "invalid_date": (Mutation("set", "0000", "DT_INI", "3113", year=0),),
     "unknown_register": (Mutation("insert", "0000", value="|XXXX|valor|"),),
     "missing_block_closing": (Mutation("drop", "C990"),),
     "wrong_file_total": (Mutation("set", "9999", "QTD_LIN", "999"),),
@@ -406,16 +410,20 @@ BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "bad_c100_icms": (Mutation("set", "C100", "VL_ICMS", "19000"),),
     "bad_key_dv": (Mutation("increment", "C100", "CHV_NFE"),),
     "key_cnpj_mismatch": (Mutation("set", "0150", "CNPJ", "11222333000181"),),
-    "key_after_dt_doc": (Mutation("set", "C100", "DT_DOC", "31122023"),),
+    "key_after_dt_doc": (Mutation("set", "C100", "DT_DOC", "3112", year=-1),),
     "key_uf_mismatch": (
         Mutation("set", "C100", "IND_EMIT", "0"),
         Mutation("splice_key", "C100", "CHV_NFE", "33", anchor="0"),
     ),
     "key_number_mismatch": (Mutation("splice_key", "C100", "CHV_NFE", "000000002", anchor="25"),),
-    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "01012025"),),
-    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "31122023"),),
+    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "0101", year=1),),
+    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "3112", year=-1),),
     "duplicate_c100": (Mutation("duplicate", "C100"),),
-    "two_month_period": (Mutation("set", "0000", "DT_FIN", "29022024"),),
+    "layout_out_of_force": (
+        Mutation("set", "0000", "DT_INI", "0101", year=1),
+        Mutation("set", "0000", "DT_FIN", "3101", year=1),
+    ),
+    "two_month_period": (Mutation("set", "0000", "DT_FIN", "2802", year=0),),
 }
 
 #: Todas as variantes, inclusive as específicas por obrigação.
@@ -517,7 +525,11 @@ def write_broken(path: str | Path, kind: str, options: SyntheticOptions | None =
     opts = options or SyntheticOptions()
     destination = write_synthetic(path, opts)
     lines = destination.read_text(encoding=opts.encoding).splitlines()
-    for mutation in BROKEN_SPECS[kind]:
+    start, _ = _period(load_layout(opts.cod_ver, opts.obrigacao), opts)
+    for spec in BROKEN_SPECS[kind]:
+        mutation = spec
+        if spec.year is not None:
+            mutation = replace(spec, value=f"{spec.value}{int(start[4:]) + spec.year}")
         lines = _apply_mutation(lines, mutation, opts)
     destination.write_bytes((opts.line_ending.join(lines) + opts.line_ending).encode(opts.encoding))
     return destination

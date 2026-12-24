@@ -93,6 +93,7 @@ CASES: tuple[Case, ...] = (
     Case("SPED-DT-002", "dt_e_s_before_dt_doc", EFD),
     Case("SPED-DUP-C100-001", "duplicate_c100", EFD),
     Case("SPED-PERIODO-001", "two_month_period", EFD),
+    Case("SPED-VERSAO-001", "layout_out_of_force", EFD),
 )
 
 CASE_IDS = [case.rule_id for case in CASES]
@@ -124,6 +125,24 @@ def test_broken_variant_reports_its_rule(case: Case, tmp_path: Path) -> None:
         assert issue.message
         assert "{" not in issue.message
         assert issue.severity == RULES[case.rule_id].severity
+
+
+@pytest.mark.parametrize("cod_ver", [f"{number:03d}" for number in range(13, 22)])
+@pytest.mark.parametrize(
+    ("kind", "rule_id"),
+    [
+        ("key_after_dt_doc", "SPED-CHV-003"),
+        ("dt_e_s_after_period", "SPED-DT-001"),
+        ("dt_e_s_before_dt_doc", "SPED-DT-002"),
+        ("two_month_period", "SPED-PERIODO-001"),
+        ("layout_out_of_force", "SPED-VERSAO-001"),
+    ],
+)
+def test_dated_variants_report_only_their_rule_in_every_layout(
+    tmp_path: Path, kind: str, rule_id: str, cod_ver: str
+) -> None:
+    path = write_broken(tmp_path / "broken.txt", kind, SyntheticOptions(cod_ver=cod_ver))
+    assert {issue.rule for issue in validate(path)} == {rule_id}
 
 
 @pytest.mark.parametrize("case", CASES, ids=CASE_IDS)

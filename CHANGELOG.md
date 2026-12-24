@@ -3,6 +3,82 @@
 Todas as mudanças notáveis são documentadas aqui. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Unreleased]
+
+Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
+
+### Added
+
+- Regra `SPED-VERSAO-001` (EFD ICMS/IPI): o `COD_VER` do 0000 precisa ser o
+  leiaute vigente em `DT_FIN` (Guia Prático v3.2.4, registro 0000 campo 02).
+  Usar em janeiro o leiaute do ano anterior passava sem aviso.
+
+### Changed
+
+- `SyntheticOptions`: sem `dt_ini`/`dt_fin`, o período é janeiro do primeiro ano
+  de vigência do leiaute. O padrão anterior era janeiro de 2024 para qualquer
+  leiaute, inclusive os que não valiam nesse ano.
+
+### Fixed
+
+- Arquivo latin-1 cujo primeiro acento vem depois dos 8 KiB iniciais não
+  termina mais em `UnicodeDecodeError` em `read`, `validate`, índice, `diff`
+  e `fix-totals`: um começo só com ASCII não decide mais a codificação.
+- Tabela de CFOP: faltavam 167 códigos criados depois do texto de 2001 do
+  Ajuste SINIEF 07/01 (combustíveis `x.65x`, ISSQN `x.933`, `1605`/`5605`,
+  atos cooperativos, integração rural...). Notas com esses CFOP recebiam
+  `SPED-TAB-CFOP-001` indevidamente. Fonte: Convênio SINIEF s/nº de 1970,
+  Anexo II, redação do Ajuste SINIEF 03/24.
+- EFD ICMS/IPI: documento cancelado, denegado, inutilizado, complementar ou
+  de regime especial (`COD_SIT` 02 a 10) só exige os campos que a exceção do
+  Guia Prático mantém obrigatórios. Antes, um único C100 cancelado gerava
+  vários erros `campo obrigatório vazio` em `validate` e interrompia `read`.
+  Também deixam de ser exigidos `DT_E_S` e `VL_MERC` nas saídas (C100),
+  `DT_A_P` e `IND_FRT` nas saídas (D100) e `COD_PART` na NFC-e.
+- E110 (validação, `compute_apuracao` e `recompute_apuracao`), conforme o Guia
+  Prático v3.2.4, pp. 227-228:
+  - C590, C850, D590 etc. usam a operação e a situação do próprio documento;
+    antes valia o último C100/D100, e uma conta de energia (C500) depois de uma
+    saída virava débito;
+  - crédito de documento extemporâneo (`COD_SIT` 01, 07, 10) entra no total;
+    só o débito é excluído;
+  - CFOP 1605 soma nos débitos e CFOP 5605 nos créditos (eram ignorados);
+  - dedução maior que o saldo devedor zera `VL_ICMS_RECOLHER` e o excedente vai
+    para `VL_SLD_CREDOR_TRANSPORTAR` (o recálculo gravava valor negativo);
+  - com mais de um E100 no arquivo, cada E110 soma só os documentos do seu
+    período.
+- C190: `VL_RED_BC` não é mais comparado com `VL_ITEM − VL_BC_ICMS` nem
+  regravado no recálculo. O Guia não tem essa regra, e item isento, não
+  tributado ou com frete na base gerava erro falso.
+- C190: a alíquota é comparada como número; com `18` no C190 e `18,00` no C170
+  a divergência passava sem aviso.
+- NF-e de emissão própria pode ter C170 só de alguns itens (C100, exceções 2, 6
+  e 10): a soma desses itens não é mais cobrada do C100 e do C190, e o recálculo
+  não reduz mais o imposto do C190.
+- `SPED-PERFIL-002` não exige mais C170 quando só há NF-e própria ou NFC-e, nem
+  C190/D190 quando todos os documentos são cancelados, denegados ou
+  inutilizados.
+- `SPED-TOT-ECD-001` aponta a linha e o registro I150 do período; saía com
+  linha 0.
+- `merge_files`: cada bloco sai uma única vez, com os filhos sob o próprio pai.
+  Antes os arquivos eram concatenados: blocos reabertos com dois `x990`, 9001
+  antes do 1990 e, pior, 0205/0220/E111/E116 do segundo arquivo presos ao
+  registro errado.
+- `merge_files`: na ECD só a primeira conta (I050) sobrevivia; na
+  EFD-Contribuições, só o primeiro 0100 e o primeiro I010. Agora cada cadastro
+  é identificado pela chave do leiaute da própria obrigação.
+- `merge_files` e `recompute_apuracao`: registro desconhecido, linha quebrada
+  ou com campos a mais interrompe com `SpedParseError` e a linha, sem gravar o
+  destino. Antes esses dados sumiam do arquivo gerado sem aviso.
+- Escritor: o bloco aberto é encerrado antes do 9001 quando a origem não traz o
+  `x990`.
+- `split_file`: um registro sem data segue a do pai. Na ECD todos os lançamentos
+  (I200/I250) e resultados (I350/I355) iam para o mês do último I150, e J100
+  saía em todas as partes, mesmo sem o seu J005.
+- `split_file`: bloco que fica sem dados em uma parte é aberto na ordem do
+  leiaute e com indicador `1`; saía depois do 9001 e com indicador `0`. Linha
+  que não cabe no leiaute interrompe a divisão, como na mescla.
+
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 
 Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12.md).
