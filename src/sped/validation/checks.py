@@ -196,14 +196,11 @@ def check_perfil(ctx: ValidationContext) -> None:
     if perfil in {"A", "B"}:
         for code in PERFIL_AB:
             require(code)
-    if ctx.counts.get("C100"):
-        require("C190")
-        if perfil in {"A", "B"}:
-            require("C170")
-        elif perfil == "C" and ctx.counts.get("C170"):
-            ctx.emit_id("SPED-PERFIL-003", code="C170", register="C170", perfil=perfil)
-    if ctx.counts.get("D100"):
-        require("D190")
+    for code in ("C190", "C170", "D190"):
+        if code in ctx.due_children and not (code == "C170" and perfil == "C"):
+            require(code)
+    if perfil == "C" and ctx.counts.get("C100") and ctx.counts.get("C170"):
+        ctx.emit_id("SPED-PERFIL-003", code="C170", register="C170", perfil=perfil)
 
 
 def _check_code_field(

@@ -251,7 +251,7 @@ def _overrides(layout: Layout, options: SyntheticOptions) -> dict[str, str]:
         "IND_PERFIL": options.perfil,
         # NCM real da tabela oficial (Receita Federal/Siscomex).
         "0200.COD_NCM": "84713011",
-        # C170/C190: VL_RED_BC = soma(VL_ITEM - VL_BC_ICMS) = 0 no fixture.
+        # C190: sem redução de base (CST 00).
         "C170.VL_DESC": "0",
         "C190.VL_RED_BC": "0",
         # E110: o único documento é de entrada (CFOP 1101), logo o ICMS de

@@ -48,8 +48,8 @@ EXCLUDED_COD_SIT: Final = frozenset({"01", "07", "10"})
 COD_CONT_NC: Final = frozenset({"01", "02", "03", "04", "32", "71"})
 COD_CONT_CUM: Final = frozenset({"31", "32", "51", "52", "53", "54", "72"})
 
-#: C190 campo 05 a 11 ← soma dos campos correspondentes dos C170 (exceto
-#: VL_RED_BC, que é a soma de VL_ITEM menos VL_BC_ICMS).
+#: C190 campos 06 a 09 e 11 ← soma dos campos correspondentes dos C170. O campo
+#: 10 (VL_RED_BC) não entra: o Guia não o liga aos C170 (p. 108).
 C190_SUMS: Final[tuple[tuple[str, str], ...]] = (
     ("VL_BC_ICMS", "VL_BC_ICMS"),
     ("VL_ICMS", "VL_ICMS"),
@@ -63,7 +63,6 @@ C190_COMPARE_FIELDS: Final[tuple[str, ...]] = (
     "VL_BC_ICMS_ST",
     "VL_ICMS_ST",
     "VL_IPI",
-    "VL_RED_BC",
 )
 E110_DEBIT_FIELDS: Final[tuple[str, ...]] = (
     "VL_TOT_DEBITOS",
@@ -333,39 +332,48 @@ def _compare(
         )
 
 
-def _group_key_local(record: Record) -> tuple[str, str, str]:
-    return (
-        record.raw_get("CST_ICMS"),
-        record.raw_get("CFOP"),
-        record.raw_get("ALIQ_ICMS"),
-    )
+def _group_key_local(record: Record) -> tuple[str, str, Decimal]:
+    # A alíquota é comparada como número: "18" e "18,00" são a mesma.
+    return (record.raw_get("CST_ICMS"), record.raw_get("CFOP"), number(record, "ALIQ_ICMS"))
 
 
-def _group_key(record: Record, parent_line: int) -> tuple[int, str, str, str]:
+def c190_group_key(record: Record, parent_line: int) -> tuple[int, str, str, Decimal]:
+    """Chave de :func:`compute_c190_groups` para um C170 ou C190."""
     return (parent_line, *_group_key_local(record))
 
 
 def _empty_c190_bucket() -> dict[str, Decimal]:
-    return {name: ZERO for name, _ in C190_SUMS} | {"VL_RED_BC": ZERO}
+    return {name: ZERO for name, _ in C190_SUMS}
+
+
+def itemizes_every_item(document: Record) -> bool:
+    """True quando os C170 do C100 trazem todos os itens da nota.
+
+    A NF-e de emissão própria só leva C170 dos itens com C176, C177, C180 ou
+    C181 (Guia Prático EFD ICMS/IPI v3.2.4, C100 exceções 2, 6 e 10, pp. 63-64);
+    a soma desses itens não representa o documento.
+    """
+    return not (document.raw_get("COD_MOD") == "55" and document.raw_get("IND_EMIT") == "0")
 
 
 def compute_c190_groups(
     records: Iterable[Record],
-) -> dict[tuple[int, str, str, str], dict[str, Decimal]]:
+) -> dict[tuple[int, str, str, Decimal], dict[str, Decimal]]:
     """Agrupa C170 por C100/CST/CFOP/ALIQ e soma os campos do C190.
 
-    Fonte: Guia Prático EFD ICMS/IPI v3.2.4, registro C190 campos 05 a 11.
+    Fonte: Guia Prático EFD ICMS/IPI v3.2.4, registro C190 campos 06 a 11
+    (pp. 107-108). NF-e de emissão própria não entra: ver
+    :func:`itemizes_every_item`.
     """
-    groups: dict[tuple[int, str, str, str], dict[str, Decimal]] = {}
+    groups: dict[tuple[int, str, str, Decimal], dict[str, Decimal]] = {}
     current: int | None = None
     for record in records:
         if record.code == "C100":
-            current = record.line_no
+            current = record.line_no if itemizes_every_item(record) else None
         elif record.code == "C170" and current is not None:
-            bucket = groups.setdefault(_group_key(record, current), _empty_c190_bucket())
+            bucket = groups.setdefault(c190_group_key(record, current), _empty_c190_bucket())
             for c190_field, c170_field in C190_SUMS:
                 bucket[c190_field] += number(record, c170_field)
-            bucket["VL_RED_BC"] += number(record, "VL_ITEM") - number(record, "VL_BC_ICMS")
     return groups
 
 
@@ -377,8 +385,8 @@ class TotalsChecks:
         self.ledger = IcmsLedger()
         self.current_c100: Record | None = None
         self.c170_sum = ZERO
-        self.c190_groups: dict[tuple[str, str, str], dict[str, Decimal]] = {}
-        self.c190_seen: set[tuple[str, str, str]] = set()
+        self.c190_groups: dict[tuple[str, str, Decimal], dict[str, Decimal]] = {}
+        self.c190_seen: set[tuple[str, str, Decimal]] = set()
         #: E110 resume documentos que podem vir depois dele (ex.: arquivos
         #: mesclados), por isso a comparação usa os totais finais.
         self.e110_records: list[Record] = []
@@ -442,12 +450,11 @@ class TotalsChecks:
             self.c190_groups = {}
             self.c190_seen = set()
         elif code == "C170":
-            if self.current_c100 is not None:
+            if self.current_c100 is not None and itemizes_every_item(self.current_c100):
                 self.c170_sum += number(record, "VL_ITEM")
                 bucket = self.c190_groups.setdefault(_group_key_local(record), _empty_c190_bucket())
                 for c190_field, c170_field in C190_SUMS:
                     bucket[c190_field] += number(record, c170_field)
-                bucket["VL_RED_BC"] += number(record, "VL_ITEM") - number(record, "VL_BC_ICMS")
         elif code == "C190":
             self._check_c190(record, ctx)
         elif code == "E110":
@@ -459,6 +466,9 @@ class TotalsChecks:
 
     def _close_c100(self, ctx: ValidationContext) -> None:
         if self.current_c100 is None or not self.c170_sum:
+            return
+        # Campo 16 (p. 68): só documentos regulares; nos demais VL_MERC é facultativo.
+        if self.current_c100.raw_get("COD_SIT") not in {"00", "01"}:
             return
         _compare(
             ctx,
@@ -507,7 +517,7 @@ class TotalsChecks:
                 "SPED-TOT-ICMS-C190-002",
                 line=record.line_no,
                 code="C190",
-                value="/".join(key),
+                value="/".join(record.raw_get(name) for name in ("CST_ICMS", "CFOP", "ALIQ_ICMS")),
             )
         self.c190_seen.add(key)
         matching = self.c190_groups.get(key)
@@ -597,7 +607,8 @@ class TotalsChecks:
         label = f"{self.period.raw_get('DT_INI')}-{self.period.raw_get('DT_FIN')}"
         ctx.emit_id(
             "SPED-TOT-ECD-001",
-            code="I155",
+            line=self.period.line_no,
+            code="I150",
             period=label,
             computed=money(self.period_debitos),
             stated=money(self.period_creditos),

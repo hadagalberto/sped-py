@@ -19,6 +19,10 @@ from sped.validation.rules import RULES, Rule, Severity
 
 _MISSING: Final = object()
 
+#: Situações em que o documento não leva registros filhos: cancelado (02, 03),
+#: denegado (04) e numeração inutilizada (05).
+_WITHOUT_CHILDREN: Final[frozenset[str]] = frozenset({"02", "03", "04", "05"})
+
 #: Registros de controle necessários para as regras de estrutura.
 _CONTROL_CODES: Final[frozenset[str]] = frozenset({"0000", "9001", "9900", "9990", "9999"})
 
@@ -75,6 +79,8 @@ class ValidationContext:
     counts: Counter[str] = field(default_factory=Counter)
     by_code: dict[str, list[Record]] = field(default_factory=dict)
     last_by_code: dict[str, Record] = field(default_factory=dict)
+    #: Registros filhos que algum documento do arquivo obriga (C170, C190, D190).
+    due_children: set[str] = field(default_factory=set)
     first_code: str = ""
     last_code: str = ""
 
@@ -95,6 +101,23 @@ class ValidationContext:
         self.last_by_code[record.code] = record
         if record.code in _CONTROL_CODES or record.code.endswith("990"):
             self.by_code.setdefault(record.code, []).append(record)
+        elif record.code in {"C100", "D100"}:
+            self._note_children(record)
+
+    def _note_children(self, document: Record) -> None:
+        """Record which children this document requires.
+
+        Guia Prático EFD ICMS/IPI v3.2.4, C100 exceptions 1 to 4, 9 and 12
+        (pp. 63-64) and D100 exception 1.
+        """
+        situation = document.raw_get("COD_SIT")
+        if situation in _WITHOUT_CHILDREN:
+            return
+        self.due_children.add(f"{document.code[0]}190")
+        model = document.raw_get("COD_MOD")
+        own_nfe = model == "55" and document.raw_get("IND_EMIT") == "0"
+        if document.code == "C100" and situation in {"00", "01"} and model != "65" and not own_nfe:
+            self.due_children.add("C170")
 
     def get(self, code: str) -> tuple[Record, ...]:
         """Return the control records of register type ``code``."""

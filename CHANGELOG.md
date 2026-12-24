@@ -35,6 +35,19 @@ Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
     para `VL_SLD_CREDOR_TRANSPORTAR` (o recálculo gravava valor negativo);
   - com mais de um E100 no arquivo, cada E110 soma só os documentos do seu
     período.
+- C190: `VL_RED_BC` não é mais comparado com `VL_ITEM − VL_BC_ICMS` nem
+  regravado no recálculo. O Guia não tem essa regra, e item isento, não
+  tributado ou com frete na base gerava erro falso.
+- C190: a alíquota é comparada como número; com `18` no C190 e `18,00` no C170
+  a divergência passava sem aviso.
+- NF-e de emissão própria pode ter C170 só de alguns itens (C100, exceções 2, 6
+  e 10): a soma desses itens não é mais cobrada do C100 e do C190, e o recálculo
+  não reduz mais o imposto do C190.
+- `SPED-PERFIL-002` não exige mais C170 quando só há NF-e própria ou NFC-e, nem
+  C190/D190 quando todos os documentos são cancelados, denegados ou
+  inutilizados.
+- `SPED-TOT-ECD-001` aponta a linha e o registro I150 do período; saía com
+  linha 0.
 
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 

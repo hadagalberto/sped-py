@@ -32,6 +32,7 @@ from sped.validation.totals import (
     C190_COMPARE_FIELDS,
     COD_CONT_CUM,
     COD_CONT_NC,
+    c190_group_key,
     compute_c190_groups,
     compute_consolidation,
     compute_cont_summary,
@@ -58,15 +59,6 @@ _SALDO_REGISTERS: Final[dict[str, tuple[str, str, str, str]]] = {
 _Computed = dict[tuple[str, int], dict[str, Decimal | str]]
 
 
-def _group_key(record: Record, parent_line: int) -> tuple[int, str, str, str]:
-    return (
-        parent_line,
-        record.raw_get("CST_ICMS"),
-        record.raw_get("CFOP"),
-        record.raw_get("ALIQ_ICMS"),
-    )
-
-
 def _computed_fields(  # noqa: PLR0912
     records: tuple[Record, ...], layout: Layout
 ) -> _Computed:
@@ -85,7 +77,7 @@ def _computed_fields(  # noqa: PLR0912
             if record.code == "C100":
                 current_c100 = record.line_no
             elif record.code == "C190":
-                group = groups.get(_group_key(record, current_c100))
+                group = groups.get(c190_group_key(record, current_c100))
                 if group is not None:
                     result[(record.code, record.line_no)] = {
                         name: group[name] for name in C190_COMPARE_FIELDS
