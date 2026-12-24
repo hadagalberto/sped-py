@@ -17,6 +17,12 @@ Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
   atos cooperativos, integração rural...). Notas com esses CFOP recebiam
   `SPED-TAB-CFOP-001` indevidamente. Fonte: Convênio SINIEF s/nº de 1970,
   Anexo II, redação do Ajuste SINIEF 03/24.
+- EFD ICMS/IPI: documento cancelado, denegado, inutilizado, complementar ou
+  de regime especial (`COD_SIT` 02 a 10) só exige os campos que a exceção do
+  Guia Prático mantém obrigatórios. Antes, um único C100 cancelado gerava
+  vários erros `campo obrigatório vazio` em `validate` e interrompia `read`.
+  Também deixam de ser exigidos `DT_E_S` e `VL_MERC` nas saídas (C100),
+  `DT_A_P` e `IND_FRT` nas saídas (D100) e `COD_PART` na NFC-e.
 
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 
