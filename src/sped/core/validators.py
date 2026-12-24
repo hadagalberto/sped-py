@@ -72,7 +72,7 @@ _REQUIRED_BY_COD_SIT: Final[dict[str, dict[str, frozenset[str]]]] = {
         **dict.fromkeys(("02", "03"), _CANCELLED_DATED),
         **dict.fromkeys(("06", "07", "08"), _DOCUMENT),
     },
-    "D700": {"08": _DOCUMENT},
+    "D700": {"08": _DOCUMENT | {"SER"}},
 }
 
 #: EFD ICMS/IPI: fields that are "O" for entries and "OC" for exits in the

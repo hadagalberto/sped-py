@@ -87,6 +87,13 @@ def test_regular_document_still_needs_every_mandatory_field() -> None:
         assert any(f"({name})" in message for message in messages), name
 
 
+def test_nfcom_under_special_regime_still_needs_its_series() -> None:
+    """D700 exception 1 (p. 215) keeps SER, which the D700 table marks "O"."""
+    given = {**ISSUED, "COD_MOD": "62", "COD_SIT": "08", "DT_DOC": "10012025"}
+    assert _messages("D700", {**given, "SER": "1"}) == []
+    assert any("(SER)" in message for message in _messages("D700", given))
+
+
 def test_date_of_exit_is_mandatory_only_for_entries() -> None:
     given = {**ISSUED, "COD_MOD": "55", "COD_SIT": "00"}
     assert not any("DT_E_S" in message for message in _messages("C100", given))
