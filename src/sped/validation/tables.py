@@ -36,7 +36,7 @@ def metadata(name: str) -> dict[str, str]:
 
 @lru_cache(maxsize=8)
 def cfop_codes() -> frozenset[str]:
-    """Every CFOP code published in Ajuste SINIEF 07/01."""
+    """Every CFOP code of Ajuste SINIEF 07/01 and its later amendments."""
     return frozenset(str(code) for code in _load("cfop")["codes"])
 
 

@@ -44,6 +44,11 @@ def test_cfop_table_has_official_codes_and_titles() -> None:
     assert {"1101", "5102", "5949"} <= codes
     assert {"1000", "1100", "5900"} <= cfop_title_codes()
     assert valid_cfop("1101")
+    # Codes created after the 2001 text; 1605 and 5605 are named by the Guia
+    # Prático itself (E110 fields 02 and 06, p. 227 of v3.2.4).
+    for code in ("1605", "1653", "1933", "5605", "5656", "5667", "6360", "7504"):
+        assert valid_cfop(code), code
+    assert not valid_cfop("1650")  # código de grupo
     assert not valid_cfop("1100")  # código de grupo
     assert not valid_cfop("9999")
     assert not valid_cfop("")
@@ -91,6 +96,15 @@ def test_update_script_parses_cfop_html(updater: ModuleType) -> None:
     table = updater.parse_cfop(("<html>" + "".join(lines) + "</html>").encode("utf-8"))
     assert table.codes["1101"] == bundled["codes"]["1101"]
     assert set(table.title_codes) == set(bundled["title_codes"])
+
+
+def test_update_script_adds_codes_newer_than_the_2001_text(updater: ModuleType) -> None:
+    table = updater.with_additions(updater.CfopTable({"1101": "Compra"}, ()))
+    assert table.codes["1101"] == "Compra"
+    assert table.codes["1653"].startswith("Compra de combustíveis")
+    assert "1650" in table.title_codes
+    bundled = json.loads((TABLES / "cfop.json").read_text(encoding="utf-8"))
+    assert set(table.codes) <= set(bundled["codes"])
 
 
 def test_update_script_parses_ncm_json(updater: ModuleType) -> None:

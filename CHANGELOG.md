@@ -12,6 +12,11 @@ Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
 - Arquivo latin-1 cujo primeiro acento vem depois dos 8 KiB iniciais não
   termina mais em `UnicodeDecodeError` em `read`, `validate`, índice, `diff`
   e `fix-totals`: um começo só com ASCII não decide mais a codificação.
+- Tabela de CFOP: faltavam 167 códigos criados depois do texto de 2001 do
+  Ajuste SINIEF 07/01 (combustíveis `x.65x`, ISSQN `x.933`, `1605`/`5605`,
+  atos cooperativos, integração rural...). Notas com esses CFOP recebiam
+  `SPED-TAB-CFOP-001` indevidamente. Fonte: Convênio SINIEF s/nº de 1970,
+  Anexo II, redação do Ajuste SINIEF 03/24.
 
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 

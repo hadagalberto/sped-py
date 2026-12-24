@@ -11,6 +11,11 @@ Fontes (verificadas em 2026-11-20):
 * **CFOP** — CONFAZ, ``Ajuste SINIEF 07/01`` (anexo com a tabela completa de
   códigos e notas explicativas),
   https://www.confaz.fazenda.gov.br/legislacao/ajustes/2001/AJ_007_01
+  Esse texto é o de 2001: os códigos criados depois (combustíveis, ISSQN,
+  transferência de saldo devedor, atos cooperativos...) vêm do Anexo II do
+  Convênio SINIEF s/nº de 1970, redação do Ajuste SINIEF 03/24, conferido em
+  2026-12-24 e guardado em ``scripts/cfop_anexo_ii.json``,
+  https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24
   Os códigos de grupo (descrição toda em maiúsculas, p. ex. ``1.000``,
   ``1.100``) são mantidos no JSON mas separados em ``title_codes``: o Guia
   Prático EFD ICMS/IPI (Cap. IV, subseção 1.2) determina que esses códigos
@@ -48,6 +53,8 @@ ROOT: Final = Path(__file__).resolve().parent.parent
 CACHE: Final = ROOT / "tmp" / "tables_cache"
 OUTPUT: Final = ROOT / "src" / "sped" / "tables"
 
+#: Códigos acrescentados à tabela de CFOP depois do Ajuste SINIEF 07/01.
+CFOP_ADDITIONS: Final = Path(__file__).resolve().parent / "cfop_anexo_ii.json"
 CFOP_URL: Final = "https://www.confaz.fazenda.gov.br/legislacao/ajustes/2001/AJ_007_01"
 NCM_URL: Final = (
     "https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json"
@@ -126,6 +133,14 @@ def parse_cfop(raw_html: bytes) -> CfopTable:
     return CfopTable(codes, titles)
 
 
+def with_additions(cfop: CfopTable) -> CfopTable:
+    """Add the codes created after the 2001 text (``cfop_anexo_ii.json``)."""
+    added: dict[str, str] = json.loads(CFOP_ADDITIONS.read_text(encoding="utf-8"))["codes"]
+    codes = {**added, **cfop.codes}
+    titles = tuple(sorted(code for code, desc in codes.items() if desc.isupper()))
+    return CfopTable(codes, titles)
+
+
 def parse_ncm(payload: bytes) -> tuple[list[str], str, str]:
     """Return sorted 8-digit NCM codes, the update date and the tome act."""
     document = json.loads(payload.decode("utf-8"))
@@ -197,6 +212,13 @@ def build_documents(
                 "Códigos de grupo (title_codes) não devem ser usados em operações — "
                 "Guia Prático EFD ICMS/IPI v3.2.4, Cap. IV subseção 1.2"
             ),
+            "additions_url": (
+                "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24"
+            ),
+            "additions_law": (
+                "Convênio SINIEF s/nº de 1970, Anexo II, redação do Ajuste SINIEF 03/24"
+            ),
+            "additions_retrieved_at": "2026-12-24",
             "count": len(cfop.codes),
         },
         retrieved_at,
@@ -258,7 +280,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=OUTPUT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
 
-    cfop = parse_cfop(fetch(CFOP_URL, "cfop.html", offline=args.offline))
+    cfop = with_additions(parse_cfop(fetch(CFOP_URL, "cfop.html", offline=args.offline)))
     ncm = parse_ncm(fetch(NCM_URL, "ncm.json", offline=args.offline))
     docs = build_documents(cfop, ncm, args.retrieved_at)
     municipios = parse_municipios(fetch(MUNICIPIOS_URL, "municipios.json", offline=args.offline))
