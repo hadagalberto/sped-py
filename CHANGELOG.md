@@ -3,6 +3,16 @@
 Todas as mudanças notáveis são documentadas aqui. Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Unreleased]
+
+Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
+
+### Fixed
+
+- Arquivo latin-1 cujo primeiro acento vem depois dos 8 KiB iniciais não
+  termina mais em `UnicodeDecodeError` em `read`, `validate`, índice, `diff`
+  e `fix-totals`: um começo só com ASCII não decide mais a codificação.
+
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 
 Detalhes item a item em [docs/IMPROVEMENTS-2026-12.md](docs/IMPROVEMENTS-2026-12.md).

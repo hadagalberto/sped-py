@@ -124,6 +124,32 @@ def content_sample(path: str | Path, size: int = 8192) -> bytes:
     return sample if end < 0 else sample[: end + 1]
 
 
+def file_encoding(path: str | Path) -> str:
+    """Detect the encoding of the record data of a whole SPED file.
+
+    The first 8 KiB decide only when they contain a non-ASCII byte. ASCII is
+    valid in both encodings, so for an ASCII-only start the file is scanned (in
+    constant memory) up to its first non-ASCII line, which then decides. The
+    signature after the ``9999`` line is never considered.
+    """
+    sample = content_sample(path)
+    if not sample.isascii():
+        return detect_encoding(sample)
+    with Path(path).open("rb") as handle:
+        carry = b"\n"  # lets a marker at the start of a chunk be found
+        while chunk := handle.read(_CHUNK):
+            block = carry + chunk
+            terminator = block.find(b"\n" + TERMINATOR)
+            data = block if terminator < 0 else block[:terminator]
+            if not data.isascii():
+                # Finish the current line so that no character is cut in half.
+                return detect_encoding(data if terminator >= 0 else data + handle.readline())
+            if terminator >= 0:
+                break
+            carry = block[-len(TERMINATOR) :]
+    return "utf-8"
+
+
 def read_signature(path: str | Path) -> bytes | None:
     """Return the bytes appended after the ``9999`` line, or ``None``.
 
@@ -155,7 +181,7 @@ def iter_lines(path: str | Path, encoding: str | None = None) -> Iterator[str]:
 
     ``encoding`` must be ASCII-compatible (latin-1, cp1252 or UTF-8).
     """
-    chosen = encoding or detect_encoding(content_sample(path))
+    chosen = encoding or file_encoding(path)
     with Path(path).open("rb") as handle:
         first = True
         for _offset, raw in iter_byte_lines(handle):

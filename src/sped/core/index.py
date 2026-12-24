@@ -28,8 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from sped.core.encoding import (
-    content_sample,
-    detect_encoding,
+    file_encoding,
     is_signature_line,
     iter_byte_lines,
     split_line,
@@ -73,7 +72,7 @@ def build_index(
     target = Path(destination) if destination is not None else default_index_path(source)
     chosen_layout = layout or detect_layout(source)
     stat = source.stat()
-    chosen_encoding = encoding or detect_encoding(content_sample(source))
+    chosen_encoding = encoding or file_encoding(source)
 
     positions: dict[str, list[tuple[int, int]]] = defaultdict(list)
     line_no = 0
