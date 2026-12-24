@@ -7,6 +7,18 @@ Todas as mudanças notáveis são documentadas aqui. Formato baseado em
 
 Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
 
+### Added
+
+- Regra `SPED-VERSAO-001` (EFD ICMS/IPI): o `COD_VER` do 0000 precisa ser o
+  leiaute vigente em `DT_FIN` (Guia Prático v3.2.4, registro 0000 campo 02).
+  Usar em janeiro o leiaute do ano anterior passava sem aviso.
+
+### Changed
+
+- `SyntheticOptions`: sem `dt_ini`/`dt_fin`, o período é janeiro do primeiro ano
+  de vigência do leiaute. O padrão anterior era janeiro de 2024 para qualquer
+  leiaute, inclusive os que não valiam nesse ano.
+
 ### Fixed
 
 - Arquivo latin-1 cujo primeiro acento vem depois dos 8 KiB iniciais não

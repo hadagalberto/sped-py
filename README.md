@@ -208,7 +208,10 @@ na seção "Leiautes e fonte oficial". `merge_files` e `split_file` geram arquiv
 com totais estruturais e apuração recalculados — o resultado passa em
 `sped validate`. Para obrigações mensais, `split_file` só divide por mês e
 `merge_files` só junta arquivos do mesmo mês; um `0000` com `DT_INI` e
-`DT_FIN` em meses diferentes é apontado por `SPED-PERIODO-001`.
+`DT_FIN` em meses diferentes é apontado por `SPED-PERIODO-001`, e um `COD_VER`
+fora de vigência em `DT_FIN`, por `SPED-VERSAO-001` (EFD ICMS/IPI). Um registro
+desconhecido ou com campos a mais interrompe a mescla, a divisão e o recálculo
+com `SpedParseError`, para que nenhum dado se perca.
 
 ## Exportação
 

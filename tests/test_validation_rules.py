@@ -93,6 +93,7 @@ CASES: tuple[Case, ...] = (
     Case("SPED-DT-002", "dt_e_s_before_dt_doc", EFD),
     Case("SPED-DUP-C100-001", "duplicate_c100", EFD),
     Case("SPED-PERIODO-001", "two_month_period", EFD),
+    Case("SPED-VERSAO-001", "layout_out_of_force", EFD),
 )
 
 CASE_IDS = [case.rule_id for case in CASES]

@@ -131,6 +131,30 @@ def check_periodo(ctx: ValidationContext) -> None:
         )
 
 
+def check_vigencia(ctx: ValidationContext) -> None:
+    """EFD ICMS/IPI: COD_VER must be the layout in force on 0000.DT_FIN.
+
+    Guia Prático EFD ICMS/IPI v3.2.4, registro 0000 campo 02 (p. 29).
+    """
+    opening = ctx.first("0000")
+    if ctx.layout.obrigacao != "efd_icmsipi" or opening is None:
+        return
+    end = _as_date(opening, "DT_FIN")
+    if end is None:
+        return
+    first, last = ctx.layout.valid_from, ctx.layout.valid_to
+    if not first <= end.isoformat() <= last:
+        ctx.emit_id(
+            "SPED-VERSAO-001",
+            line=opening.line_no,
+            code="0000",
+            value=ctx.layout.cod_ver,
+            first=first,
+            last=last,
+            end=end.isoformat(),
+        )
+
+
 class RegistrationChecks:
     """IE e COD_MUN em qualquer registro que os traga."""
 

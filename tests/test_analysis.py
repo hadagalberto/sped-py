@@ -99,7 +99,7 @@ def test_apuracao_valid_file(efd_file: Path) -> None:
     assert result.ok
     assert result.obrigacao == "efd_icmsipi"
     # P2-6: the synthetic EFD now covers one month (EFD ICMS/IPI is monthly).
-    assert result.period == ("01012024", "31012024")
+    assert result.period == ("01012026", "31012026")
     assert result.divergences == ()
     assert any(field.register == "E110" for field in result.fields)
     assert any(field.register == "C190" for field in result.fields)
@@ -284,8 +284,8 @@ def test_record_helpers_invalid_values(broken_file_factory: Callable[[str], Path
         opening = next(record for record in arquivo.iter_records() if record.code == "0000")
     layout = detect_layout(path)
     # DT_INI inválido é ignorado; a função usa a próxima data válida (DT_FIN).
-    # P2-6: the synthetic EFD is monthly, so DT_FIN is 31/01/2024.
-    assert record_date(opening, layout) == date(2024, 1, 31)
+    # P2-6: the synthetic EFD is monthly, so DT_FIN is 31/01/2026.
+    assert record_date(opening, layout) == date(2026, 1, 31)
     output = ("0000", tuple(raw for raw in opening.raw_values if raw != "0000"))
     with pytest.raises(ValueError, match="não existe"):
         get_field(output, layout, "CAMPO_INEXISTENTE")
@@ -306,8 +306,8 @@ def test_merge_two_files(efd_file: Path, tmp_path: Path) -> None:
     with read(merged) as arquivo:
         records = list(arquivo.iter_records())
     header = next(record for record in records if record.code == "0000")
-    assert header.raw_get("DT_INI") == "01012024"
-    assert header.raw_get("DT_FIN") == "31012024"
+    assert header.raw_get("DT_INI") == "01012026"
+    assert header.raw_get("DT_FIN") == "31012026"
     assert sum(record.code == "C100" for record in records) == 2
     assert sum(record.code == "E110" for record in records) == 1
     assert sum(record.code == "0150" for record in records) == 2
@@ -327,27 +327,27 @@ def test_merge_rejects_incompatible_layouts(efd_file: Path, tmp_path: Path) -> N
 def test_split_by_month(tmp_path: Path) -> None:
     # P2-6: a year-long EFD ICMS/IPI file is itself invalid (SPED-PERIODO-001),
     # but splitting one into valid monthly files is what split is for.
-    efd_file = write_synthetic(tmp_path / "efd.txt", SyntheticOptions(dt_fin="31122024"))
+    efd_file = write_synthetic(tmp_path / "efd.txt", SyntheticOptions(dt_fin="31122026"))
     assert {issue.rule for issue in sped.validate(efd_file)} == {"SPED-PERIODO-001"}
     parts = split_file(efd_file, tmp_path / "parts")
     assert len(parts) == 12
-    assert [part.name for part in parts[:2]] == ["efd_202401.txt", "efd_202402.txt"]
+    assert [part.name for part in parts[:2]] == ["efd_202601.txt", "efd_202602.txt"]
     for part in parts:
         assert sped.validate(part) == []
     with read(parts[0]) as arquivo:
         january = next(record for record in arquivo.iter_records() if record.code == "0000")
-    assert january.raw_get("DT_INI") == "01012024"
-    assert january.raw_get("DT_FIN") == "31012024"
+    assert january.raw_get("DT_INI") == "01012026"
+    assert january.raw_get("DT_FIN") == "31012026"
     with read(parts[-1]) as arquivo:
         december = next(record for record in arquivo.iter_records() if record.code == "0000")
-    assert december.raw_get("DT_FIN") == "31122024"
+    assert december.raw_get("DT_FIN") == "31122026"
 
 
 @pytest.mark.parametrize(("by", "expected"), [("quarter", 4), ("year", 1)])
 def test_split_other_granularities(by: str, expected: int, tmp_path: Path) -> None:
     # P2-6: quarterly or yearly parts of a monthly obligation would be
     # invalid files, so split refuses them there; the ECD accepts them.
-    year = write_synthetic(tmp_path / "efd.txt", SyntheticOptions(dt_fin="31122024"))
+    year = write_synthetic(tmp_path / "efd.txt", SyntheticOptions(dt_fin="31122026"))
     with pytest.raises(PeriodError, match="mensal"):
         split_file(year, tmp_path / f"efd-{by}", by=by)
     ecd = write_synthetic(tmp_path / "ecd.txt", SyntheticOptions(obrigacao="ecd", cod_ver="009"))

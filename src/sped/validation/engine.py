@@ -21,7 +21,12 @@ from sped.validation.checks import (
     TableChecks,
 )
 from sped.validation.context import ValidationContext, ValidationIssue
-from sped.validation.documents import DocumentChecks, RegistrationChecks, check_periodo
+from sped.validation.documents import (
+    DocumentChecks,
+    RegistrationChecks,
+    check_periodo,
+    check_vigencia,
+)
 from sped.validation.rules import Severity
 from sped.validation.totals import TotalsChecks
 
@@ -142,6 +147,7 @@ def validate(path: str | Path) -> IssueList:
     structure.finish(ctx)
     checks.check_perfil(ctx)
     check_periodo(ctx)
+    check_vigencia(ctx)
     crossrefs.finish(ctx)
     totals_checks.finish(ctx)
     documents.finish(ctx)

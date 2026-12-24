@@ -127,9 +127,11 @@ class SyntheticOptions:
     ie: str = "110042490114"
     cod_mun: str = "3550308"
     uf: str = "SP"
-    dt_ini: str = "01012024"
-    # EFD ICMS/IPI e EFD-Contribuições são mensais (SPED-PERIODO-001).
-    dt_fin: str = "31012024"
+    #: Vazias: janeiro do primeiro ano de vigência do leiaute. A EFD ICMS/IPI e a
+    #: EFD-Contribuições são mensais (SPED-PERIODO-001), e o leiaute precisa valer
+    #: em DT_FIN (SPED-VERSAO-001).
+    dt_ini: str = ""
+    dt_fin: str = ""
     participant: str = "CLIENTE001"
     item: str = "PRODUTO001"
     perfil: str = "A"
@@ -179,11 +181,11 @@ def _values(  # noqa: PLR0912
 
 def _period(layout: Layout, options: SyntheticOptions) -> tuple[str, str]:
     """Período coerente com a vigência oficial do leiaute."""
-    if options.obrigacao == "efd_icmsipi":
-        return options.dt_ini, options.dt_fin
     year = layout.valid_from[:4]
     if not year.isdigit():
         year = "2024"
+    if options.obrigacao == "efd_icmsipi":
+        return options.dt_ini or f"0101{year}", options.dt_fin or f"3101{year}"
     if options.obrigacao == "efd_contribuicoes":
         return f"0101{year}", f"3101{year}"
     return f"0101{year}", f"3112{year}"
@@ -358,7 +360,7 @@ class Mutation:
 #: Uma ou mais mutações por variante; cada regra do validador tem sua variante.
 BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
     "bad_field_size": (Mutation("set", "0000", "CNPJ", "X" * 30),),
-    "invalid_date": (Mutation("set", "0000", "DT_INI", "31132024"),),
+    "invalid_date": (Mutation("set", "0000", "DT_INI", "31132026"),),
     "unknown_register": (Mutation("insert", "0000", value="|XXXX|valor|"),),
     "missing_block_closing": (Mutation("drop", "C990"),),
     "wrong_file_total": (Mutation("set", "9999", "QTD_LIN", "999"),),
@@ -412,10 +414,14 @@ BROKEN_SPECS: Final[dict[str, tuple[Mutation, ...]]] = {
         Mutation("splice_key", "C100", "CHV_NFE", "33", anchor="0"),
     ),
     "key_number_mismatch": (Mutation("splice_key", "C100", "CHV_NFE", "000000002", anchor="25"),),
-    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "01012025"),),
-    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "31122023"),),
+    "dt_e_s_after_period": (Mutation("set", "C100", "DT_E_S", "01012027"),),
+    "dt_e_s_before_dt_doc": (Mutation("set", "C100", "DT_E_S", "31122025"),),
     "duplicate_c100": (Mutation("duplicate", "C100"),),
-    "two_month_period": (Mutation("set", "0000", "DT_FIN", "29022024"),),
+    "layout_out_of_force": (
+        Mutation("set", "0000", "DT_INI", "01012027"),
+        Mutation("set", "0000", "DT_FIN", "31012027"),
+    ),
+    "two_month_period": (Mutation("set", "0000", "DT_FIN", "28022026"),),
 }
 
 #: Todas as variantes, inclusive as específicas por obrigação.

@@ -183,7 +183,7 @@ def test_merge_and_split_cli(
     capsys.readouterr()
     # P2-6: quarterly parts of a monthly obligation are refused; a
     # year-long file is split by month.
-    year = write_synthetic(tmp_path / "year.txt", SyntheticOptions(dt_fin="31122024"))
+    year = write_synthetic(tmp_path / "year.txt", SyntheticOptions(dt_fin="31122026"))
     parts_dir = tmp_path / "parts"
     assert main(["split", str(year), "-o", str(parts_dir), "--by", "quarter"]) == 2
     capsys.readouterr()
