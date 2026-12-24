@@ -126,6 +126,8 @@ class _TotalsWriter:
         if code in {"9900", "9990", "9999"}:
             return
         if code == "9001":
+            # Block 9 comes after every other block, the open one included.
+            self.close_block()
             self.has_9001 = True
             self.emit(code, values)
             self._count(code)

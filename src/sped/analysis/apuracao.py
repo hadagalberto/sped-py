@@ -23,7 +23,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Final
 
-from sped.core.reader import SpedReader
+from sped.analysis._records import lossless_records
 from sped.core.types import Field, Layout, Record
 from sped.core.writer import OutputRecord, write
 from sped.layouts import detect_layout
@@ -254,8 +254,7 @@ def recompute_apuracao(
         destination = source.with_name(f"{source.stem}-apurado{source.suffix}")
     target = Path(destination)
 
-    with SpedReader(source, layout=chosen, strict=False) as reader:
-        records = tuple(reader.iter_records())
+    records = tuple(lossless_records(source, chosen))
     computed = _computed_fields(records, chosen)
     totals = compute_e110_totals(records) if chosen.obrigacao == "efd_icmsipi" else {}
 

@@ -48,6 +48,18 @@ Resumo da auditoria em [docs/AUDIT-2026-12-24.md](docs/AUDIT-2026-12-24.md).
   inutilizados.
 - `SPED-TOT-ECD-001` aponta a linha e o registro I150 do período; saía com
   linha 0.
+- `merge_files`: cada bloco sai uma única vez, com os filhos sob o próprio pai.
+  Antes os arquivos eram concatenados: blocos reabertos com dois `x990`, 9001
+  antes do 1990 e, pior, 0205/0220/E111/E116 do segundo arquivo presos ao
+  registro errado.
+- `merge_files`: na ECD só a primeira conta (I050) sobrevivia; na
+  EFD-Contribuições, só o primeiro 0100 e o primeiro I010. Agora cada cadastro
+  é identificado pela chave do leiaute da própria obrigação.
+- `merge_files` e `recompute_apuracao`: registro desconhecido, linha quebrada
+  ou com campos a mais interrompe com `SpedParseError` e a linha, sem gravar o
+  destino. Antes esses dados sumiam do arquivo gerado sem aviso.
+- Escritor: o bloco aberto é encerrado antes do 9001 quando a origem não traz o
+  `x990`.
 
 ## [0.5.0] — não publicado (auditoria de 2026-12 e milestone 5)
 

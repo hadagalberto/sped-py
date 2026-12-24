@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from datetime import date
+from pathlib import Path
 from typing import Final
 
 from sped.analysis.periods import parse_date
+from sped.core.reader import SpedParseError, SpedReader
 from sped.core.types import Layout, Record
 from sped.core.writer import OutputRecord
 
@@ -32,6 +35,29 @@ def is_closing(code: str) -> bool:
 def is_opener(code: str) -> bool:
     """True para x001, incluindo 0001 e 9001."""
     return len(code) == 4 and code.endswith("001")
+
+
+def lossless_records(path: Path, layout: Layout) -> Iterator[Record]:
+    """Registros de ``path``, parando na primeira linha que não caberia na saída.
+
+    A leitura tolerante descarta registro desconhecido, linha sem ``|`` nas
+    pontas e campos além do leiaute. Quem grava um arquivo novo a partir dela
+    perderia esses dados sem aviso; aqui eles levantam ``SpedParseError``.
+    Valores inválidos continuam aceitos: são copiados como estão.
+    """
+
+    def on_issue(line_no: int, code: str, message: str) -> None:
+        if code not in layout.registers:
+            raise SpedParseError(line_no, f"{path}: {message}")
+
+    reader = SpedReader(path, layout=layout, strict=False, on_issue=on_issue, validate_fields=False)
+    for record in reader.iter_records():
+        extra = record.raw.count("|") - 1 - len(layout.register(record.code).fields)
+        if extra > 0:
+            raise SpedParseError(
+                record.line_no, f"{path}: {record.code} tem {extra} campo(s) além do leiaute"
+            )
+        yield record
 
 
 def raw_without_register(record: Record) -> list[str]:
